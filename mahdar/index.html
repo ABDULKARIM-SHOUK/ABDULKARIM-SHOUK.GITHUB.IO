@@ -140,6 +140,74 @@ table.sigt td span{display:inline-block;width:110px;height:44px;line-height:44px
 table.sigt img{height:38px}
 .foot{margin:14px 40px 0;padding-top:8px;border-top:3px solid var(--teal);color:var(--grey);font-size:12px}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+.ltr6{--t:#0b8a7f;--td:#075a53;--tl:#eaf6f4;--g:#c79a2b;--gl:#fbf5e6;--grey:#66727a;--line:#d7e2e0;--ink:#1d2725;
+  padding:0;font-family:"Noto Naskh Arabic",serif;color:var(--ink)}
+.ltr6 .band{height:12px;background:linear-gradient(to left,var(--td) 0 55%,var(--t) 55% 85%,var(--g) 85%)}
+.lh6{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 44px 18px;
+  background:linear-gradient(to bottom,var(--tl),#fff);border-bottom:1px solid var(--line)}
+.brand6{display:flex;align-items:center;gap:16px;min-width:0;border-right:5px solid var(--t);padding-right:16px}
+.mono{flex:none;width:66px;height:66px;border-radius:16px;background:var(--t);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:"Tajawal",sans-serif;font-weight:800;font-size:34px;box-shadow:inset 0 -6px 0 var(--td),0 0 0 3px #fff,0 0 0 4px var(--g)}
+.ltr6 .lh-name{font-family:"Tajawal",sans-serif;font-weight:800;font-size:24px;color:var(--td);line-height:1.4}
+.ltr6 .lh-sub{font-family:"Tajawal",sans-serif;color:var(--grey);font-size:13.5px;line-height:1.7}
+.meta6{flex:none;font-family:"Tajawal",sans-serif;font-size:13.5px;min-width:200px}
+.meta6 div{display:flex;gap:10px;border-bottom:1px dashed #c9d6d3;padding:3px 0}
+.meta6 span{color:var(--td);font-weight:700;width:62px}
+.meta6 b{font-weight:500}
+.body6{padding:10px 48px 0;display:flex;flex-direction:column;gap:9px;flex:1}
+.ltr6 .basmala{font-size:19px;color:var(--td);margin:6px 0 0;background:none;box-shadow:none;padding:0}
+.to6{display:flex;justify-content:space-between;font-family:"Tajawal",sans-serif;font-weight:800;font-size:17px;color:var(--ink)}
+.greet6{margin:0;font-size:17px}
+.subj6{background:var(--gl);border-right:4px solid var(--g);border-radius:6px;padding:6px 14px;font-family:"Tajawal",sans-serif;font-size:16.5px;font-weight:700}
+.subj6 span{color:var(--g)}
+.subj6 b{color:var(--td)}
+.ltr6 .para{font-size:17px;line-height:2.2;text-align:justify;margin:0}
+.ltr6 .f{border-bottom:1.5px dotted var(--t);color:var(--td);font-family:"Tajawal",sans-serif;font-weight:700;min-width:80px;padding:0 6px}
+.ltr6 .chks{gap:6px}
+.ltr6 .dl6{background:#fbf5e6;border-bottom-color:#c79a2b;color:#7a5a12}
+.ltr6 .chk{background:var(--tl);border-radius:8px;padding:7px 12px;font-size:17px}
+.ltr6 .box{border:2px solid var(--t);border-radius:5px;width:26px;height:24px;color:#fff;font-size:16px;background:#fff}
+.ltr6 .chk .box:not(:empty){background:var(--t)}
+.ltr6 .notes{min-height:72px;font-size:16.5px;background-image:linear-gradient(to bottom,transparent 34px,var(--line) 34px,var(--line) 35px,transparent 35px)}
+.ltr6 .closing{font-family:"Tajawal",sans-serif;color:var(--td);font-size:17px;margin:4px 0 0;text-align:center}
+.sign6{display:flex;justify-content:flex-end;align-items:flex-end;margin-top:auto;padding:6px 10px 10px}
+.stamp6{width:120px;height:120px;border-radius:50%;border:2px dashed #b9c7c4;color:#9aa8a5;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-family:"Tajawal",sans-serif;font-size:14px;line-height:1.5}
+.who6{min-width:250px;text-align:center;font-family:"Tajawal",sans-serif}
+.role6{font-weight:800;color:var(--td);font-size:16px}
+.nm6{font-size:17px;font-weight:700;margin-top:2px;min-height:26px}
+.sg6{height:58px;border-bottom:1px solid var(--ink);margin:0 24px 6px;display:flex;align-items:flex-end;justify-content:center}
+.sg6 img{height:54px}
+.ln6{font-size:14px;color:var(--grey)}
+.ln6 span{color:var(--td);font-weight:700}
+.foot6{display:flex;justify-content:space-between;background:var(--td);color:#e6f2f0;font-family:"Tajawal",sans-serif;font-size:12px;
+  padding:9px 44px 10px;margin-top:14px;box-shadow:inset 0 3px 0 var(--g)}
+
+.field input.bad,.opt input.bad{border-color:#c0392b!important;background:#fdecea!important}
+.field.badf label{color:#c0392b}
+.status.err{color:#c0392b;font-weight:700}
+.notes.empty{display:none}
+.opts.badopts .opt{border-color:#c0392b;background:#fdecea}
+
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.thumbs:empty{display:none}
+.thumb{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--bg)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:4px;left:4px;width:26px;height:26px;padding:0;border-radius:50%;font-size:15px;line-height:1;
+  background:rgba(0,0,0,.6);border:none;color:#fff}
+.thumb span{position:absolute;bottom:0;right:0;left:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;text-align:center;padding:2px}
+.attpage{position:fixed;left:-20000px;top:0;width:794px;height:1123px;background:#fff;font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;
+  display:flex;flex-direction:column;direction:rtl;color:#1d2725}
+.attpage .ab{height:12px;background:linear-gradient(to left,#075a53 0 55%,#0b8a7f 55% 85%,#c79a2b 85%)}
+.attpage .ah{display:flex;justify-content:space-between;align-items:center;padding:18px 44px 14px;border-bottom:1px solid #d7e2e0;background:linear-gradient(#eaf6f4,#fff)}
+.attpage .ah b{font-size:20px;color:#075a53}
+.attpage .ah span{font-size:14px;color:#66727a}
+.attpage .ai{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 44px}
+.attpage .ai img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #d7e2e0;border-radius:6px}
+.attpage .af{background:#075a53;color:#e6f2f0;font-size:12px;padding:9px 44px 10px;display:flex;justify-content:space-between;box-shadow:inset 0 3px 0 #c79a2b}
+</style>
 </head><body>
 <div class="wrap">
   <div class="top">
@@ -153,8 +221,7 @@ table.sigt img{height:38px}
       <div class="field"><label for="f_name">اسم المنشأة</label><input id="f_name" autocomplete="off"></div>
       <div class="field"><label for="f_cr">رقم السجل التجاري</label><input id="f_cr" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="f_loc">موقع المنشأة (الواقعة في)</label><input id="f_loc" autocomplete="off"></div>
-      <div class="field"><label for="f_no">رقم المحضر</label><input id="f_no" autocomplete="off"></div>
-      <div class="field"><label for="f_att">المرفقات</label><input id="f_att" autocomplete="off"></div>
+      <div class="field"><label for="f_att">المرفقات <span style="font-weight:400">(اختياري)</span></label><input id="f_att" autocomplete="off"></div>
     </div>
   </section>
 
@@ -168,13 +235,23 @@ table.sigt img{height:38px}
       <div class="field"><label for="f_mob">جوال الممثل</label><input id="f_mob" inputmode="tel" autocomplete="off"></div>
       <div class="field"><label for="f_rpt">رقم البلاغ</label><input id="f_rpt" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="f_cons">اسم المستهلك مقدّم البلاغ</label><input id="f_cons" autocomplete="off"></div>
+      <div class="field"><label for="f_cmob">جوال المستهلك</label><input id="f_cmob" inputmode="tel" autocomplete="off"></div>
     </div>
   </section>
 
   <section class="panel">
     <h2>ما تم الاتفاق عليه <span style="color:var(--muted);font-weight:400;font-size:.85rem">(اختر خياراً واحداً)</span></h2>
     <div class="opts" id="opts"></div>
-    <div class="field"><label for="f_notes">ملاحظات إضافية تظهر على الأسطر المنقّطة</label><textarea id="f_notes" rows="3"></textarea></div>
+    <div class="actions" id="clrWrap" hidden><button type="button" class="ghost" id="clrOpt" style="padding:7px 14px;font-size:.9rem">إلغاء الاختيار</button><span class="status" style="min-height:0">إذا اخترت الحل بالخطأ، أو تكتفي بالملاحظات.</span></div>
+    <div class="field"><label for="f_notes">ملاحظات إضافية <span style="font-weight:400">(اختياري)</span></label><textarea id="f_notes" rows="3"></textarea></div>
+  </section>
+
+  <section class="panel">
+    <h2>المرفقات <span style="color:var(--muted);font-weight:400;font-size:.85rem">(اختياري)</span></h2>
+    <p style="margin:0;color:var(--muted);font-size:.9rem;line-height:1.7">صور الفاتورة أو المنتج أو أي مستند. تُضاف كصفحات بعد الإفادة في ملف PDF.</p>
+    <div class="actions"><button type="button" class="ghost" id="btnAtt" style="padding:9px 16px;font-size:inherit">+ إضافة صور</button><span class="status" id="attInfo"></span></div>
+    <input type="file" id="f_files" accept="image/*" multiple hidden>
+    <div class="thumbs" id="thumbs"></div>
   </section>
 
   <section class="panel">
@@ -186,47 +263,51 @@ table.sigt img{height:38px}
 
   <p class="preview-label">معاينة المحضر</p>
   <div class="frame" id="frame"><div class="scale" id="scale">
-    <div class="sheet" id="sheet">
-      <p class="basmala">بسم الله الرحمن الرحيم</p>
-      <div class="lh">
-        <div class="lh-r">
-          <div class="lh-name" id="p_name"></div>
-          <div class="lh-sub">سجل تجاري رقم: <span id="p_cr_h"></span></div>
-          <div class="lh-sub" id="p_loc_h"></div>
+    <div class="sheet ltr6" id="sheet">
+      <div class="band"></div>
+      <div class="lh6">
+        <div class="brand6">
+                    <div>
+            <div class="lh-name" id="p_name"></div>
+            <div class="lh-sub">سجل تجاري: <span id="p_cr_h"></span></div>
+            <div class="lh-sub" id="p_loc_h"></div>
+          </div>
         </div>
-        <div class="lh-meta">
-          <span>الرقم</span><b id="p_no"></b>
-          <span>التاريخ</span><b id="p_date_h"></b>
-          <span>الموافق</span><b id="p_greg_h"></b>
-          <span>المرفقات</span><b id="p_att"></b>
+        <div class="meta6">
+          <div><span>التاريخ</span><b id="p_date_h"></b></div>
+          <div><span>الموافق</span><b id="p_greg_h"></b></div>
+          <div><span>المرفقات</span><b id="p_att"></b></div>
         </div>
       </div>
-
-      <div class="box-outer">
-        <div class="doc-title">إفادة منشأة</div>
+      <div class="body6">
+        <p class="basmala">بسم الله الرحمن الرحيم</p>
+        <div class="to6"><span>سعادة / مدير إدارة الرقابة التجارية بجازان</span><span>المحترم</span></div>
+        <p class="greet6">السلام عليكم ورحمة الله وبركاته، وبعد:</p>
+        <div class="subj6"><span>الموضوع:</span> إفادة بشأن البلاغ رقم <b id="p_rpt_s"></b></div>
         <p class="para">
           نفيد نحن منشأة <span class="f" id="p_name2"></span> سجل تجاري رقم <span class="f" id="p_cr"></span> الكائنة في <span class="nw"><span class="f" id="p_loc"></span>،</span>
           بأنه في يوم <span class="f" id="p_day"></span> الموافق <span class="f" id="p_hij"></span> الموافق <span class="nw"><span class="f" id="p_greg"></span>،</span>
           وفي تمام الساعة <span class="f s" id="p_time"></span>، تمت زيارة منشأتنا من قبل الجهة الرقابية المختصة
-          بشأن البلاغ رقم <span class="f" id="p_rpt"></span> المقدَّم من المستهلك <span class="f" id="p_cons"></span> ضد منشأتنا.
+          بشأن البلاغ رقم <span class="f" id="p_rpt"></span> المقدَّم من المستهلك <span class="f" id="p_cons"></span> جوال رقم <span class="f" id="p_cmob"></span> ضد منشأتنا،
+          وقد حضر عنا السيد/ <span class="f" id="p_rep"></span> بصفته ممثلاً للمنشأة، ويحمل هوية رقم <span class="nw"><span class="f" id="p_id"></span>.</span>
         </p>
-        <p class="para">وقد حضر عنا السيد/ <span class="f" id="p_rep"></span> بصفته ممثلاً للمنشأة، ويحمل هوية رقم <span class="nw"><span class="f" id="p_id"></span>.</span></p>
         <p class="para">وبعد الاطلاع على البلاغ ومناقشته مع المستهلك، فإننا نفيد بما يأتي:</p>
         <div class="chks" id="p_opts"></div>
         <div class="notes" id="p_notes"></div>
         <p class="para">ونقرّ بصحة ما ورد في هذه الإفادة.</p>
-        <p class="closing">وتفضلوا بقبول فائق الاحترام والتقدير،،،</p>
-        <table class="sigt">
-          <tr><th>توقيع مقدّم الإفادة</th></tr>
-          <tr><td><span>الاسم:</span><bdi id="p_rep2"></bdi></td></tr>
-          <tr><td><span>التوقيع:</span><img id="i1" alt="" hidden></td></tr>
-          <tr><td><span>الجوال:</span><bdi id="p_mob"></bdi></td></tr>
-          <tr><td><span>التاريخ:</span><bdi class="dt"></bdi></td></tr>
-        </table>
+        <p class="closing">وتقبّلوا خالص التحية والتقدير،،،</p>
+        <div class="sign6">
+                    <div class="who6">
+            <div class="role6">ممثل المنشأة</div>
+            <div class="nm6"><bdi id="p_rep2"></bdi></div>
+            <div class="sg6"><img id="i1" alt="" hidden></div>
+            <div class="ln6"><span>الجوال:</span> <bdi id="p_mob"></bdi></div>
+            <div class="ln6"><span>التاريخ:</span> <bdi class="dt"></bdi></div>
+          </div>
+        </div>
       </div>
-      <div class="foot"><span id="p_foot"></span><span>صفحة 1 من 1</span></div>
-    </div>
-  </div></div>
+      <div class="foot6"><span id="p_foot"></span><span id="p_pages">صفحة 1 من 1</span></div>
+    </div></div>
 
   <section class="panel">
     <div class="actions">
@@ -264,11 +345,14 @@ const greg=d=>`${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()}م
 const val=id=>$(id).value.trim();
 const set=(id,v,ph)=>{const el=$(id);el.textContent=v||ph||'';el.classList.toggle('ph',!v&&!!ph)};
 
+function deadline(dv,n){if(!dv||!n||n<1)return '';const d=new Date(dv+'T12:00:00');let k=0;
+  while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==5&&w!==6)k++}
+  return d.toLocaleDateString('ar-SA',{weekday:'long'})+' '+hijri(d)+' الموافق '+greg(d)}
 function update(){
   set('p_name',val('f_name'),'اسم المنشأة');
   set('p_name2',val('f_name'));set('p_cr',val('f_cr'));set('p_cr_h',val('f_cr'));
   set('p_loc',val('f_loc'));$('p_loc_h').textContent=val('f_loc');
-  ['no','att','rep','id','rpt','cons','mob'].forEach(k=>set('p_'+k,val('f_'+k)));
+  ['att','rep','id','rpt','cons','mob'].forEach(k=>set('p_'+k,val('f_'+k)));
   // Each typed line becomes its own block with no newline characters inside it,
   // so the PDF export draws whole connected words instead of separate letters.
   const lines=$('f_notes').value.replace(/\r/g,'').split('\n').map(s=>s.replace(/\s+/g,' ').trim());
@@ -286,7 +370,8 @@ function update(){
   const any=OPTS.some((o,i)=>$('c'+i).checked);
   $('p_opts').innerHTML=OPTS.map((o,i)=>{const c=$('c'+i).checked;$('o'+i).classList.toggle('on',c);if(any&&!c)return '';
     const days=o.d&&c?($('d'+i).value||''):'';
-    const txt=o.d?`${o.t} خلال مدة <span class="f s">${days}</span> أيام عمل، تبدأ من تاريخ الزيارة.`:o.t+'.';
+    const dl=days?deadline($('f_date').value,+days):'';
+    const txt=o.d?`${o.t} خلال مدة <span class="f s">${days}</span> أيام عمل، تبدأ من تاريخ الزيارة${dl?`، وتنتهي المهلة يوم <span class="f dl6">${dl}</span>`:''}.`:o.t+'.';
     return `<div class="chk"><span class="box">${c?'✓':''}</span><span>${txt}</span></div>`}).join('');
   fit();
 }
@@ -297,6 +382,10 @@ function fit(){const f=$('frame'),s=$('scale'),sh=$('sheet');const k=Math.min(1,
   s.style.transform=`scale(${k})`;f.style.height=Math.ceil(sh.offsetHeight*k)+'px'}
 new ResizeObserver(fit).observe($('frame'));
 
+function trimSig(c){const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h).data;let a=w,b=h,r=-1,t=-1;
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++){if(d[(y*w+i)*4+3]>10){if(i<a)a=i;if(i>r)r=i;if(y<b)b=y;if(y>t)t=y}}
+  if(r<0)return c.toDataURL('image/png');const p=6;a=Math.max(0,a-p);b=Math.max(0,b-p);r=Math.min(w-1,r+p);t=Math.min(h-1,t+p);
+  const o=document.createElement('canvas');o.width=r-a+1;o.height=t-b+1;o.getContext('2d').drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);return o.toDataURL('image/png')}
 function makePad(cid,imgId,clrId){
   const c=$(cid),x=c.getContext('2d');let drawing=false,dirty=false,lastW=0;
   function size(){const r=c.getBoundingClientRect();if(!r.width||r.width===lastW)return;lastW=r.width;
@@ -308,15 +397,18 @@ function makePad(cid,imgId,clrId){
   const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);drawing=true;x.beginPath();x.moveTo(...pt(e));x.lineTo(...pt(e));x.stroke()});
   c.addEventListener('pointermove',e=>{if(!drawing)return;x.lineTo(...pt(e));x.stroke()});
-  const end=()=>{if(!drawing)return;drawing=false;dirty=true;const im=$(imgId);im.src=c.toDataURL('image/png');im.hidden=false;setTimeout(fit,50)};
+  const end=()=>{if(!drawing)return;drawing=false;dirty=true;const im=$(imgId);im.src=trimSig(c);im.hidden=false;setTimeout(fit,50)};
   c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
   $(clrId).addEventListener('click',()=>{x.clearRect(0,0,c.width,c.height);dirty=false;const im=$(imgId);im.hidden=true;im.removeAttribute('src')});
 }
 makePad('pad1','i1','clr1');
 update();
 
-function fileName(ext){const n=(val('f_name')||'منشأة').replace(/[\\/:*?"<>|]/g,'-').slice(0,60);
-  return `إفادة منشأة - ${n} - ${$('f_date').value||'بدون تاريخ'}.${ext}`}
+function fileName(ext){const skip=['مؤسسة','شركة','مصنع','محل','محلات','معرض','مركز','مجموعة','مكتب'];
+  let w=val('f_name').split(/\s+/).filter(Boolean);if(w.length>1&&skip.includes(w[0]))w=w.slice(1);
+  const n=(w.slice(0,3).join(' ')||'منشأة').replace(/[\\/:*?"<>|]/g,'-');
+  const r=(val('f_rpt')||'بدون رقم').replace(/[\\/:*?"<>|]/g,'-');
+  return `إفادة ${r} - ${n}.${ext}`}
 
 async function capture(){
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
@@ -347,6 +439,7 @@ $('btnPdf').addEventListener('click',async()=>{
   try{const cv=await capture();const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
     let w=210,h=cv.height*w/cv.width;if(h>297){h=297;w=cv.width*h/cv.height}
     pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',(210-w)/2,0,w,h);
+    if(window.addAttachments)await window.addAttachments(pdf);
     offer(pdf.output('blob'),fileName('pdf'),'application/pdf');
   }catch(e){busy(false,'تعذّر إنشاء الملف. تأكد من اتصال الإنترنت وحاول مرة أخرى.')}
 });
@@ -358,4 +451,77 @@ $('btnPng').addEventListener('click',async()=>{
 });
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>
+(function(){const skip=['مؤسسة','شركة','مصنع','محل','محلات','معرض','مركز','مجموعة','مكتب'];
+function mono(){const w=(document.getElementById('f_name').value||'').trim().split(/\s+/).filter(Boolean);
+  let x=w.find(t=>!skip.includes(t))||w[0]||'م';
+  document.getElementById('p_rpt_s').textContent=document.getElementById('f_rpt').value.trim();document.getElementById('p_cmob').textContent=document.getElementById('f_cmob').value.trim();document.getElementById('p_notes').classList.toggle('empty',!document.getElementById('f_notes').value.trim());}
+document.addEventListener('input',mono);mono();})();
+</script>
+<script>
+(function(){
+const REQ=[['f_name','اسم المنشأة'],['f_cr','السجل التجاري'],['f_loc','العنوان'],['f_rpt','رقم البلاغ'],
+  ['f_rep','اسم ممثل المنشأة'],['f_id','رقم هوية الممثل'],['f_mob','جوال ممثل المنشأة'],['f_cons','اسم المستهلك'],['f_cmob','جوال المستهلك']];
+function check(){let miss=[],first=null;
+  document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));document.querySelectorAll('.badf').forEach(e=>e.classList.remove('badf'));
+  for(const [id,lb] of REQ){const el=document.getElementById(id);if(!el.value.trim()){el.classList.add('bad');el.parentElement.classList.add('badf');miss.push(lb);first=first||el}}
+  const radios=[...document.querySelectorAll('input[name=agree]')],opts=document.getElementById('opts');opts.classList.remove('badopts');
+  if(!radios.some(r=>r.checked)&&!document.getElementById('f_notes').value.trim()){opts.classList.add('badopts');miss.push('اختيار أحد الحلول أو كتابة ملاحظة');first=first||opts}
+  radios.forEach(r=>{if(!r.checked)return;const i=r.id.slice(1),d=document.getElementById('d'+i);
+    if(d&&!(+d.value>=1)){d.classList.add('bad');miss.push('عدد أيام العمل');first=first||d}});
+  const st=document.getElementById('status');
+  if(miss.length){st.textContent='أكمل الحقول التالية قبل التنزيل: '+miss.join('، ');st.classList.add('err');
+    first.scrollIntoView({behavior:'smooth',block:'center'});if(first.focus)setTimeout(()=>first.focus({preventScroll:true}),350);return false}
+  st.classList.remove('err');return true}
+document.addEventListener('click',e=>{if(e.target.closest('#btnPdf,#btnPng')&&!check()){e.stopImmediatePropagation();e.preventDefault()}},true);
+document.addEventListener('change',e=>{if(e.target.name==='agree')document.getElementById('opts').classList.remove('badopts')});
+document.addEventListener('input',e=>{if(e.target.id==='f_notes'&&e.target.value.trim())document.getElementById('opts').classList.remove('badopts');if(e.target.classList.contains('bad')&&e.target.value.trim()){e.target.classList.remove('bad');
+  e.target.parentElement.classList.remove('badf')}});
+})();
+</script>
+<script>
+(function(){
+const ATT=[];window.ATT=ATT;
+const $=id=>document.getElementById(id);
+function plural(n){return n===1?'صورة واحدة':n===2?'صورتان':n<=10?n+' صور':n+' صورة'}
+function label(){if(!$('f_att').value.trim()&&ATT.length)$('p_att').textContent=plural(ATT.length);
+  $('attInfo').textContent=ATT.length?('تمت إضافة '+plural(ATT.length)):'';$('p_pages').textContent='صفحة 1 من '+(ATT.length+1);}
+function draw(){$('thumbs').replaceChildren(...ATT.map((a,i)=>{const d=document.createElement('div');d.className='thumb';
+  d.innerHTML=`<img alt=""><button type="button" aria-label="حذف">×</button><span>مرفق ${i+1}</span>`;d.querySelector('img').src=a.url;
+  d.querySelector('button').onclick=()=>{ATT.splice(i,1);draw();label();$('p_att').textContent=$('f_att').value.trim()||(ATT.length?plural(ATT.length):'')};return d}));}
+function load(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res({url:c.toDataURL('image/jpeg',0.85)})};
+  im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+$('btnAtt').onclick=()=>$('f_files').click();
+$('f_files').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';
+  for(const f of fs){const a=await load(f);if(a)ATT.push(a)}draw();label();});
+document.addEventListener('input',label);document.addEventListener('change',e=>{if(e.target.id!=='f_files')label()});
+window.addAttachments=async function(pdf){
+  const rpt=$('f_rpt').value.trim(),nm=$('f_name').value.trim();
+  for(let i=0;i<ATT.length;i++){const pg=document.createElement('div');pg.className='attpage';
+    pg.innerHTML=`<div class="ab"></div><div class="ah"><b>مرفق ${i+1} من ${ATT.length}</b><span></span></div><div class="ai"><img alt=""></div><div class="af"><span></span><span>صفحة ${i+2} من ${ATT.length+1}</span></div>`;
+    pg.querySelector('.ah span').textContent='إفادة بشأن البلاغ رقم '+rpt;pg.querySelector('.af span').textContent=nm;
+    const img=pg.querySelector('img');document.body.appendChild(pg);await new Promise(r=>{img.onload=r;img.onerror=r;img.src=ATT[i].url});
+    try{const cv=await html2canvas(pg,{scale:2,backgroundColor:'#ffffff',logging:false});pdf.addPage('a4','p');pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297)}
+    finally{pg.remove()}}
+};
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+function clearOpt(){document.querySelectorAll('input[name=agree]').forEach(r=>{if(r.checked){r.checked=false;const d=$('d'+r.id.slice(1));if(d)d.value=''}});
+  document.dispatchEvent(new Event('change'));sync()}
+function sync(){$('clrWrap').hidden=![...document.querySelectorAll('input[name=agree]')].some(r=>r.checked)}
+$('clrOpt').onclick=clearOpt;
+// tapping an already-selected option unselects it
+let was=null;
+document.addEventListener('pointerdown',e=>{const o=e.target.closest('.opt');if(!o||e.target.type==='number'){was=null;return}
+  const r=o.querySelector('input[type=radio]');was=r&&r.checked?r:null},true);
+document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||e.target.type==='number')return;
+  const r=o.querySelector('input[type=radio]');if(was&&was===r){e.preventDefault();was=null;setTimeout(clearOpt,0)}},true);
+document.addEventListener('change',sync);document.addEventListener('input',sync);sync();
+})();
+</script>
 </body></html>

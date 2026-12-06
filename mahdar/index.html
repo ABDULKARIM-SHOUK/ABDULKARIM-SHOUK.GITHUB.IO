@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>محضر الاختلافات التعاقدية</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@700&display=swap">
 <style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: form panels on top, live A4 sheet below scaled to the screen width, export bar at the end */
@@ -85,16 +85,65 @@ button.ghost{background:transparent;color:var(--accent);padding:4px 12px;font-si
 .closing{text-align:center;font-size:18px;font-weight:700;line-height:2.2;margin:6px 0 0}
 table.sigt{width:100%;border-collapse:collapse;margin-top:auto}
 table.sigt th{border:1.5px solid var(--ink);background:#e9e9e9;color:#111;font-size:16px;padding:3px 8px 6px}
-table.sigt td{border:1.5px solid var(--ink);padding:4px 10px;height:46px;width:50%;font-size:16px;vertical-align:middle}
+table.sigt td{border:1.5px solid var(--ink);padding:4px 10px;height:46px;font-size:16px;vertical-align:middle}
 table.sigt td span{font-weight:700;margin-left:6px}
 table.sigt img{height:40px;vertical-align:middle}
 .foot{display:flex;justify-content:space-between;font-size:12px;margin-top:10px;font-family:var(--ui)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Sample 5: structured layout, ministry-style colors ===== */
+.sheet{--teal:#0b8a7f;--teal-d:#075a53;--teal-l:#eef6f5;--grey:#68737a;--line:#d3dedc;--ink:#1f2a29;
+  font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:#fff;
+  padding:0 0 22px;position:relative;border:1px solid var(--line)}
+.sheet>*{position:relative}
+/* top bar */
+.basmala{background:var(--teal-d);color:#fff;font-family:"Noto Naskh Arabic",serif;font-size:18px;margin:0;padding:8px 0 10px;
+  box-shadow:inset 0 -4px 0 var(--teal)}
+/* header */
+.lh{margin:20px 40px 0;padding:0;border:none;align-items:stretch;gap:20px}
+.lh-r{border-right:4px solid var(--teal);padding:4px 16px 4px 0;display:flex;flex-direction:column;justify-content:center}
+.lh-name{font-weight:800;font-size:25px;color:var(--teal-d);line-height:1.5}
+.lh-sub{color:var(--grey);font-size:14px;line-height:1.7}
+.lh-meta{border:1px solid var(--line);border-radius:6px;overflow:hidden;gap:0;grid-template-columns:auto 130px;font-size:13.5px;line-height:1}
+.lh-meta span{background:var(--teal-l);color:var(--teal-d);font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line)}
+.lh-meta b{border-bottom:1px solid var(--line);padding:8px 10px;min-width:0;font-weight:500;color:var(--ink)}
+.lh-meta span:nth-last-of-type(1),.lh-meta b:last-child{border-bottom:none}
+/* body */
+.box-outer{border:none;margin:18px 40px 0;padding:0;gap:10px}
+.doc-title{border:none;margin:0 0 8px;padding:8px 0 10px;font-weight:800;font-size:25px;color:#fff;background:var(--teal);
+  border-radius:6px;letter-spacing:.5px}
+.para{font-family:"Tajawal",sans-serif;font-size:16.5px;line-height:2.15;text-align:right}
+.box-outer>p.para::before,.chks::before,.notes::before{display:block;font-weight:800;font-size:14.5px;color:var(--teal-d);
+  border-bottom:1px solid var(--line);margin-bottom:6px;line-height:2;padding-right:10px;
+  background:linear-gradient(var(--teal),var(--teal)) right 0 top 7px/4px 15px no-repeat}
+.box-outer>p.para:nth-of-type(1)::before{content:"أولاً: بيانات الزيارة والبلاغ"}
+.box-outer>p.para:nth-of-type(2)::before{content:"ثانياً: ممثل المنشأة"}
+.box-outer>p.para:nth-of-type(3){margin-top:4px}
+.box-outer>p.para:nth-of-type(3)::before{content:"ثالثاً: ما تفيد به المنشأة"}
+.box-outer>p.para:nth-of-type(4)::before{content:"رابعاً: الإقرار"}
+.box-outer>p.para:nth-of-type(4){margin-top:6px}
+.f{border-bottom:none;background:var(--teal-l);border-radius:4px;color:var(--teal-d);font-weight:700;padding:0 8px;line-height:1.75;min-width:90px}
+.chks{background:none;padding:0;gap:6px}
+.chks::before{content:none}
+.chk{font-size:16.5px;border:1px solid var(--line);border-right:4px solid var(--teal);border-radius:6px;padding:6px 12px;background:#fbfdfd}
+.box{border:2px solid var(--teal);border-radius:4px;width:26px;height:24px;color:#fff;font-size:16px}
+.chk .box:not(:empty){background:var(--teal)}
+.notes{font-size:16.5px;min-height:110px;background-position:0 42px;
+  background-image:linear-gradient(to bottom,transparent 34px,var(--line) 34px,var(--line) 35px,transparent 35px)}
+.notes::before{content:"ملاحظات";height:38px;box-sizing:border-box;border-bottom:none}
+.closing{color:var(--teal-d);font-size:17px;margin:2px 0 4px}
+/* signature */
+table.sigt{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:auto}
+table.sigt th{background:var(--teal-d);color:#fff;border:none;font-size:15px;padding:6px 8px 8px}
+table.sigt td{border:none;border-top:1px solid var(--line);height:44px;padding:0}
+table.sigt td span{display:inline-block;width:110px;height:44px;line-height:44px;background:var(--teal-l);color:var(--teal-d);
+  padding:0 14px;margin-left:12px;border-left:1px solid var(--line)}
+table.sigt img{height:38px}
+.foot{margin:14px 40px 0;padding-top:8px;border-top:3px solid var(--teal);color:var(--grey);font-size:12px}
 </style>
 </head><body>
 <div class="wrap">
   <div class="top">
-    <h1>إفادة منشأة «اختلافات تعاقدية»</h1>
+    <h1>إفادة منشأة</h1>
     <p>عبّئ الحقول، والمحضر أسفل الصفحة يتحدّث مباشرة. بعدها نزّله PDF أو صورة وأرفقه في البلاغ.</p>
   </div>
 
@@ -119,7 +168,6 @@ table.sigt img{height:40px;vertical-align:middle}
       <div class="field"><label for="f_mob">جوال الممثل</label><input id="f_mob" inputmode="tel" autocomplete="off"></div>
       <div class="field"><label for="f_rpt">رقم البلاغ</label><input id="f_rpt" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="f_cons">اسم المستهلك مقدّم البلاغ</label><input id="f_cons" autocomplete="off"></div>
-      <div class="field"><label for="f_off">اسم المراقب (ممثل وزارة التجارة)</label><input id="f_off" autocomplete="off"></div>
     </div>
   </section>
 
@@ -127,14 +175,12 @@ table.sigt img{height:40px;vertical-align:middle}
     <h2>ما تم الاتفاق عليه <span style="color:var(--muted);font-weight:400;font-size:.85rem">(اختر خياراً واحداً)</span></h2>
     <div class="opts" id="opts"></div>
     <div class="field"><label for="f_notes">ملاحظات إضافية تظهر على الأسطر المنقّطة</label><textarea id="f_notes" rows="3"></textarea></div>
-    <div class="field"><label for="f_onote">ملاحظة المأمور</label><input id="f_onote" autocomplete="off"></div>
   </section>
 
   <section class="panel">
-    <h2>التوقيعات</h2>
+    <h2>توقيع ممثل المنشأة</h2>
     <div class="sigs">
       <div class="sig"><div class="sig-head"><span>توقيع ممثل المنشأة</span><button class="ghost" type="button" id="clr1">مسح</button></div><canvas class="pad" id="pad1" aria-label="مساحة توقيع ممثل المنشأة"></canvas></div>
-      <div class="sig"><div class="sig-head"><span>توقيع مأمور الضبط</span><button class="ghost" type="button" id="clr2">مسح</button></div><canvas class="pad" id="pad2" aria-label="مساحة توقيع مأمور الضبط"></canvas></div>
     </div>
   </section>
 
@@ -157,7 +203,7 @@ table.sigt img{height:40px;vertical-align:middle}
       </div>
 
       <div class="box-outer">
-        <div class="doc-title">إفادة منشأة (اختلافات تعاقدية)</div>
+        <div class="doc-title">إفادة منشأة</div>
         <p class="para">
           نفيد نحن منشأة <span class="f" id="p_name2"></span> سجل تجاري رقم <span class="f" id="p_cr"></span> الكائنة في <span class="nw"><span class="f" id="p_loc"></span>،</span>
           بأنه في يوم <span class="f" id="p_day"></span> الموافق <span class="f" id="p_hij"></span> الموافق <span class="nw"><span class="f" id="p_greg"></span>،</span>
@@ -168,14 +214,14 @@ table.sigt img{height:40px;vertical-align:middle}
         <p class="para">وبعد الاطلاع على البلاغ ومناقشته مع المستهلك، فإننا نفيد بما يأتي:</p>
         <div class="chks" id="p_opts"></div>
         <div class="notes" id="p_notes"></div>
-        <p class="para">ونقرّ بصحة ما ورد في هذه الإفادة، وقد قدّمناها لإرفاقها بالبلاغ المشار إليه أعلاه.</p>
+        <p class="para">ونقرّ بصحة ما ورد في هذه الإفادة.</p>
         <p class="closing">وتفضلوا بقبول فائق الاحترام والتقدير،،،</p>
         <table class="sigt">
-          <tr><th colspan="2">الأطراف والتوقيعات</th></tr>
-          <tr><td><span>مقدّم الإفادة:</span><bdi id="p_rep2"></bdi></td><td><span>ممثل وزارة التجارة:</span><bdi id="p_off"></bdi></td></tr>
-          <tr><td><span>التوقيع:</span><img id="i1" alt="" hidden></td><td><span>التوقيع:</span><img id="i2" alt="" hidden></td></tr>
-          <tr><td><span>الجوال:</span><bdi id="p_mob"></bdi></td><td><span>التاريخ:</span><bdi class="dt"></bdi></td></tr>
-          <tr><td><span>التاريخ:</span><bdi class="dt"></bdi></td><td><span>الملاحظة:</span><bdi id="p_onote"></bdi></td></tr>
+          <tr><th>توقيع مقدّم الإفادة</th></tr>
+          <tr><td><span>الاسم:</span><bdi id="p_rep2"></bdi></td></tr>
+          <tr><td><span>التوقيع:</span><img id="i1" alt="" hidden></td></tr>
+          <tr><td><span>الجوال:</span><bdi id="p_mob"></bdi></td></tr>
+          <tr><td><span>التاريخ:</span><bdi class="dt"></bdi></td></tr>
         </table>
       </div>
       <div class="foot"><span id="p_foot"></span><span>صفحة 1 من 1</span></div>
@@ -222,7 +268,7 @@ function update(){
   set('p_name',val('f_name'),'اسم المنشأة');
   set('p_name2',val('f_name'));set('p_cr',val('f_cr'));set('p_cr_h',val('f_cr'));
   set('p_loc',val('f_loc'));$('p_loc_h').textContent=val('f_loc');
-  ['no','att','rep','id','rpt','cons','mob','onote','off'].forEach(k=>set('p_'+k,val('f_'+k)));
+  ['no','att','rep','id','rpt','cons','mob'].forEach(k=>set('p_'+k,val('f_'+k)));
   // Each typed line becomes its own block with no newline characters inside it,
   // so the PDF export draws whole connected words instead of separate letters.
   const lines=$('f_notes').value.replace(/\r/g,'').split('\n').map(s=>s.replace(/\s+/g,' ').trim());
@@ -237,7 +283,8 @@ function update(){
   else{['p_day','p_hij','p_greg','p_date_h','p_greg_h'].forEach(i=>set(i,''));document.querySelectorAll('.dt').forEach(e=>e.textContent='');$('p_foot').textContent='';}
   const tv=$('f_time').value;
   if(tv){let[h,m]=tv.split(':');h=+h;set('p_time',`${h%12||12}:${m} ${h<12?'ص':'م'}`)}else set('p_time','');
-  $('p_opts').innerHTML=OPTS.map((o,i)=>{const c=$('c'+i).checked;$('o'+i).classList.toggle('on',c);
+  const any=OPTS.some((o,i)=>$('c'+i).checked);
+  $('p_opts').innerHTML=OPTS.map((o,i)=>{const c=$('c'+i).checked;$('o'+i).classList.toggle('on',c);if(any&&!c)return '';
     const days=o.d&&c?($('d'+i).value||''):'';
     const txt=o.d?`${o.t} خلال مدة <span class="f s">${days}</span> أيام عمل، تبدأ من تاريخ الزيارة.`:o.t+'.';
     return `<div class="chk"><span class="box">${c?'✓':''}</span><span>${txt}</span></div>`}).join('');
@@ -265,7 +312,7 @@ function makePad(cid,imgId,clrId){
   c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
   $(clrId).addEventListener('click',()=>{x.clearRect(0,0,c.width,c.height);dirty=false;const im=$(imgId);im.hidden=true;im.removeAttribute('src')});
 }
-makePad('pad1','i1','clr1');makePad('pad2','i2','clr2');
+makePad('pad1','i1','clr1');
 update();
 
 function fileName(ext){const n=(val('f_name')||'منشأة').replace(/[\\/:*?"<>|]/g,'-').slice(0,60);

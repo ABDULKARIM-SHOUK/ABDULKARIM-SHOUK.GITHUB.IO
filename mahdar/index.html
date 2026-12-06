@@ -307,7 +307,8 @@ table.sigt img{height:38px}
         </div>
       </div>
       <div class="foot6"><span id="p_foot"></span><span id="p_pages">صفحة 1 من 1</span></div>
-    </div></div>
+    </div>
+  </div></div>
 
   <section class="panel">
     <div class="actions">
@@ -455,7 +456,7 @@ $('btnPng').addEventListener('click',async()=>{
 (function(){const skip=['مؤسسة','شركة','مصنع','محل','محلات','معرض','مركز','مجموعة','مكتب'];
 function mono(){const w=(document.getElementById('f_name').value||'').trim().split(/\s+/).filter(Boolean);
   let x=w.find(t=>!skip.includes(t))||w[0]||'م';
-  document.getElementById('p_rpt_s').textContent=document.getElementById('f_rpt').value.trim();document.getElementById('p_cmob').textContent=document.getElementById('f_cmob').value.trim();document.getElementById('p_notes').classList.toggle('empty',!document.getElementById('f_notes').value.trim());}
+  document.getElementById('p_rpt_s').textContent=document.getElementById('f_rpt').value.trim();document.getElementById('p_cmob').textContent=document.getElementById('f_cmob').value.trim();document.getElementById('p_notes').classList.toggle('empty',!document.getElementById('f_notes').value.trim());if(typeof fit==='function')fit();}
 document.addEventListener('input',mono);mono();})();
 </script>
 <script>

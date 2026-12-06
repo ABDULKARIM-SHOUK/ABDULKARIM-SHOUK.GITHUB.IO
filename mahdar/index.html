@@ -207,6 +207,70 @@ table.sigt img{height:38px}
 .attpage .ai{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 44px}
 .attpage .ai img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #d7e2e0;border-radius:6px}
 .attpage .af{background:#075a53;color:#e6f2f0;font-size:12px;padding:9px 44px 10px;display:flex;justify-content:space-between;box-shadow:inset 0 3px 0 #c79a2b}
+/* ---------- 1+2: steps + fixed bottom bar ---------- */
+.stepper{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 12px;margin:-6px 0 0}
+.stepper .dots{display:flex;justify-content:space-between;gap:6px}
+.stepper .dot{flex:1;text-align:center;font-size:.8rem;color:var(--muted);font-weight:600}
+.stepper .dot i{display:flex;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;
+  border:2px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800}
+.stepper .dot.on i{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.stepper .dot.done i{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.stepper .dot.on{color:var(--accent)}
+.stepper .bar{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}
+.stepper .bar b{display:block;height:100%;background:var(--accent);transition:width .25s}
+[data-step][hidden]{display:none!important}
+body.steps{padding-bottom:110px!important}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bottombar button{flex:1;padding:13px 10px;font-size:1rem}
+.bottombar button.ghost{flex:.7;padding:13px 10px;font-size:1rem}
+.dlpanel-hide{display:none!important}
+/* ---------- 3: icons on options ---------- */
+.opt .ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.opt.on .ico{background:var(--accent);color:var(--accent-fg)}
+.opt .ico svg{width:22px;height:22px}
+/* ---------- 4: format hints ---------- */
+.hint{font-size:.8rem;color:#c0392b;font-weight:600;min-height:0}
+.hint:empty{display:none}
+.field input.ok{border-color:#2e8b57}
+/* ---------- 5: field mode ---------- */
+.fieldbtn{align-self:flex-start;font-size:.85rem;padding:6px 12px}
+html.fieldmode body{font-size:18px}
+html.fieldmode input,html.fieldmode textarea{font-size:19px;padding:13px 12px;border-width:2px;border-color:#7b8a87;background:#fff;color:#000}
+html.fieldmode .field label{font-size:1rem;color:#000}
+html.fieldmode .panel{border-width:2px;border-color:#9aa8a5}
+html.fieldmode .panel h2{font-size:1.15rem}
+html.fieldmode button{font-size:1.05rem;padding:13px 20px}
+html.fieldmode .opt{padding:14px;font-size:1.05rem;border-width:2px}
+html.fieldmode .opt input[type=radio]{width:26px;height:26px}
+/* ---------- 6: full-screen preview ---------- */
+.pvbtn{width:100%;padding:12px}
+.pv{position:fixed;inset:0;z-index:50;background:rgba(20,28,27,.92);display:flex;flex-direction:column}
+.pv[hidden]{display:none}
+.pv .pvtop{display:flex;gap:8px;align-items:center;padding:10px 14px calc(10px);color:#fff}
+.pv .pvtop b{flex:1;font-size:1rem}
+.pv .pvtop button{background:#fff;color:#075a53;border:none;padding:7px 14px;min-width:44px}
+.pv .pvbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.pv .pvin{transform-origin:top right;margin:0 auto}
+/* ---------- 7: page break marker ---------- */
+.pgbreak{position:absolute;left:0;right:0;height:0;border-top:2px dashed #c0392b;z-index:5}
+.pgbreak span{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#c0392b;color:#fff;font:700 12px "Tajawal",sans-serif;padding:3px 12px;border-radius:12px}
+/* ---------- 8: watermark ---------- */
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;z-index:0}
+.wm span{transform:rotate(-30deg);font:800 74px "Tajawal",sans-serif;color:#0b8a7f;opacity:.06;white-space:nowrap}
+.ltr6>.band,.ltr6>.lh6,.ltr6>.body6,.ltr6>.foot6{position:relative;z-index:1}
+
+.reasonf{flex-basis:100%;margin-top:4px}
+.reasonf label{color:#c0392b!important}
+.reasonf textarea.bad{border-color:#c0392b;background:#fdecea}
+.ltr6 .rs6{display:inline;text-align:right;min-width:0;padding:0 4px}
+
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;
+  box-sizing:border-box;min-height:44px;line-height:1.4;text-align:right}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:right;margin:0}
+.field{min-width:0}
+
+.ltr6 .f:not(.dl6){background:none!important;border-radius:0;padding:0 4px}
 </style>
 </head><body>
 <div class="wrap">
@@ -231,8 +295,8 @@ table.sigt img{height:38px}
       <div class="field"><label for="f_date">تاريخ الزيارة</label><input id="f_date" type="date"></div>
       <div class="field"><label for="f_time">وقت الزيارة</label><input id="f_time" type="time"></div>
       <div class="field"><label for="f_rep">اسم ممثل المنشأة (مقدّم الإفادة)</label><input id="f_rep" autocomplete="off"></div>
-      <div class="field"><label for="f_id">رقم هوية الممثل</label><input id="f_id" inputmode="numeric" autocomplete="off"></div>
-      <div class="field"><label for="f_mob">جوال الممثل</label><input id="f_mob" inputmode="tel" autocomplete="off"></div>
+      <div class="field"><label for="f_id">رقم هوية الممثل <span style="font-weight:400">(اختياري)</span></label><input id="f_id" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="f_mob">جوال أو هاتف الممثل</label><input id="f_mob" inputmode="tel" autocomplete="off"></div>
       <div class="field"><label for="f_rpt">رقم البلاغ</label><input id="f_rpt" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="f_cons">اسم المستهلك مقدّم البلاغ</label><input id="f_cons" autocomplete="off"></div>
       <div class="field"><label for="f_cmob">جوال المستهلك</label><input id="f_cmob" inputmode="tel" autocomplete="off"></div>
@@ -289,7 +353,7 @@ table.sigt img{height:38px}
           بأنه في يوم <span class="f" id="p_day"></span> الموافق <span class="f" id="p_hij"></span> الموافق <span class="nw"><span class="f" id="p_greg"></span>،</span>
           وفي تمام الساعة <span class="f s" id="p_time"></span>، تمت زيارة منشأتنا من قبل الجهة الرقابية المختصة
           بشأن البلاغ رقم <span class="f" id="p_rpt"></span> المقدَّم من المستهلك <span class="f" id="p_cons"></span> جوال رقم <span class="f" id="p_cmob"></span> ضد منشأتنا،
-          وقد حضر عنا السيد/ <span class="f" id="p_rep"></span> بصفته ممثلاً للمنشأة، ويحمل هوية رقم <span class="nw"><span class="f" id="p_id"></span>.</span>
+          وقد حضر عنا السيد/ <span class="f" id="p_rep"></span> بصفته ممثلاً للمنشأة<span id="idc">، ويحمل هوية رقم <span class="nw"><span class="f" id="p_id"></span></span></span>.
         </p>
         <p class="para">وبعد الاطلاع على البلاغ ومناقشته مع المستهلك، فإننا نفيد بما يأتي:</p>
         <div class="chks" id="p_opts"></div>
@@ -301,7 +365,7 @@ table.sigt img{height:38px}
             <div class="role6">ممثل المنشأة</div>
             <div class="nm6"><bdi id="p_rep2"></bdi></div>
             <div class="sg6"><img id="i1" alt="" hidden></div>
-            <div class="ln6"><span>الجوال:</span> <bdi id="p_mob"></bdi></div>
+            <div class="ln6"><span>الجوال / الهاتف:</span> <bdi id="p_mob"></bdi></div>
             <div class="ln6"><span>التاريخ:</span> <bdi class="dt"></bdi></div>
           </div>
         </div>
@@ -369,10 +433,12 @@ function update(){
   const tv=$('f_time').value;
   if(tv){let[h,m]=tv.split(':');h=+h;set('p_time',`${h%12||12}:${m} ${h<12?'ص':'م'}`)}else set('p_time','');
   const any=OPTS.some((o,i)=>$('c'+i).checked);
-  $('p_opts').innerHTML=OPTS.map((o,i)=>{const c=$('c'+i).checked;$('o'+i).classList.toggle('on',c);if(any&&!c)return '';
+  $('p_opts').innerHTML=OPTS.map((o,i)=>{const c=$('c'+i).checked;$('o'+i).classList.toggle('on',c);if(!c)return '';
     const days=o.d&&c?($('d'+i).value||''):'';
     const dl=days?deadline($('f_date').value,+days):'';
-    const txt=o.d?`${o.t} خلال مدة <span class="f s">${days}</span> أيام عمل، تبدأ من تاريخ الزيارة${dl?`، وتنتهي المهلة يوم <span class="f dl6">${dl}</span>`:''}.`:o.t+'.';
+    const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+    const rs=(i===4&&$('f_reason'))?$('f_reason').value.trim().replace(/\s+/g,' '):'';
+    const txt=o.d?`${o.t} خلال مدة <span class="f s">${days}</span> أيام عمل، تبدأ من تاريخ الزيارة${dl?`، وتنتهي المهلة يوم <span class="f dl6">${dl}</span>`:''}.`:o.t+(rs?`، وذلك بسبب: <span class="f rs6">${esc(rs)}</span>`:'')+'.';
     return `<div class="chk"><span class="box">${c?'✓':''}</span><span>${txt}</span></div>`}).join('');
   fit();
 }
@@ -438,8 +504,8 @@ document.addEventListener('input',()=>{if(ready){ready=null;$('ready').hidden=tr
 $('btnPdf').addEventListener('click',async()=>{
   busy(true,'جارٍ إنشاء ملف PDF…');
   try{const cv=await capture();const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
-    let w=210,h=cv.height*w/cv.width;if(h>297){h=297;w=cv.width*h/cv.height}
-    pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',(210-w)/2,0,w,h);
+    if(window.splitPDF){splitPDF(pdf,cv)}else{let w=210,h=cv.height*w/cv.width;if(h>297){h=297;w=cv.width*h/cv.height}
+    pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',(210-w)/2,0,w,h);}
     if(window.addAttachments)await window.addAttachments(pdf);
     offer(pdf.output('blob'),fileName('pdf'),'application/pdf');
   }catch(e){busy(false,'تعذّر إنشاء الملف. تأكد من اتصال الإنترنت وحاول مرة أخرى.')}
@@ -462,10 +528,12 @@ document.addEventListener('input',mono);mono();})();
 <script>
 (function(){
 const REQ=[['f_name','اسم المنشأة'],['f_cr','السجل التجاري'],['f_loc','العنوان'],['f_rpt','رقم البلاغ'],
-  ['f_rep','اسم ممثل المنشأة'],['f_id','رقم هوية الممثل'],['f_mob','جوال ممثل المنشأة'],['f_cons','اسم المستهلك'],['f_cmob','جوال المستهلك']];
+  ['f_rep','اسم ممثل المنشأة'],['f_mob','جوال أو هاتف الممثل'],['f_cons','اسم المستهلك'],['f_cmob','جوال المستهلك']];
 function check(){let miss=[],first=null;
   document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));document.querySelectorAll('.badf').forEach(e=>e.classList.remove('badf'));
   for(const [id,lb] of REQ){const el=document.getElementById(id);if(!el.value.trim()){el.classList.add('bad');el.parentElement.classList.add('badf');miss.push(lb);first=first||el}}
+  const rz=document.getElementById('f_reason');if(rz)rz.classList.remove('bad');
+  if(document.getElementById('c4').checked&&rz&&!rz.value.trim()){rz.classList.add('bad');miss.push('سبب عدم التوصل لتسوية');first=first||rz}
   const radios=[...document.querySelectorAll('input[name=agree]')],opts=document.getElementById('opts');opts.classList.remove('badopts');
   if(!radios.some(r=>r.checked)&&!document.getElementById('f_notes').value.trim()){opts.classList.add('badopts');miss.push('اختيار أحد الحلول أو كتابة ملاحظة');first=first||opts}
   radios.forEach(r=>{if(!r.checked)return;const i=r.id.slice(1),d=document.getElementById('d'+i);
@@ -518,11 +586,119 @@ function sync(){$('clrWrap').hidden=![...document.querySelectorAll('input[name=a
 $('clrOpt').onclick=clearOpt;
 // tapping an already-selected option unselects it
 let was=null;
-document.addEventListener('pointerdown',e=>{const o=e.target.closest('.opt');if(!o||e.target.type==='number'){was=null;return}
+document.addEventListener('pointerdown',e=>{const o=e.target.closest('.opt');if(!o||(e.target.type==='number'||e.target.closest('.reasonf'))){was=null;return}
   const r=o.querySelector('input[type=radio]');was=r&&r.checked?r:null},true);
-document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||e.target.type==='number')return;
+document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||(e.target.type==='number'||e.target.closest('.reasonf')))return;
   const r=o.querySelector('input[type=radio]');if(was&&was===r){e.preventDefault();was=null;setTimeout(clearOpt,0)}},true);
 document.addEventListener('change',sync);document.addEventListener('input',sync);sync();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const wrap=document.querySelector('.wrap');
+const panels=[...wrap.querySelectorAll(':scope > section.panel')];
+const dl=$('btnPdf').closest('section.panel');
+const label=wrap.querySelector('.preview-label'),frame=$('frame');
+/* ===== 5: field-mode toggle ===== */
+const top=wrap.querySelector('.top');
+const fb=document.createElement('button');fb.type='button';fb.className='ghost fieldbtn';fb.textContent='☀ وضع الميدان (خط أكبر)';
+fb.onclick=()=>{document.documentElement.classList.toggle('fieldmode');fb.textContent=document.documentElement.classList.contains('fieldmode')?'↩ الوضع العادي':'☀ وضع الميدان (خط أكبر)';setTimeout(()=>window.fit&&fit(),50)};
+top.appendChild(fb);
+/* ===== 1: steps ===== */
+const STEPS=['المنشأة والبلاغ','الحل والمرفقات','التوقيع والتنزيل'];
+panels.forEach((p,i)=>{if(p===dl)return;p.dataset.step=i<2?1:i<4?2:3});
+label.dataset.step=3;frame.dataset.step=3;dl.dataset.step=3;
+const st=document.createElement('div');st.className='stepper';
+st.innerHTML='<div class="dots">'+STEPS.map((t,i)=>`<div class="dot" data-i="${i+1}"><i>${i+1}</i>${t}</div>`).join('')+'</div><div class="bar"><b></b></div>';
+top.after(st);
+/* full-screen preview button (6) */
+const pvb=document.createElement('button');pvb.type='button';pvb.className='ghost pvbtn';pvb.textContent='🔍 معاينة الإفادة بملء الشاشة';pvb.dataset.step=3;
+label.before(pvb);
+/* ===== 2: bottom bar ===== */
+const bb=document.createElement('div');bb.className='bottombar';document.body.appendChild(bb);document.body.classList.add('steps');
+dl.querySelector('.actions').classList.add('dlpanel-hide');
+let cur=1;
+function go(n){cur=Math.max(1,Math.min(3,n));
+  document.querySelectorAll('[data-step]').forEach(e=>e.hidden=+e.dataset.step!==cur);
+  st.querySelectorAll('.dot').forEach(d=>{const i=+d.dataset.i;d.classList.toggle('on',i===cur);d.classList.toggle('done',i<cur)});
+  st.querySelector('.bar b').style.width=(cur/3*100)+'%';
+  bb.innerHTML='';
+  if(cur>1){const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='السابق';b.onclick=()=>go(cur-1);bb.appendChild(b)}
+  if(cur<3){const b=document.createElement('button');b.type='button';b.textContent='التالي ←';b.onclick=()=>go(cur+1);bb.appendChild(b)}
+  else{[['btnPdf','تنزيل PDF',''],['btnPng','تنزيل صورة','ghost']].forEach(([id,t,c])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;
+    b.onclick=()=>$(id).click();bb.appendChild(b)})}
+  window.scrollTo({top:0});setTimeout(()=>window.fit&&fit(),30)}
+st.querySelectorAll('.dot').forEach(d=>d.onclick=()=>go(+d.dataset.i));
+window.goStep=go;go(1);
+// when the download check finds a missing field, jump to its step
+new MutationObserver(()=>{if(!$('status').classList.contains('err'))return;const f=document.querySelector('.bad,.badopts');if(!f)return;
+  const s=f.closest('[data-step]');if(s&&+s.dataset.step!==cur){go(+s.dataset.step);setTimeout(()=>f.scrollIntoView({block:'center'}),60)}
+  $('status').scrollIntoView&&0}).observe($('status'),{attributes:true,childList:true,characterData:true,subtree:true});
+// show the status message near the bottom bar too
+/* ===== 3: icons ===== */
+const I={tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ wrench:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/>',
+ money:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+ swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ scale:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>'};
+
+/* ===== 4: format checks ===== */
+const FMT={f_mob:[/^0[15]\d{8}$/,'الرقم 10 أرقام ويبدأ بـ 05 للجوال أو 01 للهاتف'],f_cmob:[/^05\d{8}$/,'رقم الجوال 10 أرقام ويبدأ بـ 05'],
+  f_id:[/^[12]\d{9}$/,'رقم الهوية 10 أرقام ويبدأ بـ 1 أو 2'],f_cr:[/^\d{10}$/,'السجل التجاري 10 أرقام']};
+const norm=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s|-/g,'');
+for(const id in FMT){const el=$(id);const h=document.createElement('div');h.className='hint';h.id='h_'+id;el.after(h)}
+function fmtCheck(id,strict){const el=$(id),v=norm(el.value),[re,msg]=FMT[id],h=$('h_'+id);
+  if(!v){h.textContent='';el.classList.remove('ok');return true}
+  const good=re.test(v);el.classList.toggle('ok',good);
+  h.textContent=good?'':(strict||v.length>=10?msg:'');if(!good&&strict)el.classList.add('bad');return good}
+document.addEventListener('input',e=>{if(FMT[e.target.id])fmtCheck(e.target.id,false)});
+document.addEventListener('focusout',e=>{if(FMT[e.target.id])fmtCheck(e.target.id,true)});
+document.addEventListener('click',e=>{if(!e.target.closest('#btnPdf,#btnPng'))return;let bad=null;
+  for(const id in FMT){if(!fmtCheck(id,true))bad=bad||$(id)}
+  if(bad){e.stopImmediatePropagation();e.preventDefault();$('status').textContent='صحّح الأرقام المظلّلة بالأحمر قبل التنزيل.';$('status').classList.add('err');
+    const s=bad.closest('[data-step]');if(s)go(+s.dataset.step);setTimeout(()=>bad.scrollIntoView({block:'center'}),60)}},true);
+/* ===== 6: full-screen preview ===== */
+const pv=document.createElement('div');pv.className='pv';pv.hidden=true;
+pv.innerHTML='<div class="pvtop"><b>معاينة الإفادة</b><button type="button" data-z="-">−</button><button type="button" data-z="+">+</button><button type="button" data-x>إغلاق</button></div><div class="pvbody"><div class="pvin"></div></div>';
+document.body.appendChild(pv);let z=1;
+function pvRender(){const inn=pv.querySelector('.pvin');const c=$('sheet').cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  c.querySelectorAll('.pgbreak').forEach(e=>e.remove());inn.replaceChildren(c);
+  const k=Math.min(1,(pv.clientWidth-16)/794)*z;inn.style.width='794px';inn.style.transform=`scale(${k})`;inn.style.height=(c.offsetHeight*k)+'px';
+  inn.style.marginRight=Math.max(8,(pv.clientWidth-794*k)/2)+'px'}
+pvb.onclick=()=>{z=1;pv.hidden=false;pvRender()};
+pv.addEventListener('click',e=>{if(e.target.dataset.x!==undefined)pv.hidden=true;if(e.target.dataset.z){z=Math.max(.6,Math.min(3,z+(e.target.dataset.z==='+'?.4:-.4)));pvRender()}});
+/* ===== 7: page break + multi-page PDF ===== */
+const sheet=$('sheet');
+function breaks(){sheet.querySelectorAll('.pgbreak').forEach(e=>e.remove());const H=1123,h=sheet.offsetHeight,n=Math.ceil((h-4)/H);
+  for(let i=1;i<n;i++){const d=document.createElement('div');d.className='pgbreak';d.setAttribute('data-html2canvas-ignore','');d.style.top=(i*H)+'px';
+    d.innerHTML=`<span>بداية الصفحة ${i+1}</span>`;sheet.appendChild(d)}
+  const att=(window.ATT||[]).length;$('p_pages').textContent='عدد الصفحات: '+(n+att);sheet.dataset.pages=n}
+sheet.style.position='relative';
+document.addEventListener('input',()=>setTimeout(breaks,0));document.addEventListener('change',()=>setTimeout(breaks,0));setTimeout(breaks,50);
+// split a tall statement into several A4 pages inside the PDF
+window.findCut=function(cv,y,maxUp){const x=cv.getContext('2d'),w=cv.width,x0=Math.round(w*.06),x1=Math.round(w*.94);
+  let run=0;for(let yy=Math.min(y,cv.height-1);yy>y-maxUp;yy--){const d=x.getImageData(x0,yy,x1-x0,1).data;let blank=true;
+    for(let i=0;i<d.length;i+=12){if(d[i]+d[i+1]+d[i+2]<3*228){blank=false;break}}
+    run=blank?run+1:0;if(run>=14)return yy+7}return y};
+window.splitPDF=function(pdf,cv){const pageH=Math.round(cv.width*297/210);let y=0,first=true;
+  while(y<cv.height-4){let h=Math.min(pageH,cv.height-y);if(y+h<cv.height-4)h=findCut(cv,y+h,Math.round(pageH*.25))-y,c=document.createElement('canvas');c.width=cv.width;c.height=pageH;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+    if(!first)pdf.addPage('a4','p');pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);first=false;y+=pageH}};
+/* ===== 8: watermark ===== */
+const wm=document.createElement('div');wm.className='wm';wm.innerHTML='<span></span>';sheet.prepend(wm);
+function wmSet(){wm.firstChild.textContent=$('f_name').value.trim()}
+document.addEventListener('input',wmSet);wmSet();
+})();
+</script>
+<script>
+(function(){const $=id=>document.getElementById(id);
+const o=$('o4');const w=document.createElement('div');w.className='field reasonf';w.hidden=true;
+w.innerHTML='<label for="f_reason">سبب عدم التوصل لتسوية أو حل (إجباري)</label><textarea id="f_reason" rows="2" placeholder="مثال: المستهلك يطلب استرجاع المبلغ والمنشأة ترفض"></textarea>';
+o.appendChild(w);
+function sync(){const on=$('c4').checked;w.hidden=!on;
+  const id=$('f_id').value.trim();$('idc').hidden=!id;if(window.fit)fit()}
+document.addEventListener('change',sync);document.addEventListener('input',e=>{sync();if(e.target.id==='f_reason'&&e.target.value.trim())e.target.classList.remove('bad')});sync();
 })();
 </script>
 </body></html>

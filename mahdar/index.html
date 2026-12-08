@@ -346,6 +346,37 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 /* picker */
 .genbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
 .genbar button{padding:6px 12px;font-size:.85rem}
+.histbtn{align-self:flex-start;font-size:.85rem;padding:6px 12px}
+.toprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hist{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.hist[hidden]{display:none}
+.hist .hh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.hist .hh b{flex:1;font-size:1.1rem;color:var(--accent)}
+.hist .hl{flex:1;overflow:auto;padding:12px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.hist .hnote{font-size:.82rem;color:var(--muted);line-height:1.7;padding:0 2px}
+.hist .hi{background:var(--surface);border:1px solid var(--line);border-right:4px solid var(--accent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.hist .hi .t{font-weight:700;font-size:1rem}
+.hist .hi .m{font-size:.85rem;color:var(--muted);line-height:1.7}
+.hist .hi .s{font-size:.85rem}
+.hist .hi .a{display:flex;gap:8px;margin-top:6px}
+.hist .hi .a button{padding:7px 14px;font-size:.9rem}
+.hist .empty{text-align:center;color:var(--muted);padding:40px 10px;line-height:1.9}
+.hist input[type=search]{margin:12px 16px 0;width:auto}
+.hist .st{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.hist .sth{display:flex;align-items:center;justify-content:space-between}
+.hist .sth b{color:var(--accent);font-size:1rem}
+.hist .sth button{padding:4px 10px;font-size:.8rem}
+.hist .stc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hist .stc div{background:var(--bg);border-radius:10px;padding:10px 6px;text-align:center}
+.hist .stc b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+.hist .stc span{font-size:.78rem;color:var(--muted)}
+.hist .stb{display:flex;flex-direction:column;gap:7px}
+.hist .stb .r{display:grid;grid-template-columns:118px 1fr 26px;align-items:center;gap:8px;font-size:.85rem}
+.hist .stb i{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;display:block}
+.hist .stb em{display:block;height:100%;background:var(--accent);border-radius:6px}
+.hist .stb b{text-align:left}
+.hist .stz{font-size:.85rem;color:var(--muted);text-align:center}
+
 </style>
 </head><body>
 <div class="wrap">
@@ -803,6 +834,65 @@ lab.after(bar);
 $('genNext').onclick=()=>{salt++;$('genReset').hidden=false;apply()};$('genReset').onclick=()=>{salt=0;$('genReset').hidden=true;apply()};
 ['f_cr','f_name'].forEach(id=>$(id).addEventListener('input',()=>{salt=0;$('genReset').hidden=true;apply()}));
 window.genApply=apply;window.genPick=pick;apply();
+})();
+</script>
+<script>
+(function(){const $=id=>document.getElementById(id);
+const KEY='mahdar-history',MAX=400,DAYS=90,SIGKEEP=30;
+const OPTN=['التركيب أو التعديل','الصيانة','رد المبلغ','استبدال المنتج','تعذّر التسوية'];
+function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');const lim=Date.now()-DAYS*864e5;return a.filter(e=>e.at>lim)}catch(e){return []}}
+function store(a){a=a.slice(0,MAX);a.forEach((e,i)=>{if(i>=SIGKEEP)delete e.d.sig});try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function collect(){const d={};document.querySelectorAll('input[id^="f_"]:not([type=file]),textarea[id^="f_"],input[id^="d"][type=number]').forEach(e=>{if(e.value)d[e.id]=e.value});
+  const r=[...document.querySelectorAll('input[name=agree]')].find(x=>x.checked);if(r)d.opt=r.id;
+  const im=$('i1');if(im&&!im.hidden&&im.src)d.sig=im.src;return d}
+window.histSave=function(){const d=collect();if(!d.f_name&&!d.f_rpt)return;let a=load();
+  a=a.filter(e=>!(e.d.f_rpt&&e.d.f_rpt===d.f_rpt&&e.d.f_name===d.f_name));a.unshift({at:Date.now(),d});
+  if(!store(a)){a.forEach(e=>delete e.d.sig);store(a)}count()};
+// save automatically whenever a file is produced
+if(typeof window.offer==='function'){const o=window.offer;window.offer=function(){try{histSave()}catch(e){}return o.apply(this,arguments)}}
+function restore(d){document.querySelectorAll('input[name=agree]').forEach(r=>r.checked=false);
+  document.querySelectorAll('input[id^="f_"]:not([type=file]),textarea[id^="f_"],input[id^="d"][type=number]').forEach(e=>{e.value=d[e.id]||''});
+  if(d.opt&&$(d.opt))$(d.opt).checked=true;
+  const im=$('i1');if(d.sig){im.src=d.sig;im.hidden=false;const c=$('pad1'),x=c.getContext('2d'),p=new Image();p.onload=()=>{const r=c.getBoundingClientRect();x.clearRect(0,0,c.width,c.height);
+    const k=Math.min(r.width/p.width,r.height/p.height,1);x.drawImage(p,(r.width-p.width*k)/2,(r.height-p.height*k)/2,p.width*k,p.height*k)};p.src=d.sig}
+  else{im.hidden=true;im.removeAttribute('src')}
+  document.querySelectorAll('input,textarea').forEach(e=>e.dispatchEvent(new Event('input',{bubbles:true})));document.dispatchEvent(new Event('change'));
+  if(window.goStep)goStep(1)}
+const panel=document.createElement('div');panel.className='hist';panel.hidden=true;
+panel.innerHTML=`<div class="hh"><b>🗂 سجل إفاداتي</b><button type="button" class="ghost" id="hClose">إغلاق</button></div>
+<input type="search" id="hQ" placeholder="ابحث برقم البلاغ أو اسم المنشأة">
+<div class="hl"><div id="hStats"></div><div class="hnote">الإفادات محفوظة على هذا الجوال فقط، وتُحذف تلقائياً بعد ${DAYS} يوماً. التوقيع يُحفظ لآخر ${SIGKEEP} إفادة، والصور المرفقة لا تُحفظ.</div><div id="hItems"></div></div>`;
+document.body.appendChild(panel);
+const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'})};
+
+let mOff=0;
+function stats(){const box=$('hStats'),all=load(),now=new Date(),ref=new Date(now.getFullYear(),now.getMonth()-mOff,1),
+  y=ref.getFullYear(),m=ref.getMonth(),list=all.filter(e=>{const d=new Date(e.at);return d.getFullYear()===y&&d.getMonth()===m});
+  const wk=all.filter(e=>e.at>Date.now()-7*864e5).length;
+  const C=[0,0,0,0,0,0];list.forEach(e=>{const o=e.d.opt?+e.d.opt.slice(1):5;C[o]++});
+  const N=['التركيب أو التعديل','الصيانة','رد المبلغ','استبدال المنتج','تعذّر التسوية','ملاحظات فقط'];
+  const fac=new Set(list.map(e=>e.d.f_cr||e.d.f_name)).size,mx=Math.max(1,...C);
+  const mn=ref.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{month:'long',year:'numeric'});
+  box.innerHTML=`<div class="st"><div class="sth"><button type="button" class="ghost" data-m="1">السابق ›</button><b>${mn}</b><button type="button" class="ghost" data-m="-1" ${mOff?'':'disabled'}>‹ التالي</button></div>
+   <div class="stc"><div><b>${list.length}</b><span>إفادة</span></div><div><b>${fac}</b><span>منشأة</span></div><div><b>${wk}</b><span>آخر 7 أيام</span></div></div>
+   <div class="stb">${N.map((n,i)=>C[i]?`<div class="r"><span>${n}</span><i><em style="width:${C[i]/mx*100}%"></em></i><b>${C[i]}</b></div>`:'').join('')||'<div class="stz">لا توجد إفادات في هذا الشهر.</div>'}</div></div>`;
+  box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mOff=Math.max(0,mOff+ +b.dataset.m);stats()})}
+function render(){stats();const q=$('hQ').value.trim(),a=load().filter(e=>!q||(e.d.f_rpt||'').includes(q)||(e.d.f_name||'').includes(q));const box=$('hItems');
+  if(!a.length){box.innerHTML=`<div class="empty">${q?'لا توجد نتائج.':'لا توجد إفادات محفوظة بعد.<br>كل إفادة تنزّلها تنحفظ هنا تلقائياً.'}</div>`;return}
+  box.replaceChildren(...a.map(e=>{const d=e.d,el=document.createElement('div');el.className='hi';
+    const oi=d.opt?+d.opt.slice(1):-1,days=oi>=0&&oi<4&&d['d'+oi]?` خلال ${d['d'+oi]} أيام عمل`:'';
+    el.innerHTML='<div class="t"></div><div class="m"></div><div class="s"></div><div class="a"><button type="button">فتح وإعادة التنزيل</button><button type="button" class="ghost">حذف</button></div>';
+    el.querySelector('.t').textContent=d.f_name||'منشأة بدون اسم';
+    el.querySelector('.m').textContent='بلاغ رقم '+(d.f_rpt||'—')+' · المستهلك: '+(d.f_cons||'—')+' · '+fmt(e.at);
+    el.querySelector('.s').textContent=oi>=0?('الحل: '+OPTN[oi]+days):(d.f_notes?'ملاحظات فقط':'');
+    const [op,del]=el.querySelectorAll('button');
+    op.onclick=()=>{restore(d);panel.hidden=true};
+    del.onclick=()=>{store(load().filter(x=>x.at!==e.at));render();count()};return el}))}
+$('hQ').oninput=render;$('hClose').onclick=()=>panel.hidden=true;
+const top=document.querySelector('.wrap .top');const row=document.createElement('div');row.className='toprow';
+const fb=top.querySelector('.fieldbtn');const hb=document.createElement('button');hb.type='button';hb.className='ghost histbtn';
+hb.onclick=()=>{$('hQ').value='';render();panel.hidden=false};if(fb){fb.style.marginTop='0';fb.before(row);row.append(fb,hb)}else top.append(row),row.append(hb);
+function count(){const n=load().length;hb.textContent='🗂 سجل إفاداتي'+(n?` (${n})`:'')}count();
 })();
 </script>
 </body></html>

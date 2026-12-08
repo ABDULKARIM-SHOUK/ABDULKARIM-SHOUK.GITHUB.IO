@@ -200,13 +200,13 @@ table.sigt img{height:38px}
 .thumb span{position:absolute;bottom:0;right:0;left:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;text-align:center;padding:2px}
 .attpage{position:fixed;left:-20000px;top:0;width:794px;height:1123px;background:#fff;font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;
   display:flex;flex-direction:column;direction:rtl;color:#1d2725}
-.attpage .ab{height:12px;background:linear-gradient(to left,#075a53 0 55%,#0b8a7f 55% 85%,#c79a2b 85%)}
+.attpage .ab{height:12px;background:linear-gradient(to left,var(--a-td,#075a53) 0 55%,var(--a-t,#0b8a7f) 55% 85%,var(--a-g,#c79a2b) 85%)}
 .attpage .ah{display:flex;justify-content:space-between;align-items:center;padding:18px 44px 14px;border-bottom:1px solid #d7e2e0;background:linear-gradient(#eaf6f4,#fff)}
-.attpage .ah b{font-size:20px;color:#075a53}
+.attpage .ah b{font-size:20px;color:var(--a-td,#075a53)}
 .attpage .ah span{font-size:14px;color:#66727a}
 .attpage .ai{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 44px}
 .attpage .ai img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #d7e2e0;border-radius:6px}
-.attpage .af{background:#075a53;color:#e6f2f0;font-size:12px;padding:9px 44px 10px;display:flex;justify-content:space-between;box-shadow:inset 0 3px 0 #c79a2b}
+.attpage .af{background:var(--a-td,#075a53);color:#fff;font-size:12px;padding:9px 44px 10px;display:flex;justify-content:space-between;box-shadow:inset 0 3px 0 var(--a-g,#c79a2b)}
 /* ---------- 1+2: steps + fixed bottom bar ---------- */
 .stepper{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 12px;margin:-6px 0 0}
 .stepper .dots{display:flex;justify-content:space-between;gap:6px}
@@ -271,6 +271,81 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .field{min-width:0}
 
 .ltr6 .f:not(.dl6){background:none!important;border-radius:0;padding:0 4px}
+/* ===== generated designs: each part picked from the commercial registration number ===== */
+.ltr6.gen{--teal:var(--t);--teal-d:var(--td);--teal-l:var(--tl)}
+.ltr6.gen .wm span{color:var(--t)}
+.ltr6.gen>.lh6{position:relative}
+/* --- header layouts --- */
+.ltr6.hdr1 .band,.ltr6.hdr2 .band,.ltr6.hdr3 .band,.ltr6.hdr4 .band,.ltr6.hdr5 .band{display:none}
+.ltr6.band1 .band{height:8px;background:var(--td)}
+.ltr6.band2 .band{height:6px;background:linear-gradient(to left,var(--g),var(--td),var(--g))}
+.ltr6.band3 .band{height:14px;background:repeating-linear-gradient(135deg,var(--td) 0 10px,var(--t) 10px 20px)}
+/* 1 classic centred */
+.ltr6.hdr1 .lh6{flex-direction:column;align-items:center;text-align:center;background:#fff;padding:34px 60px 0;border:none;gap:12px}
+.ltr6.hdr1 .brand6{border:none;padding:0;justify-content:center}
+.ltr6.hdr1 .lh-name{font-size:30px}
+.ltr6.hdr1 .meta6{display:flex;justify-content:center;gap:34px;width:100%;border-top:1.5px solid var(--td);border-bottom:1.5px solid var(--td);padding:6px 0;min-width:0}
+.ltr6.hdr1 .meta6 div{border:none;padding:0}.ltr6.hdr1 .meta6 span{width:auto}
+/* 2 sidebar */
+.ltr6.hdr2{box-shadow:inset 200px 0 0 var(--td)}
+.ltr6.hdr2 .lh6,.ltr6.hdr2 .body6,.ltr6.hdr2 .foot6{margin-left:200px}
+.ltr6.hdr2>.lh6{position:static}
+.ltr6.hdr2 .lh6{background:#fff;border-bottom:1px solid var(--line);padding:34px 40px 18px}
+.ltr6.hdr2 .brand6{border-right-color:var(--g)}
+.ltr6.hdr2 .meta6{position:absolute;left:0;top:150px;width:200px;padding:0 20px;color:#fff;z-index:2}
+.ltr6.hdr2 .meta6 div{flex-direction:column;gap:2px;border-bottom:1px solid rgba(255,255,255,.2);padding:10px 0}
+.ltr6.hdr2 .meta6 span{color:var(--g2,#fff);width:auto}.ltr6.hdr2 .meta6 b{color:#fff}
+.ltr6.hdr2 .lh6::before{content:"إفادة";position:absolute;left:0;top:44px;width:200px;text-align:center;color:#fff;font:800 34px "Tajawal",sans-serif}
+.ltr6.hdr2 .body6{padding:10px 40px 0}
+/* 3 split blocks */
+.ltr6.hdr3 .lh6{padding:0;background:none;border:none;align-items:stretch;gap:0}
+.ltr6.hdr3 .brand6{background:var(--td);padding:28px 34px;flex:1;border:none}
+.ltr6.hdr3 .lh-name{color:#fff}.ltr6.hdr3 .lh-sub{color:rgba(255,255,255,.82)}
+.ltr6.hdr3 .meta6{background:var(--tl);padding:18px 28px;min-width:260px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 -5px 0 var(--g)}
+/* 4 minimal large */
+.ltr6.hdr4 .lh6{background:#fff;border:none;padding:46px 56px 6px;align-items:flex-end}
+.ltr6.hdr4 .brand6{border:none;padding:0}
+.ltr6.hdr4 .lh-name{font-size:30px;font-weight:800;line-height:1.3;color:var(--td)}
+.ltr6.hdr4 .lh-name::after{content:"";display:block;width:60px;height:5px;background:var(--g);margin-top:10px}
+.ltr6.hdr4 .meta6 div{border:none;padding:1px 0}.ltr6.hdr4 .meta6 span{color:#9a9a9a;font-weight:400}
+.ltr6.hdr4 .body6{padding:14px 56px 0}
+/* 5 centred on tinted panel */
+.ltr6.hdr5 .lh6{flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--tl);border-bottom:3px solid var(--g)}
+.ltr6.hdr5 .brand6{border:none;padding:0;justify-content:center}
+.ltr6.hdr5 .meta6{display:flex;gap:18px;min-width:0}
+.ltr6.hdr5 .meta6 div{border:none;padding:0}.ltr6.hdr5 .meta6 span{width:auto}
+/* 0 default with a plain letterhead background option */
+.ltr6.hdr0.lhw .lh6{background:#fff;border-bottom:2px solid var(--td)}
+/* --- subject line --- */
+.ltr6.sub1 .subj6{background:none;border:none;text-align:center;padding:2px 0}
+.ltr6.sub1 .subj6 *{text-decoration:underline;text-underline-offset:6px}
+.ltr6.sub2 .subj6{background:var(--td);color:#fff;border:none;border-radius:0}
+.ltr6.sub2 .subj6 span{color:var(--g2,var(--g))}.ltr6.sub2 .subj6 b{color:#fff}
+.ltr6.sub3 .subj6{background:none;border:none;border-bottom:1.5px solid var(--td);border-radius:0;padding:4px 0}
+/* --- chosen-solution box --- */
+.ltr6.opt1 .chk{background:#fff;border:1px solid var(--line);border-radius:0}
+.ltr6.opt2 .chk{background:#fff;border:1.5px solid var(--td);border-radius:4px}
+.ltr6.opt3 .chk{background:#fafafa;border-right:3px solid var(--g);border-radius:0}
+/* --- signature block --- */
+.ltr6.sig1 .who6{border:1.5px solid var(--td);padding:10px 18px}
+.ltr6.sig2 .sign6{justify-content:center}
+/* --- footer --- */
+.ltr6.ft1 .foot6{background:#fff;color:var(--grey);box-shadow:none;border-top:3px double var(--td);margin:14px 48px 0;padding:8px 0}
+.ltr6.hdr2.ft1 .foot6{margin-left:240px}
+.ltr6.ft2 .foot6{background:var(--g);color:var(--td);box-shadow:none;font-weight:700}
+.ltr6.ft3 .foot6{background:#fff;color:#9a9a9a;box-shadow:inset 0 1px 0 var(--line)}
+/* --- page frame --- */
+.ltr6.frm1::after,.ltr6.frm2::after,.ltr6.frm3::after{content:"";position:absolute;pointer-events:none;z-index:3}
+.ltr6.frm1::after{inset:10px;border:1px solid var(--line)}
+.ltr6.frm2::after{inset:8px;--L:46px;--T:4px;--c:var(--t);
+  background:linear-gradient(var(--c),var(--c)) top right/var(--L) var(--T) no-repeat,linear-gradient(var(--c),var(--c)) top right/var(--T) var(--L) no-repeat,
+  linear-gradient(var(--c),var(--c)) top left/var(--L) var(--T) no-repeat,linear-gradient(var(--c),var(--c)) top left/var(--T) var(--L) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--L) var(--T) no-repeat,linear-gradient(var(--c),var(--c)) bottom right/var(--T) var(--L) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--L) var(--T) no-repeat,linear-gradient(var(--c),var(--c)) bottom left/var(--T) var(--L) no-repeat}
+.ltr6.frm3::after{top:0;bottom:0;right:0;width:10px;background:linear-gradient(to left,var(--td) 0 6px,var(--g) 6px)}
+/* picker */
+.genbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.genbar button{padding:6px 12px;font-size:.85rem}
 </style>
 </head><body>
 <div class="wrap">
@@ -699,6 +774,36 @@ o.appendChild(w);
 function sync(){const on=$('c4').checked;w.hidden=!on;
   const id=$('f_id').value.trim();$('idc').hidden=!id;if(window.fit)fit()}
 document.addEventListener('change',sync);document.addEventListener('input',e=>{sync();if(e.target.id==='f_reason'&&e.target.value.trim())e.target.classList.remove('bad')});sync();
+})();
+</script>
+<script>
+(function(){const $=id=>document.getElementById(id);const sheet=$('sheet');let salt=0;
+function hash(str){let h=2166136261>>>0;for(const c of str){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h}
+function rng(seed){let x=seed||1;return ()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+const ACC=[[40,70,46],[24,78,50],[null,12,55],[null,0,0]]; // gold, orange, grey of same hue, complementary
+function pick(){const key=($('f_cr').value.replace(/\D/g,'')||$('f_name').value.trim()||'');
+  if(!key&&!salt)return null;const r=rng(hash(key+'#'+salt));for(let i=0;i<3;i++)r();
+  const RANGES=[[345,385],[130,265],[268,330]],tot=RANGES.reduce((t,[a,b])=>t+b-a,0);let hv=Math.floor(r()*tot),hue=0;for(const [a,b] of RANGES){if(hv<b-a){hue=(a+hv)%360;break}hv-=b-a}const sat=40+Math.floor(r()*25),hdr=Math.floor(r()*6),acc=Math.floor(r()*4);
+  return {hue,sat,hdr,acc,band:Math.floor(r()*4),lhw:r()<.5,sub:Math.floor(r()*4),opt:Math.floor(r()*4),sig:Math.floor(r()*3),ft:Math.floor(r()*4),frm:Math.floor(r()*4)}}
+function apply(){const d=pick();
+  sheet.className=sheet.className.split(' ').filter(c=>!/^(gen|hdr\d|band\d|lhw|sub\d|opt\d|sig\d|ft\d|frm\d)$/.test(c)).join(' ');
+  const st=sheet.style;['--t','--td','--tl','--line','--g','--gl','--g2'].forEach(v=>st.removeProperty(v));
+  if(d){const h=d.hue,s=d.sat;
+    st.setProperty('--td',`hsl(${h} ${s}% 22%)`);st.setProperty('--t',`hsl(${h} ${s}% 32%)`);st.setProperty('--tl',`hsl(${h} ${Math.min(s,40)}% 96%)`);
+    st.setProperty('--line',`hsl(${h} 18% 86%)`);
+    let [ah,as,al]=ACC[d.acc];if(ah===null)ah=h;if(d.acc===3){ah=(h+180)%360;as=45;al=42}
+    st.setProperty('--g',`hsl(${ah} ${as}% ${al}%)`);st.setProperty('--gl',`hsl(${ah} ${Math.max(as,30)}% 95%)`);st.setProperty('--g2',`hsl(${ah} ${as}% ${Math.max(al,62)}%)`);
+    let frm=d.frm;if(d.hdr===2&&frm===3)frm=1;
+    sheet.classList.add('gen','hdr'+d.hdr,'sub'+d.sub,'opt'+d.opt,'sig'+d.sig,'ft'+d.ft,'frm'+frm);
+    if(d.hdr===0){sheet.classList.add('band'+d.band);if(d.lhw)sheet.classList.add('lhw')}}
+  const cs=getComputedStyle(sheet),R=document.documentElement.style;['t','td','g'].forEach(v=>R.setProperty('--a-'+v,cs.getPropertyValue('--'+v).trim()));
+  if(window.fit)fit()}
+const lab=document.querySelector('.preview-label');const bar=document.createElement('div');bar.className='genbar';bar.dataset.step=3;
+bar.innerHTML='<span>تصميم الإفادة خاص بهذه المنشأة، ويثبت لها في كل زيارة.</span><button type="button" class="ghost" id="genNext">تصميم آخر</button><button type="button" class="ghost" id="genReset" hidden>رجوع للتصميم الأصلي</button>';
+lab.after(bar);
+$('genNext').onclick=()=>{salt++;$('genReset').hidden=false;apply()};$('genReset').onclick=()=>{salt=0;$('genReset').hidden=true;apply()};
+['f_cr','f_name'].forEach(id=>$(id).addEventListener('input',()=>{salt=0;$('genReset').hidden=true;apply()}));
+window.genApply=apply;window.genPick=pick;apply();
 })();
 </script>
 </body></html>

@@ -370,7 +370,6 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
       <div class="field"><label for="f_date">تاريخ الزيارة</label><input id="f_date" type="date"></div>
       <div class="field"><label for="f_time">وقت الزيارة</label><input id="f_time" type="time"></div>
       <div class="field"><label for="f_rep">اسم ممثل المنشأة (مقدّم الإفادة)</label><input id="f_rep" autocomplete="off"></div>
-      <div class="field"><label for="f_id">رقم هوية الممثل <span style="font-weight:400">(اختياري)</span></label><input id="f_id" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="f_mob">جوال أو هاتف الممثل</label><input id="f_mob" inputmode="tel" autocomplete="off"></div>
       <div class="field"><label for="f_rpt">رقم البلاغ</label><input id="f_rpt" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="f_cons">اسم المستهلك مقدّم البلاغ</label><input id="f_cons" autocomplete="off"></div>
@@ -428,7 +427,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
           بأنه في يوم <span class="f" id="p_day"></span> الموافق <span class="f" id="p_hij"></span> الموافق <span class="nw"><span class="f" id="p_greg"></span>،</span>
           وفي تمام الساعة <span class="f s" id="p_time"></span>، تمت زيارة منشأتنا من قبل الجهة الرقابية المختصة
           بشأن البلاغ رقم <span class="f" id="p_rpt"></span> المقدَّم من المستهلك <span class="f" id="p_cons"></span> جوال رقم <span class="f" id="p_cmob"></span> ضد منشأتنا،
-          وقد حضر عنا السيد/ <span class="f" id="p_rep"></span> بصفته ممثلاً للمنشأة<span id="idc">، ويحمل هوية رقم <span class="nw"><span class="f" id="p_id"></span></span></span>.
+          وقد حضر عنا السيد/ <span class="f" id="p_rep"></span> بصفته ممثلاً للمنشأة.
         </p>
         <p class="para">وبعد الاطلاع على البلاغ ومناقشته مع المستهلك، فإننا نفيد بما يأتي:</p>
         <div class="chks" id="p_opts"></div>
@@ -492,7 +491,7 @@ function update(){
   set('p_name',val('f_name'),'اسم المنشأة');
   set('p_name2',val('f_name'));set('p_cr',val('f_cr'));set('p_cr_h',val('f_cr'));
   set('p_loc',val('f_loc'));$('p_loc_h').textContent=val('f_loc');
-  ['att','rep','id','rpt','cons','mob'].forEach(k=>set('p_'+k,val('f_'+k)));
+  ['att','rep','rpt','cons','mob'].forEach(k=>set('p_'+k,val('f_'+k)));
   // Each typed line becomes its own block with no newline characters inside it,
   // so the PDF export draws whole connected words instead of separate letters.
   const lines=$('f_notes').value.replace(/\r/g,'').split('\n').map(s=>s.replace(/\s+/g,' ').trim());
@@ -720,7 +719,7 @@ const I={tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 
 
 /* ===== 4: format checks ===== */
 const FMT={f_mob:[/^0[15]\d{8}$/,'الرقم 10 أرقام ويبدأ بـ 05 للجوال أو 01 للهاتف'],f_cmob:[/^05\d{8}$/,'رقم الجوال 10 أرقام ويبدأ بـ 05'],
-  f_id:[/^[12]\d{9}$/,'رقم الهوية 10 أرقام ويبدأ بـ 1 أو 2'],f_cr:[/^\d{10}$/,'السجل التجاري 10 أرقام']};
+  f_cr:[/^\d{10}$/,'السجل التجاري 10 أرقام']};
 const norm=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s|-/g,'');
 for(const id in FMT){const el=$(id);const h=document.createElement('div');h.className='hint';h.id='h_'+id;el.after(h)}
 function fmtCheck(id,strict){const el=$(id),v=norm(el.value),[re,msg]=FMT[id],h=$('h_'+id);
@@ -772,7 +771,7 @@ const o=$('o4');const w=document.createElement('div');w.className='field reasonf
 w.innerHTML='<label for="f_reason">سبب عدم التوصل لتسوية أو حل (إجباري)</label><textarea id="f_reason" rows="2" placeholder="مثال: المستهلك يطلب استرجاع المبلغ والمنشأة ترفض"></textarea>';
 o.appendChild(w);
 function sync(){const on=$('c4').checked;w.hidden=!on;
-  const id=$('f_id').value.trim();$('idc').hidden=!id;if(window.fit)fit()}
+  if(window.fit)fit()}
 document.addEventListener('change',sync);document.addEventListener('input',e=>{sync();if(e.target.id==='f_reason'&&e.target.value.trim())e.target.classList.remove('bad')});sync();
 })();
 </script>

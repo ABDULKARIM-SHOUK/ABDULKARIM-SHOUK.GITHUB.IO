@@ -404,7 +404,6 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
       <div class="field"><label for="f_mob">جوال أو هاتف الممثل</label><input id="f_mob" inputmode="tel" autocomplete="off"></div>
       <div class="field"><label for="f_rpt">رقم البلاغ</label><input id="f_rpt" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="f_cons">اسم المستهلك مقدّم البلاغ</label><input id="f_cons" autocomplete="off"></div>
-      <div class="field"><label for="f_cmob">جوال المستهلك</label><input id="f_cmob" inputmode="tel" autocomplete="off"></div>
     </div>
   </section>
 
@@ -457,7 +456,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
           نفيد نحن منشأة <span class="f" id="p_name2"></span> سجل تجاري رقم <span class="f" id="p_cr"></span> الكائنة في <span class="nw"><span class="f" id="p_loc"></span>،</span>
           بأنه في يوم <span class="f" id="p_day"></span> الموافق <span class="f" id="p_hij"></span> الموافق <span class="nw"><span class="f" id="p_greg"></span>،</span>
           وفي تمام الساعة <span class="f s" id="p_time"></span>، تمت زيارة منشأتنا من قبل الجهة الرقابية المختصة
-          بشأن البلاغ رقم <span class="f" id="p_rpt"></span> المقدَّم من المستهلك <span class="f" id="p_cons"></span> جوال رقم <span class="f" id="p_cmob"></span> ضد منشأتنا،
+          بشأن البلاغ رقم <span class="f" id="p_rpt"></span> المقدَّم من المستهلك <span class="f" id="p_cons"></span> ضد منشأتنا،
           وقد حضر عنا السيد/ <span class="f" id="p_rep"></span> بصفته ممثلاً للمنشأة.
         </p>
         <p class="para">وبعد الاطلاع على البلاغ ومناقشته مع المستهلك، فإننا نفيد بما يأتي:</p>
@@ -627,13 +626,13 @@ $('btnPng').addEventListener('click',async()=>{
 (function(){const skip=['مؤسسة','شركة','مصنع','محل','محلات','معرض','مركز','مجموعة','مكتب'];
 function mono(){const w=(document.getElementById('f_name').value||'').trim().split(/\s+/).filter(Boolean);
   let x=w.find(t=>!skip.includes(t))||w[0]||'م';
-  document.getElementById('p_rpt_s').textContent=document.getElementById('f_rpt').value.trim();document.getElementById('p_cmob').textContent=document.getElementById('f_cmob').value.trim();document.getElementById('p_notes').classList.toggle('empty',!document.getElementById('f_notes').value.trim());if(typeof fit==='function')fit();}
+  document.getElementById('p_rpt_s').textContent=document.getElementById('f_rpt').value.trim();document.getElementById('p_notes').classList.toggle('empty',!document.getElementById('f_notes').value.trim());if(typeof fit==='function')fit();}
 document.addEventListener('input',mono);mono();})();
 </script>
 <script>
 (function(){
 const REQ=[['f_name','اسم المنشأة'],['f_cr','السجل التجاري'],['f_loc','العنوان'],['f_rpt','رقم البلاغ'],
-  ['f_rep','اسم ممثل المنشأة'],['f_mob','جوال أو هاتف الممثل'],['f_cons','اسم المستهلك'],['f_cmob','جوال المستهلك']];
+  ['f_rep','اسم ممثل المنشأة'],['f_mob','جوال أو هاتف الممثل'],['f_cons','اسم المستهلك']];
 function check(){let miss=[],first=null;
   document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));document.querySelectorAll('.badf').forEach(e=>e.classList.remove('badf'));
   for(const [id,lb] of REQ){const el=document.getElementById(id);if(!el.value.trim()){el.classList.add('bad');el.parentElement.classList.add('badf');miss.push(lb);first=first||el}}
@@ -749,7 +748,7 @@ const I={tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 
  scale:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>'};
 
 /* ===== 4: format checks ===== */
-const FMT={f_mob:[/^0[15]\d{8}$/,'الرقم 10 أرقام ويبدأ بـ 05 للجوال أو 01 للهاتف'],f_cmob:[/^05\d{8}$/,'رقم الجوال 10 أرقام ويبدأ بـ 05'],
+const FMT={f_mob:[/^0[15]\d{8}$/,'الرقم 10 أرقام ويبدأ بـ 05 للجوال أو 01 للهاتف'],
   f_cr:[/^\d{10}$/,'السجل التجاري 10 أرقام']};
 const norm=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s|-/g,'');
 for(const id in FMT){const el=$(id);const h=document.createElement('div');h.className='hint';h.id='h_'+id;el.after(h)}
@@ -838,9 +837,12 @@ window.genApply=apply;window.genPick=pick;apply();
 </script>
 <script>
 (function(){const $=id=>document.getElementById(id);
-const KEY='mahdar-history',MAX=400,DAYS=90,SIGKEEP=30;
+const KEY='mahdar-history',MAX=400,DAYS=30,SIGKEEP=30;
+const mask=v=>{v=String(v).replace(/\D/g,'');return v.length>5?v.slice(0,2)+'x'.repeat(v.length-5)+v.slice(-3):'xxx'};
 const OPTN=['التركيب أو التعديل','الصيانة','رد المبلغ','استبدال المنتج','تعذّر التسوية'];
-function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');const lim=Date.now()-DAYS*864e5;return a.filter(e=>e.at>lim)}catch(e){return []}}
+function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');const lim=Date.now()-DAYS*864e5;let ch=false;
+  a.forEach(e=>{if(e.d&&(e.d.f_cmob||e.d.cmob_m)){delete e.d.f_cmob;delete e.d.cmob_m;ch=true}});
+  const k=a.filter(e=>e.at>lim);if(ch||k.length!==a.length){try{localStorage.setItem(KEY,JSON.stringify(k))}catch(e){}}return k}catch(e){return []}}
 function store(a){a=a.slice(0,MAX);a.forEach((e,i)=>{if(i>=SIGKEEP)delete e.d.sig});try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
 function collect(){const d={};document.querySelectorAll('input[id^="f_"]:not([type=file]),textarea[id^="f_"],input[id^="d"][type=number]').forEach(e=>{if(e.value)d[e.id]=e.value});
   const r=[...document.querySelectorAll('input[name=agree]')].find(x=>x.checked);if(r)d.opt=r.id;
@@ -861,7 +863,7 @@ function restore(d){document.querySelectorAll('input[name=agree]').forEach(r=>r.
 const panel=document.createElement('div');panel.className='hist';panel.hidden=true;
 panel.innerHTML=`<div class="hh"><b>🗂 سجل إفاداتي</b><button type="button" class="ghost" id="hClose">إغلاق</button></div>
 <input type="search" id="hQ" placeholder="ابحث برقم البلاغ أو اسم المنشأة">
-<div class="hl"><div id="hStats"></div><div class="hnote">الإفادات محفوظة على هذا الجوال فقط، وتُحذف تلقائياً بعد ${DAYS} يوماً. التوقيع يُحفظ لآخر ${SIGKEEP} إفادة، والصور المرفقة لا تُحفظ.</div><div id="hItems"></div></div>`;
+<div class="hl"><div id="hStats"></div><div class="hnote">الإفادات محفوظة على هذا الجوال فقط، وتُحذف تلقائياً بعد ${DAYS} يوماً. الصور المرفقة لا تُحفظ.</div><div id="hItems"></div></div>`;
 document.body.appendChild(panel);
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'})};
 

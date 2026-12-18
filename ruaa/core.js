@@ -118,6 +118,8 @@
     el.innerHTML = art(el.dataset.art, el.dataset.kind, { transparent: inTile, align: inTile ? 'xMinYMax meet' : 'xMidYMax meet', trim: el.classList.contains('art-1') });
   });
 
+  function on(sel, ev, fn) { var el = typeof sel === 'string' ? $(sel) : sel; if (el) el.addEventListener(ev, fn); }
+
   /* ===== الحالة المحفوظة ===== */
   var cart = load('ruaa-cart', []);
   var favs = load('ruaa-favs', []);
@@ -147,6 +149,7 @@
 
   function renderCart() {
     var box = $('#cartItems');
+    if (!box) return;
     if (!cart.length) {
       box.innerHTML = '<div class="cart-empty"><p>سلتكِ فارغة حالياً.</p><a class="btn btn-ghost" href="index.html#shop" data-close>تصفحي المتجر</a></div>';
     } else {
@@ -167,7 +170,7 @@
   function lineOf(k) { return cart.filter(function (l) { return l.key === k; })[0]; }
   function removeLine(k) { cart = cart.filter(function (l) { return l.key !== k; }); }
 
-  $('#cartItems').addEventListener('click', function (e) {
+  on('#cartItems', 'click', function (e) {
     var t = e.target, k;
     if (t.closest('[data-close]')) { closeCart(true); return; }
     if ((k = t.dataset.inc)) { lineOf(k).qty++; }
@@ -182,6 +185,7 @@
   function updateBadges(which) {
     var c = cart.reduce(function (s, l) { return s + l.qty; }, 0);
     var cb = $('#cartCount'), wb = $('#wishCount');
+    if (!cb || !wb) return;
     cb.hidden = !c; cb.textContent = ar(c);
     wb.hidden = !favs.length; wb.textContent = ar(favs.length);
     $('#cartBtn').setAttribute('aria-label', 'السلة، ' + ar(c) + ' منتجات');
@@ -207,10 +211,10 @@
     document.body.style.overflow = '';
     if (keepFocus !== true) $('#cartBtn').focus();
   }
-  $('#cartBtn').addEventListener('click', openCart);
-  $('#closeCart').addEventListener('click', closeCart);
-  overlay.addEventListener('click', closeCart);
-  drawer.addEventListener('keydown', function (e) {
+  on('#cartBtn', 'click', openCart);
+  on('#closeCart', 'click', closeCart);
+  on(overlay, 'click', closeCart);
+  on(drawer, 'keydown', function (e) {
     if (e.key !== 'Tab') return;
     var f = $$('button, a[href], select, input', drawer).filter(function (x) { return !x.disabled && x.offsetParent && x.tabIndex !== -1; });
     if (!f.length) return;
@@ -218,18 +222,13 @@
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
 
-  $('#checkout').addEventListener('click', function () {
+  on('#checkout', 'click', function () {
     if (!cart.length) { toast('السلة فارغة'); return; }
-    var msg = 'السلام عليكم، أرغب بطلب:\n' + cart.map(function (l) {
-      var p = byId(l.id);
-      return '• ' + p.name + ' — ' + colorOf(l.color).name + (l.size ? ' — مقاس ' + l.size : '') + ' × ' + l.qty;
-    }).join('\n');
-    if (!STORE_WHATSAPP) { toast('مؤقت: رقم واتساب المتجر لم يُضف بعد'); return; }
-    window.open('https://wa.me/' + STORE_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    location.href = 'checkout.html';
   });
 
   /* ===== الوضع الداكن ===== */
-  $('#themeBtn').addEventListener('click', function () {
+  on('#themeBtn', 'click', function () {
     var root = document.documentElement;
     var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     root.dataset.theme = dark ? 'light' : 'dark';
@@ -239,19 +238,19 @@
 
   /* ===== القائمة على الجوال ===== */
   var nav = $('#mainNav'), menuBtn = $('#menuBtn');
-  function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة'); }
-  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  function setMenu(open) { if (!nav) return; nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة'); }
+  on(menuBtn, 'click', function () { setMenu(!nav.classList.contains('open')); });
+  on(nav, 'click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (!drawer.hidden) closeCart();
-    else if (nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    if (drawer && !drawer.hidden) closeCart();
+    else if (nav && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
 
   /* ===== الهيدر والظهور عند التمرير ===== */
   var header = $('.site-header');
-  addEventListener('scroll', function () { header.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  if (header) addEventListener('scroll', function () { header.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
   function observeReveal(root) {
     var els = $$('.reveal:not(.in)', root);
     if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
@@ -269,6 +268,7 @@
     COLORS: COLORS, CATS: CATS, SIZES: SIZES, PRODUCTS: PRODUCTS,
     $: $, $$: $$, byId: byId, colorOf: colorOf, ar: ar, esc: esc, load: load, save: save, link: link,
     priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, toast: toast,
+    STORE_WHATSAPP: STORE_WHATSAPP, cart: function () { return cart; }, clearCart: function () { cart = []; save('ruaa-cart', cart); updateBadges(); },
     favs: favs, isFav: isFav, toggleFav: toggleFav, addToCart: addToCart, openCart: openCart, observeReveal: observeReveal
   };
 })();

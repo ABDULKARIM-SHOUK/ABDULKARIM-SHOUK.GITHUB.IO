@@ -13,7 +13,9 @@
     { id: 'rose', name: 'وردي ترابي', hex: '#C9A9A3' },
     { id: 'beige', name: 'بيج', hex: '#D8C3A5' },
     { id: 'olive', name: 'زيتي', hex: '#8E9C86' },
-    { id: 'taupe', name: 'بني فاتح', hex: '#B49C84' }
+    { id: 'taupe', name: 'بني فاتح', hex: '#B49C84' },
+    { id: 'slate', name: 'رمادي مزرق', hex: '#7E8FA0' },
+    { id: 'blush', name: 'بيج وردي', hex: '#D9C3BA' }
   ];
   var CATS = { abaya: 'عبايات', tarha: 'طرح وشيلات', acc: 'إكسسوارات' };
   var SIZES = [50, 52, 54, 56, 58, 60, 62];
@@ -34,8 +36,13 @@
       desc: 'ياقة صغيرة وأزرار مخفية، وتطريز أسود على أسود رقيق على طرف الكم.', fabric: '‹نوع القماش›', fit: 'بياقة صغيرة وأزرار مخفية' },
     { id: 17, cat: 'abaya', name: 'عباءة «ليل» بالكاب', colors: ['black'], price: null, tag: 'كلاسيكية', photos: { front: 'assets/layl-cape-front.webp', back: 'assets/layl-cape-back.webp', side: 'assets/layl-cape-side.webp', detail: 'assets/layl-cape-detail.webp' },
       desc: 'طبقة شيفون خفيفة على الكتفين تنسدل من الخلف مثل الكاب القصير.', fabric: 'شيفون للطبقة العلوية، والأساس ‹نوع القماش›', fit: 'بطبقة كاب قصيرة' },
-    { id: 2, cat: 'abaya', name: 'عباءة «سَحَر» كريب مطرزة', colors: ['navy', 'black'], price: null, trim: true,
-      desc: 'كريب منسدل بتطريز ذهبي رفيع على الأطراف والأكمام، لإطلالة مسائية هادئة.', fabric: 'كريب', fit: 'منسدلة' },
+    // «سَحَر»: ثلاث نسخ، لكل لون تطريزه وصوره
+    { id: 2, cat: 'abaya', name: 'عباءة «سَحَر» كريب مطرزة', colors: ['slate', 'black', 'blush'], price: null, trim: true, tag: 'ثلاث نسخ',
+      photos: { slate: { front: 'assets/sahar-slate-front.webp', back: 'assets/sahar-slate-back.webp', side: 'assets/sahar-slate-side.webp', detail: 'assets/sahar-slate-detail.webp' },
+        black: { front: 'assets/sahar-black-front.webp', back: 'assets/sahar-black-back.webp', side: 'assets/sahar-black-side.webp', detail: 'assets/sahar-black-detail.webp' },
+        blush: { front: 'assets/sahar-blush-front.webp', back: 'assets/sahar-blush-back.webp', side: 'assets/sahar-blush-side.webp', detail: 'assets/sahar-blush-detail.webp' } },
+      notes: { slate: 'هلال ونجوم صغيرة فضية على الكم والحافة.', black: 'خطوط موجية ذهبية ووردية على الصدر والكم، مثل أول نور الفجر.', blush: 'ورود صغيرة بيضاء وذهبية متباعدة على الأكمام فقط.' },
+      desc: 'كريب مطرز بثلاث نسخ، لكل لون تطريزه الخاص.', fabric: 'كريب', fit: 'منسدلة' },
     { id: 3, cat: 'abaya', name: 'عباءة «برقوق» للمناسبات', colors: ['plum'], price: null, trim: true, tag: 'جديد', img: 'assets/p3.webp',
       desc: 'لون برقوقي عميق وتطريز ناعم، صُممت لمناسبات العيد والزيارات العائلية.', fabric: 'كريب ثقيل', fit: 'واسعة' },
     { id: 4, cat: 'abaya', name: 'عباءة «رمل» بأكمام واسعة', colors: ['beige', 'rose'], price: null,
@@ -459,7 +466,8 @@
   function media(p, color, opts) {
     opts = opts || {};
     var view = opts.view || 'front';
-    var src = color === p.colors[0] ? (p.photos ? p.photos[view] : (view === 'front' ? p.img : null)) : null;
+    var set = p.photos ? (p.photos[color] || (color === p.colors[0] && p.photos.front ? p.photos : null)) : null;
+    var src = set ? set[view] : (color === p.colors[0] && view === 'front' ? p.img : null);
     if (src) return '<img class="p-photo" src="' + src + '" alt="" loading="lazy">';
     return art(colorOf(color).hex, p.cat, { trim: p.trim, view: opts.view });
   }

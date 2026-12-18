@@ -183,3 +183,4 @@ h1,h2,h3{font-weight:500}
 .tile-ph{position:absolute;top:8px;inset-inline-start:8px;font-size:.7rem}
 .hero-media img{object-position:22% 40%}
 @media (max-width:820px){ .hero-media{aspect-ratio:16/11} .hero-media img{object-position:18% 50%} }
+.color-note{margin:2px 0 10px;color:var(--muted);font-size:.9rem}

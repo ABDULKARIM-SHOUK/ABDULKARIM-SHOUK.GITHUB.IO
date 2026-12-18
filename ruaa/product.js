@@ -101,6 +101,7 @@
 
     '<form id="buyForm" novalidate>' +
       '<fieldset class="opt"><legend>اللون: <b id="colorName">' + R.colorOf(state.color).name + '</b></legend>' +
+        (p.notes ? '<p class="color-note" id="colorNote" aria-live="polite">' + esc(p.notes[state.color] || '') + '</p>' : '') +
         '<div class="color-pills">' + p.colors.map(function (id) {
           var c = R.colorOf(id);
           return '<label class="cpill" title="' + c.name + '"><input type="radio" name="color" value="' + id + '"' + (id === state.color ? ' checked' : '') + ' aria-label="' + c.name + '">' +
@@ -145,6 +146,7 @@
     if (e.target.name === 'color') {
       state.color = e.target.value;
       $('#colorName').textContent = R.colorOf(state.color).name;
+      if (p.notes) $('#colorNote').textContent = p.notes[state.color] || '';
       renderGallery();
       params.set('color', state.color);
       history.replaceState(null, '', '?' + params.toString());

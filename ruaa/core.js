@@ -29,25 +29,28 @@
   function views(base) {
     return { front: 'assets/' + base + '-front.webp', back: 'assets/' + base + '-back.webp', side: 'assets/' + base + '-side.webp', detail: 'assets/' + base + '-detail.webp' };
   }
-  function family(prefix, colors) {
+  // sims: الألوان التي نجحت محاكاتها فقط؛ بقية الألوان تُعرض بصور اللون الأصلي مع تنبيه
+  function family(prefix, colors, sims) {
     var out = {};
     colors.forEach(function (c, i) {
-      var v = views(i === 0 ? prefix : prefix + '-in-' + c);
-      if (i) v.sim = true;
+      var v;
+      if (i === 0) v = views(prefix);
+      else if ((sims || []).indexOf(c) > -1) { v = views(prefix + '-in-' + c); v.sim = true; }
+      else { v = views(prefix); v.orig = colors[0]; }
       out[c] = v;
     });
     return out;
   }
-  function design(o) { o.photos = family(o.prefix, o.colors); delete o.prefix; return o; }
+  function design(o) { o.photos = family(o.prefix, o.colors, o.sims); delete o.prefix; delete o.sims; return o; }
 
   // منتجات تجريبية: الأسعار null حتى تُضاف الأسعار الحقيقية، والأوصاف والخامات مؤقتة
   var PRODUCTS = [
     // عبايات يومية عملية: كل تصميم بألوان الصنف الثلاثة (أسود، كحلي، بني فاتح)
-    design({ id: 13, cat: 'abaya', name: 'عباءة الدوام', colors: ['black', 'navy', 'taupe'], prefix: 'daily-black', price: null, tag: 'يومية',
+    design({ id: 13, cat: 'abaya', name: 'عباءة الدوام', colors: ['black', 'navy', 'taupe'], prefix: 'daily-black', sims: ['navy'], price: null, tag: 'يومية',
       desc: 'عباءة عملية للدوام: كريب لا يتجعد، أزرار أمامية، كم عملي، وجيوب مخفية.', fabric: 'كريب لا يتجعد', fit: 'مستقيمة' }),
-    design({ id: 14, cat: 'abaya', name: 'عباءة الجامعة', colors: ['navy', 'black', 'taupe'], prefix: 'daily-navy', price: null, tag: 'يومية',
+    design({ id: 14, cat: 'abaya', name: 'عباءة الجامعة', colors: ['navy', 'black', 'taupe'], prefix: 'daily-navy', sims: ['black'], price: null, tag: 'يومية',
       desc: 'كم بأستك خفيف لا يضايق، وجيب كبير يتسع للجوال، لساعات الجامعة الطويلة.', fabric: '‹نوع القماش›', fit: 'منسدلة' }),
-    design({ id: 15, cat: 'abaya', name: 'عباءة المشاوير المفتوحة', colors: ['taupe', 'black', 'navy'], prefix: 'daily-taupe', price: null, tag: 'يومية',
+    design({ id: 15, cat: 'abaya', name: 'عباءة المشاوير المفتوحة', colors: ['taupe', 'black', 'navy'], prefix: 'daily-taupe', sims: [], price: null, tag: 'يومية',
       desc: 'لفّة مفتوحة خفيفة تُلبس بسرعة، بطول عملي وقماش لا يحتاج كيّاً.', fabric: 'قماش لا يحتاج كيّاً', fit: 'مفتوحة' }),
     // مجموعة «ليل» الكلاسيكية: كلها أسود (لون واحد)
     { id: 1, cat: 'abaya', name: 'عباءة «ليل» حرير مطفي', colors: ['black'], price: null, tag: 'كلاسيكية', photos: views('layl-matte'),
@@ -57,25 +60,25 @@
     { id: 17, cat: 'abaya', name: 'عباءة «ليل» بالكاب', colors: ['black'], price: null, tag: 'كلاسيكية', photos: views('layl-cape'),
       desc: 'طبقة شيفون خفيفة على الكتفين تنسدل من الخلف مثل الكاب القصير.', fabric: 'شيفون للطبقة العلوية، والأساس ‹نوع القماش›', fit: 'بطبقة كاب قصيرة' },
     // «سَحَر» كريب مطرز: ثلاثة تطريزات، كل تطريز بألوان الصنف الثلاثة
-    design({ id: 2, cat: 'abaya', name: 'عباءة «سَحَر» الهلال والنجوم', colors: ['slate', 'black', 'blush'], prefix: 'sahar-slate', price: null, trim: true, tag: 'سَحَر',
+    design({ id: 2, cat: 'abaya', name: 'عباءة «سَحَر» الهلال والنجوم', colors: ['slate', 'black', 'blush'], prefix: 'sahar-slate', sims: ['black', 'blush'], price: null, trim: true, tag: 'سَحَر',
       desc: 'كريب مطرز بهلال ونجوم صغيرة فضية على الكم والحافة.', fabric: 'كريب', fit: 'منسدلة' }),
-    design({ id: 18, cat: 'abaya', name: 'عباءة «سَحَر» موج الفجر', colors: ['black', 'slate', 'blush'], prefix: 'sahar-black', price: null, trim: true, tag: 'سَحَر',
+    design({ id: 18, cat: 'abaya', name: 'عباءة «سَحَر» موج الفجر', colors: ['black', 'slate', 'blush'], prefix: 'sahar-black', sims: [], price: null, trim: true, tag: 'سَحَر',
       desc: 'كريب بخطوط موجية ذهبية ووردية على الصدر والكم، مثل أول نور الفجر.', fabric: 'كريب', fit: 'منسدلة' }),
-    design({ id: 19, cat: 'abaya', name: 'عباءة «سَحَر» الورود', colors: ['blush', 'slate', 'black'], prefix: 'sahar-blush', price: null, trim: true, tag: 'سَحَر',
+    design({ id: 19, cat: 'abaya', name: 'عباءة «سَحَر» الورود', colors: ['blush', 'slate', 'black'], prefix: 'sahar-blush', sims: [], price: null, trim: true, tag: 'سَحَر',
       desc: 'كريب بورود صغيرة بيضاء وذهبية متباعدة على الأكمام فقط.', fabric: 'كريب', fit: 'منسدلة' }),
     // «برقوق» للمناسبات: ثلاثة تصاميم، كل تصميم بدرجات البرقوقي الثلاث
-    design({ id: 3, cat: 'abaya', name: 'عباءة «برقوق» ساتان بأغصان ذهبية', colors: ['plum', 'wine', 'mauve'], prefix: 'barq-satin', price: null, trim: true, tag: 'مناسبات',
+    design({ id: 3, cat: 'abaya', name: 'عباءة «برقوق» ساتان بأغصان ذهبية', colors: ['plum', 'wine', 'mauve'], prefix: 'barq-satin', sims: ['wine'], price: null, trim: true, tag: 'مناسبات',
       desc: 'ساتان مطفي بتطريز ذهبي لأغصان رقيقة على الحافة الأمامية وطرف الكم الواسع.', fabric: 'ساتان مطفي', fit: 'واسعة بكم واسع' }),
-    design({ id: 20, cat: 'abaya', name: 'عباءة «برقوق» المخملية', colors: ['wine', 'plum', 'mauve'], prefix: 'barq-velvet', price: null, trim: true, tag: 'مناسبات',
+    design({ id: 20, cat: 'abaya', name: 'عباءة «برقوق» المخملية', colors: ['wine', 'plum', 'mauve'], prefix: 'barq-velvet', sims: ['plum'], price: null, trim: true, tag: 'مناسبات',
       desc: 'مخمل بشريط كريستال رفيع جاهز مخيط على الياقة وطرف الكم، بلا تطريز يدوي معقد.', fabric: 'مخمل', fit: 'واسعة' }),
-    design({ id: 21, cat: 'abaya', name: 'عباءة «برقوق» شيفون باللؤلؤ', colors: ['mauve', 'plum', 'wine'], prefix: 'barq-chiffon', price: null, trim: true, tag: 'مناسبات',
+    design({ id: 21, cat: 'abaya', name: 'عباءة «برقوق» شيفون باللؤلؤ', colors: ['mauve', 'plum', 'wine'], prefix: 'barq-chiffon', sims: [], price: null, trim: true, tag: 'مناسبات',
       desc: 'شيفون بطبقتين ونقاط لؤلؤ متباعدة على الكتفين والأكمام فقط.', fabric: 'شيفون بطبقتين', fit: 'واسعة' }),
     // «رمل» بأكمام واسعة: ثلاثة تصاميم، كل تصميم بألوان الصنف الثلاثة
-    design({ id: 4, cat: 'abaya', name: 'عباءة «رمل» الكثبان', colors: ['sand', 'ivory', 'dune'], prefix: 'raml-sand', price: null, trim: true, tag: 'رمل',
+    design({ id: 4, cat: 'abaya', name: 'عباءة «رمل» الكثبان', colors: ['sand', 'ivory', 'dune'], prefix: 'raml-sand', sims: ['dune', 'ivory'], price: null, trim: true, tag: 'رمل',
       desc: 'أكمام واسعة بخطوط متموجة بنية وذهبية مثل كثبان الرمل على طرف الكم.', fabric: '‹نوع القماش›', fit: 'واسعة بأكمام واسعة' }),
-    design({ id: 22, cat: 'abaya', name: 'عباءة «رمل» المثلثات', colors: ['ivory', 'sand', 'dune'], prefix: 'raml-ivory', price: null, trim: true, tag: 'رمل',
+    design({ id: 22, cat: 'abaya', name: 'عباءة «رمل» المثلثات', colors: ['ivory', 'sand', 'dune'], prefix: 'raml-ivory', sims: ['sand', 'dune'], price: null, trim: true, tag: 'رمل',
       desc: 'أكمام واسعة بنقشة مثلثات صحراوية بسيطة على الكم والحافة السفلية.', fabric: '‹نوع القماش›', fit: 'واسعة بأكمام واسعة' }),
-    design({ id: 23, cat: 'abaya', name: 'عباءة «رمل» حبات الرمل', colors: ['dune', 'sand', 'ivory'], prefix: 'raml-dune', price: null, trim: true, tag: 'رمل',
+    design({ id: 23, cat: 'abaya', name: 'عباءة «رمل» حبات الرمل', colors: ['dune', 'sand', 'ivory'], prefix: 'raml-dune', sims: ['sand'], price: null, trim: true, tag: 'رمل',
       desc: 'كم شيفون واسع بغرز كريمية متباعدة مثل حبات الرمل.', fabric: 'شيفون للأكمام، والأساس ‹نوع القماش›', fit: 'واسعة بأكمام شيفون' }),
     { id: 5, cat: 'abaya', name: 'عباءة «زيتون» كتان خفيف', colors: ['olive', 'beige'], price: null,
       desc: 'كتان خفيف يسمح بمرور الهواء، بلون زيتي هادئ لإطلالة طبيعية مريحة.', fabric: 'كتان', fit: 'مستقيمة' },
@@ -498,7 +501,8 @@
     var view = opts.view || 'front';
     var set = p.photos ? (p.photos[color] || (color === p.colors[0] && p.photos.front ? p.photos : null)) : null;
     var src = set ? set[view] : (color === p.colors[0] && view === 'front' ? p.img : null);
-    if (src) return '<img class="p-photo" src="' + src + '" alt="" loading="lazy">' + (set && set.sim ? '<span class="ph sim-ph">محاكاة لون</span>' : '');
+    if (src) return '<img class="p-photo" src="' + src + '" alt="" loading="lazy">' +
+      (set && set.sim ? '<span class="ph sim-ph">محاكاة لون</span>' : set && set.orig ? '<span class="ph sim-ph">الصورة باللون الأصلي</span>' : '');
     return art(colorOf(color).hex, p.cat, { trim: p.trim, view: opts.view });
   }
 

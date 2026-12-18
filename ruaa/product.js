@@ -21,14 +21,16 @@
     qty: 1
   };
   // هل لبعض ألوان المنتج صور «محاكاة لون» (إعادة تلوين رقمية)؟
-  var hasSim = !!(p.photos && p.colors.some(function (c) { return p.photos[c] && p.photos[c].sim; }));
+  var hasSim = !!(p.photos && p.colors.some(function (c) { return p.photos[c] && (p.photos[c].sim || p.photos[c].orig); }));
   function colorNote() {
     if (p.notes && p.notes[state.color]) return p.notes[state.color];
     if (!hasSim) return '';
-    return p.photos[state.color] && p.photos[state.color].sim
-      ? 'صور هذا اللون محاكاة رقمية للون على التصميم نفسه، وقد يختلف اللون الفعلي قليلاً.'
-      : 'صور هذا اللون هي الصور الأصلية للتصميم.';
+    var ph = p.photos[state.color] || {};
+    if (ph.sim) return 'صور هذا اللون محاكاة رقمية للون على التصميم نفسه، وقد يختلف اللون الفعلي قليلاً.';
+    if (ph.orig) return 'هذا اللون متاح للتصميم، لكن الصور المعروضة باللون الأصلي (' + R.colorOf(ph.orig).name + ') حتى تتوفر صور هذا اللون.';
+    return 'صور هذا اللون هي الصور الأصلية للتصميم.';
   }
+
   var VIEWS = p.photos ? [
     { id: 'front', name: 'من الأمام' },
     { id: 'back', name: 'من الخلف' },

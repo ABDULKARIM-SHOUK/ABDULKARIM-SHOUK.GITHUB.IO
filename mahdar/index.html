@@ -171,6 +171,9 @@ table.sigt img{height:38px}
 .ltr6 .box{border:2px solid var(--t);border-radius:5px;width:26px;height:24px;color:#fff;font-size:16px;background:#fff}
 .ltr6 .chk .box:not(:empty){background:var(--t)}
 .ltr6 .notes{min-height:72px;font-size:16.5px;background-image:linear-gradient(to bottom,transparent 34px,var(--line) 34px,var(--line) 35px,transparent 35px)}
+.ltr6 .who6 .role6,.ltr6 .who6 .nm6,.ltr6 .who6 .ln6{display:flex;justify-content:center;align-items:baseline;gap:5px;width:100%}
+.ltr6 .xdt{display:none!important}
+.ltr6 .foot6{justify-content:center}
 .ltr6 .closing{font-family:"Tajawal",sans-serif;color:var(--td);font-size:17px;margin:4px 0 0;text-align:center}
 .sign6{display:flex;justify-content:flex-end;align-items:flex-end;margin-top:auto;padding:6px 10px 10px}
 .stamp6{width:120px;height:120px;border-radius:50%;border:2px dashed #b9c7c4;color:#9aa8a5;display:flex;align-items:center;justify-content:center;
@@ -327,7 +330,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .ltr6.opt2 .chk{background:#fff;border:1.5px solid var(--td);border-radius:4px}
 .ltr6.opt3 .chk{background:#fafafa;border-right:3px solid var(--g);border-radius:0}
 /* --- signature block --- */
-.ltr6.sig1 .who6{border:1.5px solid var(--td);padding:10px 18px}
+.ltr6.sig1 .who6{border:none;padding:0}
 .ltr6.sig2 .sign6{justify-content:center}
 /* --- footer --- */
 .ltr6.ft1 .foot6{background:#fff;color:var(--grey);box-shadow:none;border-top:3px double var(--td);margin:14px 48px 0;padding:8px 0}
@@ -448,8 +451,8 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
           </div>
         </div>
         <div class="meta6">
-          <div><span>التاريخ</span><b id="p_date_h"></b></div>
-          <div><span>الموافق</span><b id="p_greg_h"></b></div>
+          <div class="xdt"><span>التاريخ</span><b id="p_date_h"></b></div>
+          <div class="xdt"><span>الموافق</span><b id="p_greg_h"></b></div>
           <div><span>المرفقات</span><b id="p_att"></b></div>
         </div>
       </div>
@@ -476,11 +479,11 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
             <div class="nm6"><bdi id="p_rep2"></bdi></div>
             <div class="sg6"><img id="i1" alt="" hidden></div>
             <div class="ln6"><span>الجوال / الهاتف:</span> <bdi id="p_mob"></bdi></div>
-            <div class="ln6"><span>التاريخ:</span> <bdi class="dt"></bdi></div>
+            <div class="ln6 xdt"><span>التاريخ:</span> <bdi class="dt"></bdi></div>
           </div>
         </div>
       </div>
-      <div class="foot6"><span id="p_foot"></span><span id="p_pages">صفحة 1 من 1</span></div>
+      <div class="foot6"><span id="p_foot" class="xdt"></span><span id="p_pages">صفحة 1 من 1</span></div>
     </div>
   </div></div>
 

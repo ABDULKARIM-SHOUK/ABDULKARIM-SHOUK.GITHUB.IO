@@ -377,6 +377,12 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .hist .stb b{text-align:left}
 .hist .stz{font-size:.85rem;color:var(--muted);text-align:center}
 
+/* filled values flow with the text: no stretched gaps, no fixed blank width around short values */
+.ltr6 .f{display:inline;min-width:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ltr6 .f:empty{display:inline-block;min-width:80px}
+.ltr6 .f.s:empty{min-width:50px}
+.ltr6 .para{word-spacing:normal}
+.ltr6 .f.dl6{display:inline-block}
 </style>
 </head><body>
 <div class="wrap">

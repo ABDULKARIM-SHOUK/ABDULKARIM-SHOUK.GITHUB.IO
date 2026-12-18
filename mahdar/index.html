@@ -142,7 +142,7 @@ table.sigt img{height:38px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
-.ltr6{--t:#0b8a7f;--td:#075a53;--tl:#eaf6f4;--g:#c79a2b;--gl:#fbf5e6;--grey:#66727a;--line:#d7e2e0;--ink:#1d2725;
+.ltr6{--t:#0b8a7f;--td:#075a53;--tl:#eaf6f4;--g:#c79a2b;--gd:#8a6514;--gl:#fbf5e6;--grey:#55616a;--line:#d7e2e0;--ink:#1d2725;
   padding:0;font-family:"Noto Naskh Arabic",serif;color:var(--ink)}
 .ltr6 .band{height:12px;background:linear-gradient(to left,var(--td) 0 55%,var(--t) 55% 85%,var(--g) 85%)}
 .lh6{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 44px 18px;
@@ -161,7 +161,7 @@ table.sigt img{height:38px}
 .to6{display:flex;justify-content:space-between;font-family:"Tajawal",sans-serif;font-weight:800;font-size:17px;color:var(--ink)}
 .greet6{margin:0;font-size:17px}
 .subj6{background:var(--gl);border-right:4px solid var(--g);border-radius:6px;padding:6px 14px;font-family:"Tajawal",sans-serif;font-size:16.5px;font-weight:700}
-.subj6 span{color:var(--g)}
+.subj6 span{color:var(--gd,var(--g))}
 .subj6 b{color:var(--td)}
 .ltr6 .para{font-size:17px;line-height:2.2;text-align:justify;margin:0}
 .ltr6 .f{border-bottom:1.5px dotted var(--t);color:var(--td);font-family:"Tajawal",sans-serif;font-weight:700;min-width:80px;padding:0 6px}
@@ -183,7 +183,7 @@ table.sigt img{height:38px}
 .ln6{font-size:14px;color:var(--grey)}
 .ln6 span{color:var(--td);font-weight:700}
 .foot6{display:flex;justify-content:space-between;background:var(--td);color:#e6f2f0;font-family:"Tajawal",sans-serif;font-size:12px;
-  padding:9px 44px 10px;margin-top:14px;box-shadow:inset 0 3px 0 var(--g)}
+  padding:9px 44px 10px;margin-top:14px;border-top:3px solid var(--g)}
 
 .field input.bad,.opt input.bad{border-color:#c0392b!important;background:#fdecea!important}
 .field.badf label{color:#c0392b}
@@ -287,7 +287,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .ltr6.hdr1 .meta6{display:flex;justify-content:center;gap:34px;width:100%;border-top:1.5px solid var(--td);border-bottom:1.5px solid var(--td);padding:6px 0;min-width:0}
 .ltr6.hdr1 .meta6 div{border:none;padding:0}.ltr6.hdr1 .meta6 span{width:auto}
 /* 2 sidebar */
-.ltr6.hdr2{box-shadow:inset 200px 0 0 var(--td)}
+.ltr6.hdr2{background:linear-gradient(to right,var(--td) 0,var(--td) 200px,var(--paper,#fff) 200px,var(--paper,#fff) 100%)}
 .ltr6.hdr2 .lh6,.ltr6.hdr2 .body6,.ltr6.hdr2 .foot6{margin-left:200px}
 .ltr6.hdr2>.lh6{position:static}
 .ltr6.hdr2 .lh6{background:#fff;border-bottom:1px solid var(--line);padding:34px 40px 18px}
@@ -301,13 +301,13 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .ltr6.hdr3 .lh6{padding:0;background:none;border:none;align-items:stretch;gap:0}
 .ltr6.hdr3 .brand6{background:var(--td);padding:28px 34px;flex:1;border:none}
 .ltr6.hdr3 .lh-name{color:#fff}.ltr6.hdr3 .lh-sub{color:rgba(255,255,255,.82)}
-.ltr6.hdr3 .meta6{background:var(--tl);padding:18px 28px;min-width:260px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 -5px 0 var(--g)}
+.ltr6.hdr3 .meta6{background:var(--tl);padding:18px 28px;min-width:260px;display:flex;flex-direction:column;justify-content:center;border-bottom:5px solid var(--g)}
 /* 4 minimal large */
 .ltr6.hdr4 .lh6{background:#fff;border:none;padding:46px 56px 6px;align-items:flex-end}
 .ltr6.hdr4 .brand6{border:none;padding:0}
 .ltr6.hdr4 .lh-name{font-size:30px;font-weight:800;line-height:1.3;color:var(--td)}
 .ltr6.hdr4 .lh-name::after{content:"";display:block;width:60px;height:5px;background:var(--g);margin-top:10px}
-.ltr6.hdr4 .meta6 div{border:none;padding:1px 0}.ltr6.hdr4 .meta6 span{color:#9a9a9a;font-weight:400}
+.ltr6.hdr4 .meta6 div{border:none;padding:1px 0}.ltr6.hdr4 .meta6 span{color:var(--grey);font-weight:400}
 .ltr6.hdr4 .body6{padding:14px 56px 0}
 /* 5 centred on tinted panel */
 .ltr6.hdr5 .lh6{flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--tl);border-bottom:3px solid var(--g)}
@@ -332,8 +332,8 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 /* --- footer --- */
 .ltr6.ft1 .foot6{background:#fff;color:var(--grey);box-shadow:none;border-top:3px double var(--td);margin:14px 48px 0;padding:8px 0}
 .ltr6.hdr2.ft1 .foot6{margin-left:240px}
-.ltr6.ft2 .foot6{background:var(--g);color:var(--td);box-shadow:none;font-weight:700}
-.ltr6.ft3 .foot6{background:#fff;color:#9a9a9a;box-shadow:inset 0 1px 0 var(--line)}
+.ltr6.ft2 .foot6{background:var(--gl);color:var(--td);border-top:3px solid var(--g);font-weight:700}
+.ltr6.ft3 .foot6{background:#fff;color:var(--grey);border-top:1px solid var(--line)}
 /* --- page frame --- */
 .ltr6.frm1::after,.ltr6.frm2::after,.ltr6.frm3::after{content:"";position:absolute;pointer-events:none;z-index:3}
 .ltr6.frm1::after{inset:10px;border:1px solid var(--line)}
@@ -824,12 +824,12 @@ function pick(){const key=($('f_cr').value.replace(/\D/g,'')||$('f_name').value.
   return {hue,sat,hdr,acc,band:Math.floor(r()*4),lhw:r()<.5,sub:Math.floor(r()*4),opt:Math.floor(r()*4),sig:Math.floor(r()*3),ft:Math.floor(r()*4),frm:Math.floor(r()*4)}}
 function apply(){const d=pick();
   sheet.className=sheet.className.split(' ').filter(c=>!/^(gen|hdr\d|band\d|lhw|sub\d|opt\d|sig\d|ft\d|frm\d)$/.test(c)).join(' ');
-  const st=sheet.style;['--t','--td','--tl','--line','--g','--gl','--g2'].forEach(v=>st.removeProperty(v));
+  const st=sheet.style;['--t','--td','--tl','--line','--g','--gd','--gl','--g2'].forEach(v=>st.removeProperty(v));
   if(d){const h=d.hue,s=d.sat;
     st.setProperty('--td',`hsl(${h} ${s}% 22%)`);st.setProperty('--t',`hsl(${h} ${s}% 32%)`);st.setProperty('--tl',`hsl(${h} ${Math.min(s,40)}% 96%)`);
     st.setProperty('--line',`hsl(${h} 18% 86%)`);
     let [ah,as,al]=ACC[d.acc];if(ah===null)ah=h;if(d.acc===3){ah=(h+180)%360;as=45;al=42}
-    st.setProperty('--g',`hsl(${ah} ${as}% ${al}%)`);st.setProperty('--gl',`hsl(${ah} ${Math.max(as,30)}% 95%)`);st.setProperty('--g2',`hsl(${ah} ${as}% ${Math.max(al,62)}%)`);
+    st.setProperty('--g',`hsl(${ah} ${as}% ${al}%)`);st.setProperty('--gl',`hsl(${ah} ${Math.max(as,30)}% 95%)`);st.setProperty('--g2',`hsl(${ah} ${as}% 80%)`);st.setProperty('--gd',`hsl(${ah} ${as}% ${Math.min(al,30)}%)`);
     let frm=d.frm;if(d.hdr===2&&frm===3)frm=1;
     sheet.classList.add('gen','hdr'+d.hdr,'sub'+d.sub,'opt'+d.opt,'sig'+d.sig,'ft'+d.ft,'frm'+frm);
     if(d.hdr===0){sheet.classList.add('band'+d.band);if(d.lhw)sheet.classList.add('lhw')}}

@@ -40,11 +40,11 @@
     var hex = R.colorOf(state.color).hex;
     track.innerHTML = VIEWS.map(function (v, i) {
       return '<div class="g-slide" id="slide-' + i + '" role="group" aria-roledescription="صورة" aria-label="' + ar(i + 1) + ' من ' + ar(VIEWS.length) + ': ' + v.name + '">' +
-        R.art(hex, p.cat, { trim: p.trim, view: v.id }) + '</div>';
+        R.media(p, state.color, { view: v.id }) + '</div>';
     }).join('');
     thumbs.innerHTML = VIEWS.map(function (v, i) {
       return '<button class="g-thumb" data-slide="' + i + '" aria-label="عرض الصورة: ' + v.name + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' +
-        R.art(hex, p.cat, { trim: p.trim, view: v.id }) + '</button>';
+        R.media(p, state.color, { view: v.id }) + '</button>';
     }).join('');
     track.scrollLeft = 0;
     watchSlides();
@@ -206,7 +206,7 @@
   function mini(q) {
     var color = q.colors.indexOf(state.color) > -1 ? state.color : q.colors[0];
     return '<article class="mini reveal"><a href="' + R.link(q, color) + '">' +
-      '<div class="mini-media">' + R.art(R.colorOf(color).hex, q.cat, { trim: q.trim }) + '</div>' +
+      '<div class="mini-media">' + R.media(q, color) + '</div>' +
       '<h3>' + esc(q.name) + '</h3><span class="price">' + R.priceHtml(q) + '</span></a></article>';
   }
   var others = R.PRODUCTS.filter(function (q) { return q.id !== p.id; });

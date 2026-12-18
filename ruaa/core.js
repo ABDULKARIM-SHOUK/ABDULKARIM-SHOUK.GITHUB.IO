@@ -23,7 +23,7 @@
       desc: 'قصّة مستقيمة كلاسيكية بخطوط نظيفة، تناسب الدوام والمشاوير اليومية وتبقى أنيقة طوال اليوم.', fabric: 'نِدا', fit: 'مستقيمة' },
     { id: 2, cat: 'abaya', name: 'عباءة «سَحَر» كريب مطرزة', colors: ['navy', 'black'], price: null, trim: true,
       desc: 'كريب منسدل بتطريز ذهبي رفيع على الأطراف والأكمام، لإطلالة مسائية هادئة.', fabric: 'كريب', fit: 'منسدلة' },
-    { id: 3, cat: 'abaya', name: 'عباءة «برقوق» للمناسبات', colors: ['plum'], price: null, trim: true, tag: 'جديد',
+    { id: 3, cat: 'abaya', name: 'عباءة «برقوق» للمناسبات', colors: ['plum'], price: null, trim: true, tag: 'جديد', img: 'assets/p3.webp',
       desc: 'لون برقوقي عميق وتطريز ناعم، صُممت لمناسبات العيد والزيارات العائلية.', fabric: 'كريب ثقيل', fit: 'واسعة' },
     { id: 4, cat: 'abaya', name: 'عباءة «رمل» بأكمام واسعة', colors: ['beige', 'rose'], price: null,
       desc: 'أكمام واسعة وقماش خفيف بلون رملي دافئ، مثالية للنهار والأجواء المعتدلة.', fabric: 'لينن مخلوط', fit: 'واسعة' },
@@ -443,10 +443,17 @@
   var yr = $('#year'); if (yr) yr.textContent = ar(new Date().getFullYear());
   renderCart(); updateBadges();
 
+  function media(p, color, opts) {
+    opts = opts || {};
+    if (p.img && color === p.colors[0] && (!opts.view || opts.view === 'front'))
+      return '<img class="p-photo" src="' + p.img + '" alt="" loading="lazy">';
+    return art(colorOf(color).hex, p.cat, { trim: p.trim, view: opts.view });
+  }
+
   window.R = {
     COLORS: COLORS, CATS: CATS, SIZES: SIZES, PRODUCTS: PRODUCTS,
     $: $, $$: $$, byId: byId, colorOf: colorOf, ar: ar, esc: esc, load: load, save: save, link: link,
-    priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, toast: toast,
+    priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, media: media, toast: toast,
     STORE_WHATSAPP: STORE_WHATSAPP, COUNTRIES: COUNTRIES, country: country, openRewards: openRewards, cart: function () { return cart; }, clearCart: function () { cart = []; save('ruaa-cart', cart); updateBadges(); },
     favs: favs, isFav: isFav, toggleFav: toggleFav, addToCart: addToCart, openCart: openCart, observeReveal: observeReveal
   };

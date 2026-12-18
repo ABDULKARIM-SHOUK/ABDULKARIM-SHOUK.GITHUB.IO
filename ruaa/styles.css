@@ -82,8 +82,8 @@ p{margin:0}
 .site-header.scrolled{border-bottom-color:var(--line)}
 .header-row{display:flex;align-items:center;gap:12px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px 12px 12px 2px;background:var(--primary);color:var(--primary-ink);
-  font-family:var(--display);font-size:1.4rem;font-weight:700}
+.logo-mark{display:block;width:35px;height:40px;flex:none}
+.logo-mark img,.footer-logo img{display:block;width:100%;height:100%;object-fit:contain}
 .logo-text{display:flex;flex-direction:column;line-height:1.1}
 .logo-text b{font-family:var(--display);font-size:1.25rem}
 .logo-text small{color:var(--gold);font-size:.75rem;letter-spacing:.05em}
@@ -673,7 +673,7 @@ details[open] .sum-label::after{transform:rotate(180deg)}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
 .story-art{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:440px}
 .story-art .art:first-child{border-radius:160px 160px var(--r-lg) var(--r-lg);margin-top:48px}
-.story-art .art:last-child{border-radius:var(--r-lg) var(--r-lg) 160px 160px;margin-bottom:48px}
+.story-art > :last-child{border-radius:var(--r-lg) var(--r-lg) 160px 160px;margin-bottom:48px}
 .story-copy h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px}
 .story-points{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .story-points li{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);font-size:.88rem}
@@ -689,3 +689,15 @@ details[open] .sum-label::after{transform:rotate(180deg)}
 .faq-list summary{font-size:1rem}
 .faq-list .acc-body p+p{margin-top:8px}
 .faq-list a{color:var(--primary)}
+
+/* ===== الشعار ===== */
+.lm-dark{display:none!important}
+:root[data-theme="dark"] .lm-dark{display:block!important}
+:root[data-theme="dark"] .lm-light{display:none!important}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .lm-dark{display:block!important}
+  :root:not([data-theme="light"]) .lm-light{display:none!important}
+}
+.footer-logo{display:block;width:104px;height:140px;margin-bottom:14px}
+.brand-panel{display:grid;place-items:center;background:#5B3A55;padding:32px 22px 56px;overflow:hidden}
+.brand-panel img{width:100%;max-width:200px;height:auto}

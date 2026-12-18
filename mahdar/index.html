@@ -786,9 +786,11 @@ window.findCut=function(cv,y,maxUp){const x=cv.getContext('2d'),w=cv.width,x0=Ma
     for(let i=0;i<d.length;i+=12){if(d[i]+d[i+1]+d[i+2]<3*228){blank=false;break}}
     run=blank?run+1:0;if(run>=14)return yy+7}return y};
 window.splitPDF=function(pdf,cv){const pageH=Math.round(cv.width*297/210);let y=0,first=true;
-  while(y<cv.height-4){let h=Math.min(pageH,cv.height-y);if(y+h<cv.height-4)h=findCut(cv,y+h,Math.round(pageH*.25))-y,c=document.createElement('canvas');c.width=cv.width;c.height=pageH;const x=c.getContext('2d');
+  while(y<cv.height-4){let h=Math.min(pageH,cv.height-y);if(y+h<cv.height-4)h=findCut(cv,y+h,Math.round(pageH*.25))-y;
+    if(h<1)h=Math.min(pageH,cv.height-y);
+    const c=document.createElement('canvas');c.width=cv.width;c.height=pageH;const x=c.getContext('2d');
     x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
-    if(!first)pdf.addPage('a4','p');pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);first=false;y+=pageH}};
+    if(!first)pdf.addPage('a4','p');pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);first=false;y+=h}};
 /* ===== 8: watermark ===== */
 const wm=document.createElement('div');wm.className='wm';wm.innerHTML='<span></span>';sheet.prepend(wm);
 function wmSet(){wm.firstChild.textContent=$('f_name').value.trim()}

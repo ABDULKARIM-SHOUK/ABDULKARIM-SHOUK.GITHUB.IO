@@ -1202,5 +1202,471 @@ if (C.askName && !nm()) nameScreen(false); else home();
   }).observe(app, { childList: true, subtree: true });
 })();
 </script>
+<!-- ===== Media add-on, step 2: intro video, phonics, train sounds, music, record, rhythm, read-along (trial) ===== -->
+<style>
+/* shared overlay */
+.mx-ov{position:fixed;inset:0;z-index:90;background:rgba(43,35,80,.55);display:flex;align-items:center;justify-content:center;padding:12px;animation:mxFade .25s both!important}
+.mx-pan{background:var(--card);border-radius:28px;width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;padding:16px;animation:mxUp .35s cubic-bezier(.2,.9,.3,1.2) both!important}
+.mx-x{position:absolute;top:10px;left:10px;z-index:5;width:40px;height:40px;border-radius:50%;background:var(--card2);font-size:22px;line-height:40px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.mx-h{font-family:var(--font-display);font-size:1.35rem;text-align:center;margin:4px 40px 10px;line-height:1.35}
+.mx-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.mx-b{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:18px;background:var(--a2);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--a2-deep)}
+.mx-b.alt{background:var(--card2);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.mx-b.hot{background:var(--a1);box-shadow:0 4px 0 var(--a1-deep)}
+.mx-b:active{transform:translateY(3px);box-shadow:none}
+.mx-b[disabled]{opacity:.45}
+@keyframes mxFade{from{opacity:0}to{opacity:1}}
+@keyframes mxUp{from{transform:translateY(30px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes mxPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes mxBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+
+/* entry buttons */
+.mx-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.mx-cta button{display:flex;align-items:center;gap:8px;justify-content:center;padding:12px 10px;border-radius:20px;background:var(--card);box-shadow:var(--shadow-s),0 4px 0 var(--line);font-weight:800;border:3px solid #fff}
+.mx-cta button img{width:34px;height:34px}
+.mx-cta .wide{grid-column:1/-1;background:var(--a2);color:#fff;box-shadow:0 5px 0 var(--a2-deep)}
+.wc .mx-mic{position:absolute;top:6px;inset-inline-end:6px;width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center;box-shadow:0 2px 0 var(--line);z-index:2}
+.wc .mx-mic img{width:24px;height:24px}
+.mx-music{position:relative;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-s);display:grid;place-items:center;font-size:20px}
+.mx-music.on{background:var(--a2);color:#fff;animation:mxBounce 1.25s ease-in-out infinite!important}
+.mx-music.on::after{content:"♪";position:absolute;top:-8px;right:-2px;font-size:16px;color:var(--a1)}
+
+/* 1. station intro player */
+.mx-vid{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:linear-gradient(#8fd3ff,#d9f3ff 60%);direction:ltr}
+.mx-vid .hill{position:absolute;bottom:14%;width:70%;height:40%;border-radius:50%;background:#8bd17c}
+.mx-vid .hill.h1{left:-15%}.mx-vid .hill.h2{right:-20%;background:#76c26a;height:46%}
+.mx-vid .sunv{position:absolute;top:8%;right:8%;width:13%;aspect-ratio:1;border-radius:50%;background:#ffd84d;box-shadow:0 0 0 10px rgba(255,216,77,.3);animation:mxBounce 4s ease-in-out infinite!important}
+.mx-vid .ground{position:absolute;bottom:0;left:0;right:0;height:16%;background:#c99a6a}
+.mx-vid .rail{position:absolute;bottom:13%;left:0;right:0;height:6px;background:#6c7480;box-shadow:0 8px 0 -2px #a8754a}
+.mx-vid .loco{position:absolute;bottom:14%;width:22%;left:110%;transition:left 2.2s cubic-bezier(.3,.8,.3,1)}
+.mx-vid .loco img{width:100%;display:block;transform:scaleX(-1)}
+.mx-vid .loco.run img{animation:mxChug .35s linear infinite!important}
+.mx-vid .loco.in{left:4%}.mx-vid .loco.out{left:-40%;transition-duration:1.6s}
+@keyframes mxChug{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-3px)}}
+.mx-vid .puff{position:absolute;width:5%;aspect-ratio:1;border-radius:50%;background:#fff;opacity:0;animation:mxPuff 1.4s ease-out infinite!important}
+@keyframes mxPuff{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-30px,-60px) scale(2.2)}}
+.mx-vid .card{position:absolute;left:30%;right:5%;top:10%;bottom:28%;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;animation:mxPop .5s cubic-bezier(.3,1.5,.5,1) both!important;text-align:center}
+.mx-vid .card img{width:min(42%,120px);aspect-ratio:1;object-fit:contain;border-radius:12px}
+.mx-vid .card .en{font:700 clamp(1.4rem,6vw,2.4rem)/1.15 var(--font-en);color:var(--ink)}
+.mx-vid .card .ar{font-weight:800;color:var(--muted);direction:rtl}
+.mx-vid .card .sign{font-family:var(--font-display);font-size:clamp(1.3rem,5.5vw,2rem);color:var(--a1);direction:rtl;line-height:1.3}
+.mx-vid .card .sub{direction:rtl;color:var(--muted);font-weight:700}
+.mx-vid .card .big{font-size:clamp(2.2rem,10vw,3.4rem);line-height:1}
+.mx-vid .card .line{font:600 clamp(1rem,4.3vw,1.5rem)/1.5 var(--font-en);color:var(--ink)}
+.mx-bar{height:8px;border-radius:9px;background:var(--card2);margin-top:12px;overflow:hidden}
+.mx-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F5A623,#D6336C);transition:width .4s}
+
+/* 2. phonics */
+.mx-abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;direction:ltr}
+.mx-abc button{aspect-ratio:1;border-radius:18px;font:700 1.6rem var(--font-en);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.mx-abc button:active{transform:translateY(3px)}
+.mx-ph{text-align:center;direction:ltr}
+.mx-ph .L{font:700 clamp(4rem,22vw,6.5rem)/1 var(--font-en);display:inline-block;animation:mxPop .5s both!important}
+.mx-ph .L.hop{animation:mxBounce .5s 2!important}
+.mx-ph .pimg{width:130px;height:130px;margin:6px auto 0;display:block;animation:mxPop .5s .25s both!important}
+.mx-ph .pw{font:700 2rem var(--font-en)}
+.mx-ph .pw b{color:var(--a1)}
+
+/* 5. record */
+.mx-rec{text-align:center}
+.mx-rec .w{font:700 2.2rem var(--font-en);direction:ltr}
+.mx-rec img.pi{width:110px;height:110px}
+.mx-meter{display:flex;gap:4px;justify-content:center;align-items:center;height:56px;margin:8px 0}
+.mx-meter i{width:8px;height:8px;border-radius:4px;background:var(--a2);transition:height .06s}
+.mx-recbtn{width:84px;height:84px;border-radius:50%;background:var(--a1);color:#fff;font-size:34px;box-shadow:0 5px 0 var(--a1-deep);margin:6px auto;display:grid;place-items:center}
+.mx-recbtn.live{animation:mxRing 1s infinite!important}
+@keyframes mxRing{0%{box-shadow:0 5px 0 var(--a1-deep),0 0 0 0 rgba(214,51,108,.5)}100%{box-shadow:0 5px 0 var(--a1-deep),0 0 0 22px rgba(214,51,108,0)}}
+.mx-note{color:var(--muted);font-weight:700;font-size:.92rem;margin-top:6px}
+
+/* 6. rhythm */
+.mx-beat{display:flex;gap:10px;justify-content:center;margin:10px 0;direction:ltr}
+.mx-beat i{width:18px;height:18px;border-radius:50%;background:var(--line);transition:transform .08s,background .08s}
+.mx-beat i.on{background:var(--a1);transform:scale(1.5)}
+.mx-rh{text-align:center;min-height:230px}
+.mx-rh .lbl{font-family:var(--font-display);font-size:1.4rem}
+.mx-rh .lbl.you{color:var(--a1)}
+.mx-rh img{width:110px;height:110px}
+.mx-rh .w{font:700 2.4rem var(--font-en);direction:ltr;display:inline-block}
+.mx-rh .w.pulse{animation:mxPulse .2s!important}
+@keyframes mxPulse{50%{transform:scale(1.15)}}
+
+/* 7. read-along highlight */
+.mx-w{border-radius:6px;padding:0 2px;transition:background .12s,color .12s}
+.mx-w.on{background:#FFD84D;color:#2B2350;box-shadow:0 0 0 2px #FFD84D}
+.mx-w.done{color:var(--a2)}
+</style>
+<script>
+(function () {
+  'use strict';
+  const app = document.getElementById('app');
+  const C = window.CONFIG || {};
+  const LS = 'english-quest-' + (C.id || 'g1');
+  const st = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
+  const soundOn = () => st().sound !== false;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  const IMG = n => 'img/fe/' + n + '.webp';
+
+  /* ---------- voice (same choice rules as the page) ---------- */
+  const HAS_TTS = 'speechSynthesis' in window;
+  function pickVoice() {
+    if (!HAS_TTS) return null;
+    const vs = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang || ''));
+    const want = st().voice; const w = want && vs.find(v => v.voiceURI === want); if (w) return w;
+    const sc = v => (/natural|neural/i.test(v.name) ? 100 : 0) + (/premium/i.test(v.name) ? 90 : 0) + (/enhanced/i.test(v.name) ? 70 : 0) + (/google/i.test(v.name) ? 50 : 0) + (/^en[-_]US/i.test(v.lang) ? 15 : 0) + (/(samantha|ava|allison|aria|jenny|emma|sonia|daniel)/i.test(v.name) ? 25 : 0);
+    return vs.sort((a, b) => sc(b) - sc(a))[0] || null;
+  }
+  function speak(text, o) {
+    o = o || {};
+    return new Promise(res => {
+      if (!HAS_TTS || !text) return res();
+      try {
+        if (!o.queue) speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text), v = pickVoice();
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+        u.rate = o.rate || C.speechRate || .8; u.pitch = C.pitch || 1;
+        let done = false; const fin = () => { if (!done) { done = true; res(); } };
+        u.onend = fin; u.onerror = fin;
+        if (o.onboundary) u.onboundary = o.onboundary;
+        speechSynthesis.speak(u);
+        setTimeout(fin, 900 + text.length * 160 / (u.rate || 1)); // safety net if onend never fires
+      } catch (e) { res(); }
+    });
+  }
+
+  /* ---------- audio engine ---------- */
+  let ac = null, master = null;
+  function A() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination); } catch (e) { return null; } }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { A(); if (musicWanted() && !music.on) music.start(); }, { passive: true }));
+  function tone(f, t, d, type, v, dest, f2) {
+    const a = A(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g).connect(dest || master); o.start(t); o.stop(t + d + .05);
+  }
+  let noiseBuf = null;
+  function noise(t, d, v, fq, q, dest) {
+    const a = A(); if (!a) return;
+    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = fq || 1200; f.Q.value = q || .8;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f).connect(g).connect(dest || master); s.start(t, Math.random() * .5); s.stop(t + d + .02);
+  }
+
+  /* ---------- 3. train sounds ---------- */
+  const SFX = {
+    whistle() { const a = A(); if (!a || !soundOn()) return; const t = a.currentTime + .12;
+      [[0, .32], [.4, .5]].forEach(([s, d]) => { [587, 740, 880].forEach(f => tone(f, t + s, d, 'triangle', .05, null, f * 1.01)); noise(t + s, d, .03, 2500, 2); }); },
+    chug(n) { const a = A(); if (!a || !soundOn()) return; let t = a.currentTime + .05;
+      for (let i = 0; i < (n || 6); i++) { noise(t, .12, .22, 700, 1.2); t += Math.max(.14, .34 - i * .035); } },
+    bell() { const a = A(); if (!a || !soundOn()) return; const t = a.currentTime + .05;
+      [0, .35].forEach(s => { tone(1318, t + s, 1.2, 'sine', .14); tone(2637, t + s, .8, 'sine', .05); tone(3951, t + s, .4, 'sine', .02); }); },
+    clap() { const a = A(); if (!a || !soundOn()) return; const t = a.currentTime + .6;
+      for (let i = 0; i < 16; i++) noise(t + i * .07 + Math.random() * .04, .08, .25, 1500 + Math.random() * 800, 1.5); }
+  };
+
+  /* ---------- 4. calm background music (generated) ---------- */
+  const musicWanted = () => { try { return localStorage.getItem('g1-music') === '1'; } catch (e) { return false; } };
+  const music = {
+    on: false, gain: null, timer: null, next: 0, step: 0, level: .5,
+    chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]], // C G Am F
+    mel: [72, 74, 76, 79, 81, 79, 76, 74],
+    start() { const a = A(); if (!a || this.on) return; this.on = true;
+      this.gain = a.createGain(); this.gain.gain.value = 0; this.gain.connect(master);
+      this.gain.gain.setTargetAtTime(this.level * .5, a.currentTime, .8);
+      this.next = a.currentTime + .1; this.step = 0;
+      this.timer = setInterval(() => this.tick(), 90); paintMusic(); },
+    stop() { if (!this.on) return; this.on = false; clearInterval(this.timer); const g = this.gain;
+      if (g && ac) { g.gain.setTargetAtTime(0, ac.currentTime, .2); setTimeout(() => g.disconnect(), 900); } paintMusic(); },
+    mtof: m => 440 * Math.pow(2, (m - 69) / 12),
+    tick() { const a = ac; if (!a) return;
+      // duck under speech or recording
+      const duck = (HAS_TTS && speechSynthesis.speaking) || rec.live || this.hush;
+      this.gain.gain.setTargetAtTime(soundOn() ? (duck ? .08 : 1) * this.level * .5 : 0, a.currentTime, .15);
+      const spb = 60 / 84 / 2; // eighth notes at 84 bpm
+      while (this.next < a.currentTime + .35) {
+        const s = this.step, bar = Math.floor(s / 8) % 4, ch = this.chords[bar], t = this.next;
+        if (s % 8 === 0) { tone(this.mtof(ch[0] - 12), t, 1.6, 'sine', .12, this.gain); ch.forEach(n => tone(this.mtof(n), t, 1.8, 'triangle', .025, this.gain)); }
+        if (s % 2 === 0 && Math.random() < .7) { const m = this.mel[(s / 2 + bar * 3) % this.mel.length]; tone(this.mtof(m), t, .5, 'sine', .035, this.gain); }
+        if (s % 2 === 1) noise(t, .04, .015, 7000, 1, this.gain);
+        this.step++; this.next += spb;
+      }
+    }
+  };
+  const musicBtn = el('button', 'mx-music', '🎵'); musicBtn.setAttribute('aria-label', 'تشغيل أو إيقاف الموسيقى الهادئة');
+  function paintMusic() { musicBtn.classList.toggle('on', music.on); }
+  musicBtn.onclick = () => { const on = !music.on; try { localStorage.setItem('g1-music', on ? '1' : '0'); } catch (e) {} on ? music.start() : music.stop(); };
+
+  /* ---------- overlay helper ---------- */
+  let closeHook = null;
+  function overlay(title) {
+    closeOverlay();
+    const ov = el('div', 'mx-ov'), pan = el('div', 'mx-pan'), x = el('button', 'mx-x', '×');
+    x.setAttribute('aria-label', 'إغلاق'); x.onclick = closeOverlay;
+    ov.onclick = e => { if (e.target === ov) closeOverlay(); };
+    pan.append(x); if (title) pan.append(el('div', 'mx-h', title));
+    ov.append(pan); document.body.append(ov); document.documentElement.style.overflow = 'hidden';
+    return pan;
+  }
+  function closeOverlay() {
+    if (closeHook) { const f = closeHook; closeHook = null; try { f(); } catch (e) {} }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    document.querySelectorAll('.mx-ov').forEach(o => o.remove()); document.documentElement.style.overflow = '';
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlay(); });
+
+  // cancellable, pausable timeline
+  function runner() {
+    const r = { dead: false, paused: false };
+    r.wait = ms => new Promise((res, rej) => { let left = ms; const step = 50; const iv = setInterval(() => {
+      if (r.dead) { clearInterval(iv); return rej('stop'); } if (!r.paused) left -= step; if (left <= 0) { clearInterval(iv); res(); } }, step); });
+    r.say = async (t, o) => { if (r.dead) throw 'stop'; while (r.paused) await r.wait(100); await speak(t, o); if (r.dead) throw 'stop'; };
+    return r;
+  }
+
+  /* ---------- level screen data (read from the cards the page already drew) ---------- */
+  function levelData() {
+    const t = app.querySelector('.lvh .t'); if (!t) return null;
+    const lv = (C.levels || []).find(l => l.title === t.textContent) || {};
+    const words = [...app.querySelectorAll('.grid .wc .main')].map(m => {
+      const im = m.querySelector('.em img'), emj = m.querySelector('.em');
+      return { en: (m.querySelector('.w') || {}).textContent || '', ar: (m.querySelector('.m') || {}).textContent || '', img: im ? im.getAttribute('src') : '', emoji: !im && emj ? emj.textContent : '' };
+    });
+    const lines = [...app.querySelectorAll('.tip .ex')].map(x => ({ en: (x.querySelector('.exb .en') || {}).textContent || '', ar: (x.querySelector('.exa') || {}).textContent || '' })).filter(x => x.en);
+    return { title: t.textContent, sub: (app.querySelector('.lvh .s') || {}).textContent || '', emoji: lv.emoji || '🚉', color: lv.color || '#D6336C', words, lines };
+  }
+  const wImg = w => w.img ? '<img src="' + esc(w.img) + '" alt="">' : (w.emoji ? '<div class="big">' + esc(w.emoji) + '</div>' : '');
+
+  /* ---------- 1. station intro "video" ---------- */
+  function intro() {
+    const d = levelData(); if (!d) return;
+    const pan = overlay('🎬 مقدمة المحطة');
+    const vid = el('div', 'mx-vid', '<div class="sunv"></div><div class="hill h1"></div><div class="hill h2"></div><div class="ground"></div><div class="rail"></div><div class="loco"><img src="' + IMG('locomotive') + '" alt=""></div><div class="stage"></div>');
+    const bar = el('div', 'mx-bar', '<i></i>'), row = el('div', 'mx-row');
+    const pp = el('button', 'mx-b alt', '⏸ إيقاف مؤقت'), again = el('button', 'mx-b alt', '🔁 من البداية'), go = el('button', 'mx-b hot', '🚂 ابدأ الرحلة');
+    row.append(pp, again, go); pan.append(vid, bar, row);
+    const stage = vid.querySelector('.stage'), loco = vid.querySelector('.loco');
+    let r = null;
+    const total = 2 + d.words.length + d.lines.length + 1;
+    const prog = n => { bar.firstChild.style.width = Math.round(n / total * 100) + '%'; };
+    const show = html => { stage.innerHTML = '<div class="card">' + html + '</div>'; };
+    const puff = () => { const p = el('i', 'puff'); p.style.left = (parseFloat(getComputedStyle(loco).left) / vid.clientWidth * 100 + 4) + '%'; p.style.bottom = '38%'; vid.append(p); setTimeout(() => p.remove(), 1400); };
+    async function play() {
+      if (r) r.dead = true; r = runner(); const R = r; let n = 0;
+      const wasMusic = music.on; if (!wasMusic) music.start(); closeHook = () => { R.dead = true; if (!wasMusic) music.stop(); };
+      try {
+        stage.innerHTML = ''; loco.className = 'loco'; prog(0); await R.wait(150);
+        loco.className = 'loco run in'; SFX.chug(7); const pi = setInterval(() => { if (R.dead) return clearInterval(pi); if (!R.paused) puff(); }, 500);
+        await R.wait(1600); SFX.whistle(); loco.classList.remove('run');
+        show('<div class="big">' + esc(d.emoji) + '</div><div class="sign">محطة ' + esc(d.title) + '</div><div class="sub">' + esc(d.sub) + '</div>'); prog(++n);
+        await R.wait(2400);
+        show('<div class="sign">كلمات المحطة</div><div class="sub">استمع وكرّر بصوت عالٍ</div><div class="line">Listen and repeat!</div>'); await R.say('Listen and repeat!'); prog(++n); await R.wait(700);
+        for (const w of d.words) {
+          show(wImg(w) + '<div class="en">' + esc(w.en) + '</div><div class="ar">' + esc(w.ar) + '</div>');
+          await R.wait(350); await R.say(w.en); await R.wait(900); await R.say(w.en, { rate: .65 }); await R.wait(500); prog(++n);
+        }
+        for (const l of d.lines) {
+          show('<div class="sign" style="font-size:1.1rem">نقرأ معًا</div><div class="line" dir="ltr">' + l.en.split(/\s+/).map(x => '<span class="mx-w">' + esc(x) + '</span>').join(' ') + '</div><div class="ar">' + esc(l.ar) + '</div>');
+          await R.wait(300); while (R.paused) await R.wait(100);
+          await readAlong(stage.querySelector('.line'), l.en, .75); if (R.dead) throw 'stop'; await R.wait(700); prog(++n);
+        }
+        show('<div class="big">🎉</div><div class="sign">هيا ننطلق!</div><div class="line">Let\'s go!</div>'); prog(++n);
+        loco.className = 'loco run out'; SFX.whistle(); await R.say("Let's go!"); await R.wait(1200); loco.classList.remove('run');
+      } catch (e) { /* stopped */ }
+    }
+    pp.onclick = () => { if (!r) return; r.paused = !r.paused; pp.textContent = r.paused ? '▶️ متابعة' : '⏸ إيقاف مؤقت'; if (r.paused) try { speechSynthesis.cancel(); } catch (e) {} };
+    again.onclick = () => { pp.textContent = '⏸ إيقاف مؤقت'; play(); };
+    go.onclick = () => { closeOverlay(); const b = app.querySelector('.dock .btn'); if (b) { SFX.chug(5); b.click(); } };
+    play();
+  }
+
+  /* ---------- 2. phonics ---------- */
+  const ABC = [['A', 'apple', 'red-apple'], ['B', 'banana', 'banana'], ['C', 'cat', 'cat'], ['D', 'dog', 'dog'], ['E', 'egg', 'egg'], ['F', 'fish', 'fish'],
+    ['G', 'goat', 'goat'], ['H', 'house', 'house'], ['I', 'insect', 'ant'], ['J', 'jeans', 'jeans'], ['K', 'kite', 'kite'], ['L', 'lion', 'lion'], ['M', 'monkey', 'monkey-face'],
+    ['N', 'nose', 'nose'], ['O', 'octopus', 'octopus'], ['P', 'pencil', 'pencil'], ['Q', 'quiet', 'shushing-face'], ['R', 'robot', 'robot'], ['S', 'sun', 'sun'], ['T', 'turtle', 'turtle'],
+    ['U', 'umbrella', 'beach-with-umbrella'], ['V', 'volleyball', 'volleyball'], ['W', 'whale', 'whale'], ['X', 'box', 'package'], ['Y', 'yellow', 'yellow-circle'], ['Z', 'zero', '', '0️⃣']];
+  const PCOL = ['#E5484D', '#F97316', '#F5A623', '#1F9D45', '#0E8F9B', '#3AA7FF', '#8E5CF7', '#D6336C'];
+  function phonics(start) {
+    const pan = overlay('🔤 الحروف والأصوات');
+    const box = el('div'); pan.append(box);
+    let r = null; closeHook = () => { if (r) r.dead = true; };
+    function grid() {
+      if (r) r.dead = true;
+      box.innerHTML = ''; const g = el('div', 'mx-abc');
+      ABC.forEach((x, i) => { const b = el('button', '', x[0] + x[0].toLowerCase()); b.style.background = PCOL[i % PCOL.length]; b.onclick = () => one(i); g.append(b); });
+      const all = el('button', 'mx-b hot', '▶️ شاهد الحروف كلها'); all.onclick = () => one(0, true);
+      const row = el('div', 'mx-row'); row.append(all);
+      box.append(el('p', 'mx-note', 'اضغط على حرف لتسمع اسمه وصوته وكلمة تبدأ به.'), g, row);
+    }
+    function one(i, auto) {
+      if (r) r.dead = true; r = runner(); const R = r;
+      const [L, w, im, em] = ABC[i], col = PCOL[i % PCOL.length];
+      box.innerHTML = '<div class="mx-ph"><span class="L" style="color:' + col + '">' + L + L.toLowerCase() + '</span>' +
+        (im ? '<img class="pimg" src="' + IMG(im) + '" alt="">' : '<div class="pimg" style="font-size:5rem;line-height:130px">' + em + '</div>') +
+        '<div class="pw"><b style="color:' + col + '">' + w[0] + '</b>' + w.slice(1) + '</div></div>';
+      const row = el('div', 'mx-row'), prev = el('button', 'mx-b alt', '→ السابق'), rep = el('button', 'mx-b', '🔊 مرة أخرى'), slow = el('button', 'mx-b alt', '🐢 ببطء'), mic = el('button', 'mx-b alt', '🎙 سجّل'), nxt = el('button', 'mx-b alt', 'التالي ←'), back = el('button', 'mx-b alt', 'كل الحروف');
+      prev.disabled = i === 0; nxt.disabled = i === ABC.length - 1;
+      prev.onclick = () => one(i - 1); nxt.onclick = () => one(i + 1); back.onclick = grid;
+      rep.onclick = () => one(i); slow.onclick = () => speak(L + '. ' + w, { rate: .5 });
+      mic.onclick = () => recorder({ en: w, ar: '', img: im ? IMG(im) : '', emoji: em || '' });
+      row.append(prev, rep, slow, mic, nxt); box.append(row, (() => { const r2 = el('div', 'mx-row'); r2.append(back); return r2; })());
+      (async () => {
+        try {
+          const Lel = box.querySelector('.L');
+          await R.wait(300); await R.say(L); Lel.classList.add('hop'); await R.wait(250);
+          await R.say(L + ' is for ' + w + '.'); await R.wait(300); await R.say(w, { rate: .6 });
+          if (auto && i < ABC.length - 1) { await R.wait(900); one(i + 1, true); }
+        } catch (e) {}
+      })();
+    }
+    start != null ? one(start) : grid();
+  }
+
+  /* ---------- 5. record your voice ---------- */
+  const rec = { live: false };
+  function recorder(w) {
+    const pan = overlay('🎙 سجّل صوتك');
+    const ok = navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder;
+    pan.insertAdjacentHTML('beforeend', '<div class="mx-rec">' + (w.img ? '<img class="pi" src="' + esc(w.img) + '" alt="">' : (w.emoji ? '<div style="font-size:4rem">' + esc(w.emoji) + '</div>' : '')) +
+      '<div class="w">' + esc(w.en) + '</div>' + (w.ar ? '<div class="mx-note">' + esc(w.ar) + '</div>' : '') + '<div class="mx-meter">' + '<i></i>'.repeat(14) + '</div></div>');
+    const wrap = pan.querySelector('.mx-rec'), bars = [...wrap.querySelectorAll('.mx-meter i')];
+    const model = el('button', 'mx-b', '🔊 النطق الصحيح'); model.onclick = () => speak(w.en);
+    const big = el('button', 'mx-recbtn', '🎙'); big.setAttribute('aria-label', 'ابدأ التسجيل');
+    const mine = el('button', 'mx-b hot', '▶️ اسمع صوتك'); mine.disabled = true;
+    const tip = el('div', 'mx-note', ok ? 'اسمع النطق، ثم اضغط الميكروفون وقل الكلمة. يبقى التسجيل على جهازك فقط.' : 'هذا المتصفح لا يدعم التسجيل.');
+    const row = el('div', 'mx-row'); row.append(model, mine);
+    wrap.append(big, tip, row);
+    let stream = null, mr = null, url = '', raf = 0, an = null, src = null, audio = null;
+    const stopAll = () => { cancelAnimationFrame(raf); rec.live = false; big.classList.remove('live'); try { mr && mr.state === 'recording' && mr.stop(); } catch (e) {} if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; try { src && src.disconnect(); } catch (e) {} };
+    closeHook = () => { stopAll(); if (audio) audio.pause(); if (url) URL.revokeObjectURL(url); };
+    function meter() { if (!an) return; const a = new Uint8Array(an.frequencyBinCount); an.getByteTimeDomainData(a);
+      let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i] - 128)); const lv = Math.min(1, m / 60);
+      bars.forEach((b, i) => { b.style.height = (8 + lv * 48 * (0.4 + 0.6 * Math.abs(Math.sin(i * 1.7 + performance.now() / 120)))) + 'px'; });
+      raf = requestAnimationFrame(meter); }
+    big.onclick = async () => {
+      if (!ok) return; if (rec.live) { stopAll(); return; }
+      try {
+        try { speechSynthesis.cancel(); } catch (e) {}
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        const a = A(); if (a) { src = a.createMediaStreamSource(stream); an = a.createAnalyser(); an.fftSize = 512; src.connect(an); meter(); }
+        const chunks = []; mr = new MediaRecorder(stream);
+        mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        mr.onstop = () => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' })); mine.disabled = false; tip.textContent = 'أحسنت! قارن صوتك بالنطق الصحيح، ويمكنك التسجيل مرة أخرى.'; stopAll(); bars.forEach(b => b.style.height = '8px'); mine.click(); };
+        mr.start(); rec.live = true; big.classList.add('live'); big.textContent = '⏹'; tip.textContent = 'قل الكلمة الآن…';
+        setTimeout(() => { if (rec.live) { stopAll(); } big.textContent = '🎙'; }, 3000);
+      } catch (e) { tip.textContent = 'لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم حاول مرة أخرى.'; stopAll(); }
+    };
+    mine.onclick = () => { if (!url) return; if (audio) audio.pause(); audio = new Audio(url); audio.play().catch(() => {}); };
+  }
+
+  /* ---------- 6. rhythm mode ---------- */
+  function rhythm() {
+    const d = levelData(); if (!d || !d.words.length) return;
+    const pan = overlay('🥁 وضع الإيقاع');
+    pan.insertAdjacentHTML('beforeend', '<div class="mx-rh"><div class="lbl">جاهز؟</div><div class="pic"></div><div class="w"></div><div class="mx-note ar"></div><div class="mx-beat"><i></i><i></i><i></i><i></i></div></div>');
+    const lbl = pan.querySelector('.lbl'), pic = pan.querySelector('.pic'), wEl = pan.querySelector('.w'), arEl = pan.querySelector('.ar'), dots = [...pan.querySelectorAll('.mx-beat i')];
+    const row = el('div', 'mx-row'), toggle = el('button', 'mx-b hot', '▶️ ابدأ'), fast = el('button', 'mx-b alt', '🐇 أسرع');
+    row.append(toggle, fast); pan.append(row, el('div', 'mx-note', 'نسمع الكلمة في المقطع الأول، ثم نكرّرها معًا في المقطع الثاني مع الإيقاع.'));
+    let bpm = 88, on = false, timer = null, next = 0, beat = 0, wi = 0;
+    const g = (() => { const a = A(); if (!a) return null; const x = a.createGain(); x.gain.value = .9; x.connect(master); return x; })();
+    const kick = t => { tone(120, t, .25, 'sine', .5, g, 45); };
+    const snare = t => { noise(t, .12, .3, 1800, .7, g); };
+    const hat = t => { noise(t, .03, .08, 8000, 1, g); };
+    function at(t, fn) { const ms = Math.max(0, (t - ac.currentTime) * 1000); setTimeout(() => { if (on) fn(); }, ms); }
+    function sched() {
+      const spb = 60 / bpm;
+      while (next < ac.currentTime + .3) {
+        const b = beat % 8, t = next, w = d.words[wi % d.words.length];
+        if (b % 4 === 0 || b % 4 === 2) kick(t); else snare(t); hat(t); hat(t + spb / 2);
+        at(t, () => { dots.forEach((x, i) => x.classList.toggle('on', i === b % 4)); wEl.classList.remove('pulse'); void wEl.offsetWidth; if (b >= 4) wEl.classList.add('pulse'); });
+        if (b === 0) at(t, () => { lbl.textContent = '👂 استمع'; lbl.classList.remove('you'); pic.innerHTML = wImg(w); wEl.textContent = w.en; arEl.textContent = w.ar; speak(w.en, { rate: .9 }); });
+        if (b === 2) at(t, () => speak(w.en, { rate: .9 }));
+        if (b === 4) at(t, () => { lbl.textContent = '🗣️ دورك! قلها معي'; lbl.classList.add('you'); });
+        if (b === 7) wi++;
+        beat++; next += spb;
+      }
+    }
+    function start() { const a = A(); if (!a) return; on = true; next = a.currentTime + .15; beat = 0; timer = setInterval(sched, 60); toggle.textContent = '⏸ إيقاف'; music.hush = true; }
+    function stop() { on = false; music.hush = false; clearInterval(timer); toggle.textContent = '▶️ ابدأ'; dots.forEach(x => x.classList.remove('on')); }
+    toggle.onclick = () => on ? stop() : start();
+    fast.onclick = () => { bpm = bpm === 88 ? 104 : 88; fast.textContent = bpm === 88 ? '🐇 أسرع' : '🐢 أبطأ'; };
+    closeHook = () => { stop(); if (g) setTimeout(() => g.disconnect(), 400); };
+  }
+
+  /* ---------- 7. read-along highlighting ---------- */
+  function wrapWords(node) {
+    if (node.dataset.mxw) return [...node.querySelectorAll('.mx-w')];
+    const text = node.textContent; node.dataset.mxw = '1';
+    node.innerHTML = text.split(/(\s+)/).map(p => /^\s+$/.test(p) || !p ? esc(p) : '<span class="mx-w">' + esc(p) + '</span>').join('');
+    return [...node.querySelectorAll('.mx-w')];
+  }
+  function readAlong(node, text, rate) {
+    const ws = wrapWords(node); ws.forEach(w => w.classList.remove('on', 'done'));
+    const starts = []; let pos = 0; ws.forEach(w => { const i = text.indexOf(w.textContent, pos); starts.push(i < 0 ? pos : i); pos = (i < 0 ? pos : i) + w.textContent.length; });
+    let gotBoundary = false, cur = -1, timers = [];
+    const light = k => { if (k === cur || k < 0) return; cur = k; ws.forEach((w, i) => { w.classList.toggle('on', i === k); w.classList.toggle('done', i < k); }); };
+    // fallback when the device gives no word timing: estimate it from word length
+    const est = setTimeout(() => { if (gotBoundary) return; const per = 380 / rate; let t = 0;
+      ws.forEach((w, i) => { timers.push(setTimeout(() => { if (!gotBoundary) light(i); }, t)); t += per * (0.55 + w.textContent.replace(/\W/g, '').length / 6); }); }, 250);
+    return speak(text, { rate, onboundary: e => { if (e.name && e.name !== 'word') return; gotBoundary = true; let k = 0; for (let i = 0; i < starts.length; i++) if (starts[i] <= e.charIndex) k = i; light(k); } })
+      .then(() => { clearTimeout(est); timers.forEach(clearTimeout); ws.forEach(w => { w.classList.remove('on'); w.classList.add('done'); }); setTimeout(() => ws.forEach(w => w.classList.remove('done')), 1500); });
+  }
+  // take over the speaker buttons next to example sentences and reading passages
+  app.addEventListener('click', e => {
+    const b = e.target.closest('.spk'); if (!b) return;
+    let target = null;
+    const ex = b.closest('.ex'); if (ex) target = ex.querySelector('.exb .en');
+    else { const p = b.previousElementSibling; if (p && p.classList.contains('passage')) target = p; }
+    if (!target) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    readAlong(target, target.textContent, b.classList.contains('slow') ? (C.slowRate || .55) : (C.speechRate || .8));
+  }, true);
+
+  /* ---------- hooks into the page's screens ---------- */
+  function enhance() {
+    // level screen: intro + rhythm buttons, mic on each word card
+    if (app.querySelector('.lvh') && app.querySelector('.grid') && !app.querySelector('.mx-cta')) {
+      const top = app.querySelector('.qtop');
+      const cta = el('div', 'mx-cta');
+      const b1 = el('button', 'wide', '🎬 شاهد مقدمة المحطة'), b2 = el('button', '', '🥁 وضع الإيقاع'), b3 = el('button', '', '🔤 الحروف والأصوات');
+      b1.onclick = intro; b2.onclick = rhythm; b3.onclick = () => phonics();
+      cta.append(b1, b2, b3); top.after(cta);
+      app.querySelectorAll('.grid .wc').forEach(wc => {
+        const m = wc.querySelector('.main'); const im = m.querySelector('.em img');
+        const mic = el('button', 'mx-mic', '<img src="' + IMG('microphone') + '" alt="">'); mic.setAttribute('aria-label', 'سجّل صوتك');
+        mic.onclick = ev => { ev.stopPropagation(); recorder({ en: m.querySelector('.w').textContent, ar: m.querySelector('.m').textContent, img: im ? im.getAttribute('src') : '', emoji: im ? '' : (m.querySelector('.em') || {}).textContent || '' }); };
+        wc.append(mic);
+      });
+      const start = app.querySelector('.dock .btn'); if (start && !start.dataset.mx) { start.dataset.mx = 1; start.addEventListener('click', () => SFX.chug(5)); }
+    }
+    // home screen: music button next to the page's sound button
+    const top = app.querySelector('.top');
+    if (top && !top.contains(musicBtn)) { const snd = top.querySelector(':scope > .round'); snd ? snd.before(musicBtn) : top.append(musicBtn); paintMusic(); }
+    // home screen: phonics entry
+    const path = app.querySelector('.path');
+    if (path && !app.querySelector('.mx-cta')) {
+      const cta = el('div', 'mx-cta'), b = el('button', 'wide', '<img src="' + IMG('input-latin-letters') + '" alt=""> الحروف والأصوات (Phonics)');
+      b.onclick = () => phonics(); cta.append(b);
+      const h2 = path.previousElementSibling; (h2 || path).before(cta);
+    }
+  }
+  new MutationObserver(list => {
+    enhance();
+    for (const rec2 of list) for (const n of rec2.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      if (n.matches('.sheet.good')) setTimeout(SFX.whistle, 250);
+      const res = n.matches('.res') ? n : n.querySelector && n.querySelector('.res');
+      if (res) { const stars = res.querySelectorAll('.bigstars svg.on').length; if (stars) { setTimeout(SFX.bell, 300); SFX.clap(); } }
+    }
+  }).observe(app, { childList: true, subtree: true });
+  enhance();
+})();
+</script>
 </body>
 </html>

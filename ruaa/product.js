@@ -20,6 +20,15 @@
     size: isAbaya ? R.load('ruaa-size', null) : null,
     qty: 1
   };
+  // هل لبعض ألوان المنتج صور «محاكاة لون» (إعادة تلوين رقمية)؟
+  var hasSim = !!(p.photos && p.colors.some(function (c) { return p.photos[c] && p.photos[c].sim; }));
+  function colorNote() {
+    if (p.notes && p.notes[state.color]) return p.notes[state.color];
+    if (!hasSim) return '';
+    return p.photos[state.color] && p.photos[state.color].sim
+      ? 'صور هذا اللون محاكاة رقمية للون على التصميم نفسه، وقد يختلف اللون الفعلي قليلاً.'
+      : 'صور هذا اللون هي الصور الأصلية للتصميم.';
+  }
   var VIEWS = p.photos ? [
     { id: 'front', name: 'من الأمام' },
     { id: 'back', name: 'من الخلف' },
@@ -101,7 +110,7 @@
 
     '<form id="buyForm" novalidate>' +
       '<fieldset class="opt"><legend>اللون: <b id="colorName">' + R.colorOf(state.color).name + '</b></legend>' +
-        (p.notes ? '<p class="color-note" id="colorNote" aria-live="polite">' + esc(p.notes[state.color] || '') + '</p>' : '') +
+        (p.notes || hasSim ? '<p class="color-note" id="colorNote" aria-live="polite">' + esc(colorNote()) + '</p>' : '') +
         '<div class="color-pills">' + p.colors.map(function (id) {
           var c = R.colorOf(id);
           return '<label class="cpill" title="' + c.name + '"><input type="radio" name="color" value="' + id + '"' + (id === state.color ? ' checked' : '') + ' aria-label="' + c.name + '">' +
@@ -146,7 +155,7 @@
     if (e.target.name === 'color') {
       state.color = e.target.value;
       $('#colorName').textContent = R.colorOf(state.color).name;
-      if (p.notes) $('#colorNote').textContent = p.notes[state.color] || '';
+      if (p.notes || hasSim) $('#colorNote').textContent = colorNote();
       renderGallery();
       params.set('color', state.color);
       history.replaceState(null, '', '?' + params.toString());

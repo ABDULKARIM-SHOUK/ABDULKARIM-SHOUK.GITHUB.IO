@@ -184,3 +184,7 @@ h1,h2,h3{font-weight:500}
 .hero-media img{object-position:22% 40%}
 @media (max-width:820px){ .hero-media{aspect-ratio:16/11} .hero-media img{object-position:18% 50%} }
 .color-note{margin:2px 0 10px;color:var(--muted);font-size:.9rem}
+
+/* شارة «محاكاة لون» على الصور المعاد تلوينها */
+.sim-ph{position:absolute;bottom:10px;inset-inline-start:10px;z-index:1;pointer-events:none;background:rgba(250,248,245,.9);color:#24211F}
+.g-thumb .sim-ph{display:none}

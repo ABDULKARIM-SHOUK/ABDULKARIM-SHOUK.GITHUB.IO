@@ -12,13 +12,21 @@
     { id: 'plum', name: 'برقوقي', hex: '#5B3A55' },
     { id: 'rose', name: 'وردي ترابي', hex: '#C9A9A3' },
     { id: 'beige', name: 'بيج', hex: '#D8C3A5' },
-    { id: 'olive', name: 'زيتي', hex: '#8E9C86' }
+    { id: 'olive', name: 'زيتي', hex: '#8E9C86' },
+    { id: 'taupe', name: 'بني فاتح', hex: '#B49C84' }
   ];
   var CATS = { abaya: 'عبايات', tarha: 'طرح وشيلات', acc: 'إكسسوارات' };
   var SIZES = [50, 52, 54, 56, 58, 60, 62];
 
   // منتجات تجريبية: الأسعار null حتى تُضاف الأسعار الحقيقية، والأوصاف والخامات مؤقتة
   var PRODUCTS = [
+    // عبايات يومية عملية: صور مولّدة من أربع زوايا
+    { id: 13, cat: 'abaya', name: 'عباءة الدوام السوداء', colors: ['black'], price: null, tag: 'يومية', photos: { front: 'assets/daily-black-front.webp', back: 'assets/daily-black-back.webp', side: 'assets/daily-black-side.webp', detail: 'assets/daily-black-detail.webp' },
+      desc: 'عباءة عملية للدوام: كريب لا يتجعد، أزرار أمامية، كم عملي، وجيوب مخفية.', fabric: 'كريب لا يتجعد', fit: 'مستقيمة' },
+    { id: 14, cat: 'abaya', name: 'عباءة الجامعة الكحلية', colors: ['navy'], price: null, tag: 'يومية', photos: { front: 'assets/daily-navy-front.webp', back: 'assets/daily-navy-back.webp', side: 'assets/daily-navy-side.webp', detail: 'assets/daily-navy-detail.webp' },
+      desc: 'كم بأستك خفيف لا يضايق، وجيب كبير يتسع للجوال، لساعات الجامعة الطويلة.', fabric: '‹نوع القماش›', fit: 'منسدلة' },
+    { id: 15, cat: 'abaya', name: 'عباءة المشاوير المفتوحة', colors: ['taupe'], price: null, tag: 'يومية', photos: { front: 'assets/daily-taupe-front.webp', back: 'assets/daily-taupe-back.webp', side: 'assets/daily-taupe-side.webp', detail: 'assets/daily-taupe-detail.webp' },
+      desc: 'لفّة مفتوحة خفيفة تُلبس بسرعة، بطول عملي وقماش لا يحتاج كيّاً.', fabric: 'قماش لا يحتاج كيّاً', fit: 'مفتوحة' },
     { id: 1, cat: 'abaya', name: 'عباءة «ليل» كلاسيكية', colors: ['black', 'navy'], price: null, tag: 'الأكثر طلباً',
       desc: 'قصّة مستقيمة كلاسيكية بخطوط نظيفة، تناسب الدوام والمشاوير اليومية وتبقى أنيقة طوال اليوم.', fabric: 'نِدا', fit: 'مستقيمة' },
     { id: 2, cat: 'abaya', name: 'عباءة «سَحَر» كريب مطرزة', colors: ['navy', 'black'], price: null, trim: true,
@@ -445,8 +453,9 @@
 
   function media(p, color, opts) {
     opts = opts || {};
-    if (p.img && color === p.colors[0] && (!opts.view || opts.view === 'front'))
-      return '<img class="p-photo" src="' + p.img + '" alt="" loading="lazy">';
+    var view = opts.view || 'front';
+    var src = color === p.colors[0] ? (p.photos ? p.photos[view] : (view === 'front' ? p.img : null)) : null;
+    if (src) return '<img class="p-photo" src="' + src + '" alt="" loading="lazy">';
     return art(colorOf(color).hex, p.cat, { trim: p.trim, view: opts.view });
   }
 

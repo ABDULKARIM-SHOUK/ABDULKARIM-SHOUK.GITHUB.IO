@@ -20,7 +20,12 @@
     size: isAbaya ? R.load('ruaa-size', null) : null,
     qty: 1
   };
-  var VIEWS = [
+  var VIEWS = p.photos ? [
+    { id: 'front', name: 'من الأمام' },
+    { id: 'back', name: 'من الخلف' },
+    { id: 'side', name: 'من الجانب' },
+    { id: 'detail', name: 'التفاصيل عن قرب' }
+  ] : [
     { id: 'front', name: 'من الأمام' },
     { id: 'back', name: 'من الخلف' },
     { id: 'detail', name: 'التفاصيل عن قرب' },

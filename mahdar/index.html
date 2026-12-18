@@ -897,4 +897,166 @@ hb.onclick=()=>{$('hQ').value='';render();panel.hidden=false};if(fb){fb.style.ma
 function count(){const n=load().length;hb.textContent='🗂 سجل إفاداتي'+(n?` (${n})`:'')}count();
 })();
 </script>
+<!-- ===== Motion add-on (effects from the Motion Prompt library) ===== -->
+<style>
+/* #068 steps */
+.stepper .dot i{transition:background .3s,border-color .3s,color .3s,transform .3s}
+.stepper .dot.done i{font-size:0;background:var(--accent);color:var(--accent-fg)}
+.stepper .dot.done i::after{content:"✓";font-size:15px}
+.stepper .dot.on i{transform:scale(1.1);box-shadow:0 0 0 4px rgba(15,91,87,.14)}
+.stepper .bar b{transition:width .45s cubic-bezier(.22,1,.36,1)}
+.wrap>[data-step]:not([hidden]){animation:mStepIn .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes mStepIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* #159 inline validation */
+.field input.ok{border-color:#1f8a4c!important;background:#e7f5ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231f8a4c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left 10px center/18px!important;transition:background-color .2s,border-color .2s}
+.hint.pend{color:#8a6512}
+.hint.good{color:#1f8a4c}
+/* #158 floating labels */
+.field.fl{position:relative}
+.field.fl>label{position:absolute;right:11px;top:7px;font-size:.72rem;pointer-events:none;transition:top .2s ease,font-size .2s ease,color .2s;z-index:1}
+.field.fl>input{padding-top:22px;padding-bottom:6px;min-height:52px}
+.field.fl:has(>input:placeholder-shown:not(:focus))>label{top:15px;font-size:.92rem}
+.field.fl:has(>input:focus)>label{color:var(--accent)}
+.fieldmode .field.fl>input{min-height:62px;padding-top:26px}
+.fieldmode .field.fl:has(>input:placeholder-shown:not(:focus))>label{top:19px;font-size:1.05rem}
+/* #061 option selection */
+.opt{transition:background .25s,border-color .25s,box-shadow .25s,transform .15s}
+.opt.on{background:#eaf6f4;animation:mPop .35s cubic-bezier(.34,1.6,.64,1)}
+.opt.on .ico{animation:mPop .35s cubic-bezier(.34,1.6,.64,1)}
+@keyframes mPop{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+/* required fields shake */
+input.bad,textarea.bad,.badopts{animation:mShake .42s}
+@keyframes mShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+/* #052 collapsible notes */
+.mtoggle{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;padding:0;color:var(--muted);font-weight:600;font-size:.85rem;cursor:pointer}
+.mtoggle .ar{transition:transform .3s;font-size:.9rem}
+.mcol.open .mtoggle .ar{transform:rotate(180deg)}
+.mcol .mbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.mcol.open .mbody{grid-template-rows:1fr}
+.mcol .mbody>div{overflow:hidden;min-height:0}
+.thumb{animation:mStepIn .35s both}
+/* #004 signature write-in */
+#i1.mwrite{animation:mWrite 1.4s cubic-bezier(.45,.05,.4,1) both}
+@keyframes mWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* #162 full-screen preview */
+.pv:not([hidden]){animation:mFade .3s both}
+.pv:not([hidden]) .pvin{animation:mZoom .45s cubic-bezier(.22,1,.36,1) both}
+.pv.closing{animation:mFadeOut .25s both}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mFadeOut{to{opacity:0}}
+@keyframes mZoom{from{opacity:0;translate:0 40px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+/* #140 pages in full-screen preview */
+.pvpg{color:#fff;font-size:.85rem;font-weight:700;white-space:nowrap}
+.pv .pvbody{perspective:1600px}
+.pv .pvin.mturn{animation:mTurn .55s cubic-bezier(.45,0,.25,1)}
+@keyframes mTurn{0%{rotate:y 0deg;opacity:1}45%{rotate:y -70deg;opacity:.3}55%{rotate:y 70deg;opacity:.3}100%{rotate:y 0deg;opacity:1}}
+/* #021 another design */
+.frame{perspective:1400px}
+.frame.mflip .scale{animation:mFlip .7s cubic-bezier(.45,0,.25,1)}
+@keyframes mFlip{0%{rotate:y 0deg}49%{rotate:y 90deg;filter:brightness(.85)}51%{rotate:y -90deg;filter:brightness(.85)}100%{rotate:y 0deg}}
+/* #160 loading button */
+.bottombar button{position:relative;transition:background .3s,color .3s}
+.bottombar button.mload{color:transparent!important;pointer-events:none}
+.bottombar button.mload::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:mSpin .7s linear infinite}
+.bottombar button.ghost.mload::after{border-color:rgba(15,91,87,.25);border-top-color:var(--accent)}
+.bottombar button.mdone{background:#1f8a4c!important;color:#fff!important;border-color:#1f8a4c!important}
+@keyframes mSpin{to{transform:rotate(1turn)}}
+/* #056 toasts */
+.mtoasts{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:70;pointer-events:none}
+.mtoast{max-width:100%;background:#1b2422;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.2);transform:translateY(24px);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s;position:relative;overflow:hidden}
+.mtoast.in{transform:none;opacity:1}
+.mtoast .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;flex:none}
+.mtoast .tm{position:absolute;right:0;bottom:0;height:3px;background:rgba(255,255,255,.5);animation:mTm 3s linear forwards}
+@keyframes mTm{from{width:100%}to{width:0}}
+/* history panel: open, #007 / #002 stats, #145 timeline, #072 empty */
+.hist:not([hidden]){animation:mSheet .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes mSheet{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.hist .stb em{transition:width .6s cubic-bezier(.22,1,.36,1)}
+#hItems{position:relative;padding-right:22px;display:flex;flex-direction:column;gap:10px}
+#hItems:has(.hi)::before{content:"";position:absolute;right:7px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--line)}
+#hItems .hi{position:relative;animation:mSlide .4s cubic-bezier(.22,1,.36,1) both}
+#hItems .hi::before{content:"";position:absolute;right:-22px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+#hItems .hi:nth-child(2){animation-delay:.08s}#hItems .hi:nth-child(3){animation-delay:.16s}#hItems .hi:nth-child(4){animation-delay:.24s}#hItems .hi:nth-child(5){animation-delay:.32s}#hItems .hi:nth-child(n+6){animation-delay:.4s}
+@keyframes mSlide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.hist .empty{display:block}
+.hist .empty::before{content:"🗂️";display:block;font-size:3rem;animation:mFloat 3s ease-in-out infinite}
+#hItems:has(.empty){padding-right:0}
+@keyframes mFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+
+/* #056 toasts */
+const zone=document.createElement('div');zone.className='mtoasts';document.body.appendChild(zone);
+function toast(text,ok){const t=document.createElement('div');t.className='mtoast';
+  t.innerHTML='<span class="d" style="background:'+(ok?'#1f8a4c':'#c0392b')+'">'+(ok?'✓':'!')+'</span><span></span><span class="tm"></span>';
+  t.children[1].textContent=text;zone.appendChild(t);requestAnimationFrame(()=>t.classList.add('in'));
+  setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),400)},3000)}
+window.mToast=toast;
+let lastMsg='';
+new MutationObserver(()=>{const s=$('status'),m=s.textContent.trim();if(!m||m===lastMsg)return;lastMsg=m;
+  if(/^جارٍ/.test(m))return;toast(m,!s.classList.contains('err'))}).observe($('status'),{childList:true,characterData:true,subtree:true,attributes:true});
+
+/* #159 inline validation: remaining digits while typing */
+const LEN={f_cr:10,f_mob:10};
+document.addEventListener('input',e=>{const id=e.target.id;if(!LEN[id])return;const h=$('h_'+id);if(!h)return;
+  const v=e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s|-/g,'');h.classList.remove('pend','good');
+  if(!v)return;if(e.target.classList.contains('ok')){h.textContent=id==='f_cr'?'سجل تجاري صحيح':'رقم صحيح';h.classList.add('good');return}
+  if(v.length<LEN[id]&&/^\d+$/.test(v)){h.textContent='باقي '+(LEN[id]-v.length)+(LEN[id]-v.length<=2?' رقم':' أرقام');h.classList.add('pend')}});
+
+/* #158 floating labels on text fields */
+['f_name','f_cr','f_loc','f_att','f_rep','f_mob','f_rpt','f_cons'].forEach(id=>{const el=$(id);if(!el)return;el.placeholder=' ';el.parentElement.classList.add('fl')});
+
+/* #052 collapsible notes (opens by itself when it has text or is needed) */
+(function(){const ta=$('f_notes'),f=ta.closest('.field'),lb=f.querySelector('label');
+  const btn=document.createElement('button');btn.type='button';btn.className='mtoggle';btn.innerHTML=lb.innerHTML+' <span class="ar">▾</span>';
+  const body=document.createElement('div');body.className='mbody';const inner=document.createElement('div');body.appendChild(inner);
+  lb.style.display='none';f.classList.add('mcol');f.insertBefore(btn,lb);inner.append(lb,ta);f.appendChild(body);
+  lb.style.display='';lb.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+  btn.onclick=()=>{f.classList.toggle('open');if(f.classList.contains('open'))setTimeout(()=>ta.focus({preventScroll:true}),300)};
+  const sync=()=>{if(ta.value.trim()||$('opts').classList.contains('badopts'))f.classList.add('open')};
+  new MutationObserver(sync).observe($('opts'),{attributes:true});document.addEventListener('input',sync);sync();})();
+
+/* #004 signature write-in in the preview */
+new MutationObserver(()=>{const im=$('i1');if(im.hidden||!im.src)return;im.classList.remove('mwrite');void im.offsetWidth;im.classList.add('mwrite')}).observe($('i1'),{attributes:true,attributeFilter:['src','hidden']});
+
+/* #162 full-screen preview closes smoothly */
+const pv=document.querySelector('.pv');
+pv.addEventListener('click',e=>{if(e.target.dataset.x===undefined)return;e.stopImmediatePropagation();pv.classList.add('closing');
+  setTimeout(()=>{pv.hidden=true;pv.classList.remove('closing')},240)},true);
+
+/* #140 page buttons in the full-screen preview when the statement has more than one page */
+const top=pv.querySelector('.pvtop'),pin=pv.querySelector('.pvin'),body=pv.querySelector('.pvbody');
+const prev=document.createElement('button'),next=document.createElement('button'),lab=document.createElement('span');
+prev.type=next.type='button';prev.textContent='›';next.textContent='‹';lab.className='pvpg';top.insertBefore(lab,top.children[1]);top.insertBefore(prev,lab);top.insertBefore(next,lab.nextSibling);
+let pg=0;
+function pages(){return +($('sheet').dataset.pages||1)}
+function syncPg(){const n=pages();[prev,next,lab].forEach(x=>x.hidden=n<2);lab.textContent=(pg+1)+' / '+n}
+function turn(d){const n=pages();const t=Math.max(0,Math.min(n-1,pg+d));if(t===pg)return;pg=t;pin.classList.remove('mturn');void pin.offsetWidth;pin.classList.add('mturn');
+  setTimeout(()=>{const k=pin.getBoundingClientRect().width/794;body.scrollTo({top:pg*1123*k,behavior:'instant'})},270);syncPg()}
+prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);
+new MutationObserver(()=>{if(!pv.hidden){pg=0;syncPg()}}).observe(pv,{attributes:true,attributeFilter:['hidden']});
+
+/* #021 flip when switching design */
+['genNext','genReset'].forEach(id=>$(id).addEventListener('click',()=>{const f=$('frame');f.classList.remove('mflip');void f.offsetWidth;f.classList.add('mflip')}));
+
+/* #160 loading state on the bottom-bar download buttons */
+let clicked=null;
+document.querySelector('.bottombar').addEventListener('click',e=>{const bt=e.target.closest('button');if(bt&&/تنزيل/.test(bt.textContent))clicked=bt},true);
+new MutationObserver(()=>{const busy=$('btnPdf').disabled;if(!clicked||!clicked.isConnected)return;
+  if(busy)clicked.classList.add('mload');
+  else{clicked.classList.remove('mload');if(!$('ready').hidden){const c=clicked,t=c.textContent;c.classList.add('mdone');c.textContent='✓ الملف جاهز';
+    setTimeout(()=>{c.classList.remove('mdone');c.textContent=t},2200)}clicked=null}}).observe($('btnPdf'),{attributes:true,attributeFilter:['disabled']});
+
+/* #007 count-up + #002 bars when the history stats render */
+new MutationObserver(()=>{const box=$('hStats');
+  box.querySelectorAll('.stc b').forEach(el=>{const to=+el.textContent;if(!(to>0))return;const t0=performance.now();
+    (function tick(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(tick)})(t0)});
+  box.querySelectorAll('.stb em').forEach((em,i)=>{const w=em.style.width;em.style.width='0';setTimeout(()=>em.style.width=w,120+i*110)});
+}).observe($('hStats'),{childList:true});
+})();
+</script>
+
 </body></html>

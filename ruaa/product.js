@@ -117,7 +117,8 @@
     '</form>' +
 
     '<ul class="perks">' +
-      '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>التوصيل خلال <span class="ph">‹المدة›</span></span></li>' +
+      '<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>مدة التجهيز قبل الشحن <span class="ph">‹عدد› أيام عمل</span></span></li>' +
+      '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>التوصيل إلى <b data-country-name>' + R.country().name + '</b> خلال <span class="ph">‹المدة›</span></span></li>' +
       '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span>استبدال خلال <span class="ph">‹عدد›</span> أيام</span></li>' +
     '</ul>' +
 
@@ -215,6 +216,15 @@
   if (match.length) { $('#clGrid').innerHTML = match.map(mini).join(''); $('#completeLook').hidden = false; }
   if (same.length) { $('#relGrid').innerHTML = same.map(mini).join(''); $('#related').hidden = false; }
   $('#pReviews').hidden = false;
+
+  document.addEventListener('ruaa:country', function () {
+    $$('[data-country-name]').forEach(function (el) { el.textContent = R.country().name; });
+    $('.pdp-price').innerHTML = R.priceHtml(p) + ' <small class="muted">شامل الضريبة</small>';
+    $('#bbPrice').innerHTML = R.priceHtml(p);
+    if (match.length) $('#clGrid').innerHTML = match.map(mini).join('');
+    if (same.length) $('#relGrid').innerHTML = same.map(mini).join('');
+    $$('.mini').forEach(function (m) { m.classList.add('in'); });
+  });
 
   renderGallery();
   R.observeReveal();

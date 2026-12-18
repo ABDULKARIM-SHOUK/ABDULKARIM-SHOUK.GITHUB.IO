@@ -160,6 +160,14 @@
     R.toast('مؤقت: سيُربط الاشتراك بخدمة البريد لاحقاً');
   });
 
+  document.addEventListener('ruaa:country', function () {
+    renderGrid();
+    $$('[data-look]').forEach(function (x) {
+      var p = R.byId(+x.dataset.look);
+      x.closest('.look-item').querySelector('small').innerHTML = R.colorOf(p.colors[0]).name + ' · ' + R.priceHtml(p);
+    });
+  });
+
   renderGrid();
   if (new URLSearchParams(location.search).get('fav') === '1') showFavs();
 })();

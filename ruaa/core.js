@@ -45,6 +45,18 @@
       desc: 'أساور قماشية تُلبس على الأكمام لتضبط طولها وتضيف تفصيلاً مطرزاً ناعماً.', fabric: 'قطن مطرز' }
   ];
 
+  // دول التوصيل (مستلهم من التوسع الخليجي). العملة للعرض فقط حتى تُضاف الأسعار وأسعار الصرف الفعلية.
+  var COUNTRIES = [
+    { id: 'SA', name: 'السعودية', cur: 'ر.س', curName: 'ريال سعودي' },
+    { id: 'AE', name: 'الإمارات', cur: 'د.إ', curName: 'درهم إماراتي' },
+    { id: 'KW', name: 'الكويت', cur: 'د.ك', curName: 'دينار كويتي' },
+    { id: 'QA', name: 'قطر', cur: 'ر.ق', curName: 'ريال قطري' },
+    { id: 'BH', name: 'البحرين', cur: 'د.ب', curName: 'دينار بحريني' },
+    { id: 'OM', name: 'عُمان', cur: 'ر.ع', curName: 'ريال عُماني' }
+  ];
+  var countryId = (function () { try { return localStorage.getItem('ruaa-country') || 'SA'; } catch (e) { return 'SA'; } })();
+  function country() { return COUNTRIES.filter(function (c) { return c.id === countryId; })[0] || COUNTRIES[0]; }
+
   /* ===== أدوات ===== */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -55,7 +67,7 @@
   var save = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(p, color) { return 'product.html?id=' + p.id + (color ? '&color=' + color : ''); }
-  function priceHtml(p) { return p.price == null ? '<span class="ph">‹السعر›</span>' : ar(p.price) + ' ر.س'; }
+  function priceHtml(p) { return p.price == null ? '<span class="ph">‹السعر› ' + country().cur + '</span>' : ar(p.price) + ' ' + country().cur; }
   function suggest(h) { var i = Math.min(SIZES.length - 1, Math.max(0, Math.floor((h - 145) / 5))); return SIZES[i]; }
   function toEn(s) { return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
 
@@ -187,6 +199,7 @@
     var cb = $('#cartCount'), wb = $('#wishCount');
     if (!cb || !wb) return;
     cb.hidden = !c; cb.textContent = ar(c);
+    var bnc = $('#bnCount'); if (bnc) { bnc.hidden = !c; bnc.textContent = ar(c); }
     wb.hidden = !favs.length; wb.textContent = ar(favs.length);
     $('#cartBtn').setAttribute('aria-label', 'السلة، ' + ar(c) + ' منتجات');
     $('#wishBtn').setAttribute('aria-label', 'المفضلة، ' + ar(favs.length) + ' منتجات');
@@ -196,7 +209,9 @@
 
   var drawer = $('#cart'), overlay = $('#overlay');
   var outside = $$('main, .site-header, .site-footer, .announce, .buybar');
+  var cartOpener = null;
   function openCart() {
+    cartOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : $('#cartBtn');
     renderCart();
     drawer.hidden = false; overlay.hidden = false;
     outside.forEach(function (el) { el.inert = true; });
@@ -209,11 +224,11 @@
     outside.forEach(function (el) { el.inert = false; });
     $('#cartBtn').setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    if (keepFocus !== true) $('#cartBtn').focus();
+    if (keepFocus !== true) (cartOpener && cartOpener.isConnected ? cartOpener : $('#cartBtn')).focus();
   }
   on('#cartBtn', 'click', openCart);
   on('#closeCart', 'click', closeCart);
-  on(overlay, 'click', closeCart);
+  on(overlay, 'click', function () { if (drawer && !drawer.hidden) closeCart(); });
   on(drawer, 'keydown', function (e) {
     if (e.key !== 'Tab') return;
     var f = $$('button, a[href], select, input', drawer).filter(function (x) { return !x.disabled && x.offsetParent && x.tabIndex !== -1; });
@@ -248,6 +263,170 @@
     else if (nav && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
   });
 
+
+  /* ===== نافذة منبثقة عامة (البحث، المكافآت) ===== */
+  var openModal = null;
+  function modal(el, opener, first) {
+    el.hidden = false; if (overlay) overlay.hidden = false;
+    outside.forEach(function (x) { x.inert = true; });
+    document.body.style.overflow = 'hidden';
+    openModal = { el: el, opener: opener };
+    if (opener) opener.setAttribute('aria-expanded', 'true');
+    (first || el.querySelector('button, input, a[href]')).focus();
+  }
+  function closeModal() {
+    if (!openModal) return;
+    var m = openModal; openModal = null;
+    m.el.hidden = true; if (overlay) overlay.hidden = true;
+    outside.forEach(function (x) { x.inert = false; });
+    document.body.style.overflow = '';
+    if (m.opener) { m.opener.setAttribute('aria-expanded', 'false'); m.opener.focus(); }
+  }
+  function trap(el) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = $$('button, a[href], input, select', el).filter(function (x) { return !x.disabled && x.offsetParent; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+  }
+  if (overlay) overlay.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openModal) closeModal(); });
+
+  /* ===== شريط الإعلانات المتحرك ===== */
+  var ticker = $('#ticker'), tickTimer;
+  function renderTicker() {
+    if (!ticker) return;
+    var c = country();
+    var msgs = [
+      'التوصيل إلى ' + c.name + ' خلال <span class="ph">‹المدة›</span>',
+      'شحن مجاني للطلبات فوق <span class="ph">‹المبلغ› ' + c.cur + '</span>',
+      'اكسبي مكافآت مع كل طلب في <a href="#" data-rewards>برنامج المكافآت</a>',
+      'تشكيلة رمضان والعيد ١٤٤٨ قريباً'
+    ];
+    ticker.innerHTML = msgs.map(function (m, i) { return '<p' + (i ? ' aria-hidden="true"' : ' class="is-on"') + '>' + m + '</p>'; }).join('');
+    clearInterval(tickTimer);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0, paused = false;
+    ticker.onmouseenter = ticker.onfocusin = function () { paused = true; };
+    ticker.onmouseleave = ticker.onfocusout = function () { paused = false; };
+    tickTimer = setInterval(function () {
+      if (paused) return;
+      var ps = $$('p', ticker); ps[i].classList.remove('is-on'); ps[i].setAttribute('aria-hidden', 'true');
+      i = (i + 1) % ps.length; ps[i].classList.add('is-on'); ps[i].removeAttribute('aria-hidden');
+    }, 4500);
+  }
+
+  /* ===== بلد التوصيل ===== */
+  var cs = $('#countrySel');
+  if (cs) {
+    cs.innerHTML = COUNTRIES.map(function (c) { return '<option value="' + c.id + '"' + (c.id === countryId ? ' selected' : '') + '>' + c.name + ' · ' + c.cur + '</option>'; }).join('');
+    cs.addEventListener('change', function () {
+      countryId = cs.value; try { localStorage.setItem('ruaa-country', countryId); } catch (e) {}
+      renderTicker(); renderCart();
+      document.dispatchEvent(new CustomEvent('ruaa:country'));
+      toast('التوصيل إلى ' + country().name + '، والأسعار بـ' + country().curName);
+    });
+  }
+  renderTicker();
+
+  /* ===== البحث السريع ===== */
+  var SUGGEST = ['عباءة مطرزة', 'كحلي', 'طرحة شيفون', 'كتان', 'دبوس'];
+  var search = document.createElement('div');
+  search.className = 'search-dlg'; search.id = 'searchDlg'; search.hidden = true;
+  search.setAttribute('role', 'dialog'); search.setAttribute('aria-modal', 'true'); search.setAttribute('aria-label', 'البحث في المتجر');
+  search.innerHTML =
+    '<div class="container search-inner">' +
+      '<form class="search-form" role="search" id="searchForm">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>' +
+        '<label class="sr-only" for="searchInput">ابحثي عن منتج</label>' +
+        '<input id="searchInput" type="search" placeholder="ابحثي عن عباءة، لون، أو خامة…" autocomplete="off" aria-controls="searchResults">' +
+        '<button type="button" class="icon-btn" id="searchClose" aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '</form>' +
+      '<div class="search-suggest" id="searchSuggest"><p class="muted small">اقتراحات للبحث</p><div class="chips">' +
+        SUGGEST.map(function (t) { return '<button type="button" class="chip" data-q="' + t + '">' + t + '</button>'; }).join('') + '</div></div>' +
+      '<p class="sr-only" aria-live="polite" id="searchLive"></p>' +
+      '<ul class="search-results" id="searchResults"></ul>' +
+    '</div>';
+  document.body.appendChild(search); trap(search);
+
+  function norm(t) { return String(t).replace(/[«»ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }
+  function runSearch(q) {
+    var words = norm(q).split(/\s+/).filter(Boolean);
+    var res = !words.length ? [] : PRODUCTS.filter(function (p) {
+      var hay = norm([p.name, CATS[p.cat], p.fabric, p.fit || '', p.colors.map(function (c) { return colorOf(c).name; }).join(' ')].join(' '));
+      return words.every(function (w) { return hay.indexOf(w) > -1 || (w.length > 3 && hay.indexOf(w.slice(0, -1)) > -1); });
+    });
+    $('#searchSuggest').hidden = !!words.length;
+    $('#searchResults').innerHTML = !words.length ? '' : res.length ? res.map(function (p) {
+      var col = p.colors.filter(function (c) { return words.some(function (w) { return norm(colorOf(c).name).indexOf(w) > -1; }); })[0] || p.colors[0];
+      return '<li><a href="' + link(p, col) + '"><span class="sr-thumb">' + art(colorOf(col).hex, p.cat, { trim: p.trim }) + '</span>' +
+        '<span class="sr-name"><b>' + esc(p.name) + '</b><small>' + CATS[p.cat] + ' · ' + p.colors.map(function (c) { return colorOf(c).name; }).join('، ') + '</small></span></a></li>';
+    }).join('') : '<li class="sr-empty">لا نتائج لـ«' + esc(q) + '». جرّبي كلمة أخرى أو تصفحي <a href="index.html#shop">كل المنتجات</a>.</li>';
+    $('#searchLive').textContent = words.length ? 'عدد النتائج: ' + ar(res.length) : '';
+  }
+  $('#searchInput').addEventListener('input', function () { runSearch(this.value); });
+  $('#searchForm').addEventListener('submit', function (e) { e.preventDefault(); var a = $('#searchResults a'); if (a) location.href = a.href; });
+  $('#searchSuggest').addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (!b) return; $('#searchInput').value = b.dataset.q; runSearch(b.dataset.q); $('#searchInput').focus(); });
+  $('#searchClose').addEventListener('click', closeModal);
+  function openSearch(opener) { modal(search, opener, $('#searchInput')); }
+  on('#searchBtn', 'click', function () { openSearch(this); });
+
+  /* ===== برنامج المكافآت (مستلهم من برامج الولاء) ===== */
+  var rewards = document.createElement('aside');
+  rewards.className = 'drawer rewards'; rewards.id = 'rewards'; rewards.hidden = true;
+  rewards.setAttribute('role', 'dialog'); rewards.setAttribute('aria-modal', 'true'); rewards.setAttribute('aria-labelledby', 'rwTitle');
+  rewards.innerHTML =
+    '<div class="drawer-head"><h2 id="rwTitle">مكافآت رؤى</h2>' +
+      '<button class="icon-btn" id="rwClose" aria-label="إغلاق المكافآت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<div class="drawer-body rw-body">' +
+      '<div class="rw-hero"><p class="eyebrow">شكراً لأنكِ معنا</p><p class="rw-lead">كل طلب يرجع لكِ رصيداً في محفظتكِ، تستخدمينه في طلبكِ القادم.</p>' +
+        '<div class="rw-balance"><span>رصيد محفظتكِ</span><b><span class="ph">يظهر بعد تسجيل الدخول</span></b></div></div>' +
+      '<h3 class="rw-h">ثلاث طرق لتكسبي</h3>' +
+      '<ol class="rw-ways">' +
+        '<li><span class="rw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>تسوّقي</b><p>كاش باك <span class="ph">‹النسبة أو المبلغ›</span> يُضاف لمحفظتكِ بعد استلام الطلب.</p></div></li>' +
+        '<li><span class="rw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.2 1-4 3.5-4S22 17.8 22 20"/></svg></span><div><b>شاركي كودكِ</b><p>صديقتكِ تحصل على <span class="ph">‹خصم›</span> في أول طلب، وأنتِ <span class="ph">‹مكافأة›</span> بعد استلامها.</p></div></li>' +
+        '<li><span class="rw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><div><b>شاركي إطلالتكِ</b><p>صورة أو مقطع بعباءتكِ، بإذنكِ ننشره، ونهديكِ <span class="ph">‹مكافأة›</span>.</p></div></li>' +
+      '</ol>' +
+      '<div class="rw-code"><span>كود الإحالة</span><b dir="ltr">RUAA-<span class="ph">‹كودكِ›</span></b><button class="btn btn-ghost" type="button" id="rwCopy">نسخ</button></div>' +
+      '<p class="tiny muted"><span class="ph">مؤقت</span> شروط البرنامج (الصلاحية، وعدم الجمع مع العروض) تُكتب في صفحة مستقلة قبل الإطلاق.</p>' +
+    '</div>' +
+    '<div class="drawer-foot"><button class="btn btn-primary btn-block" id="rwJoin">انضمي للبرنامج</button></div>';
+  document.body.appendChild(rewards); trap(rewards);
+  $('#rwClose').addEventListener('click', closeModal);
+  $('#rwJoin').addEventListener('click', function () { toast('مؤقت: التسجيل يتفعّل عند ربط المتجر بمنصة البيع'); });
+  $('#rwCopy').addEventListener('click', function () { toast('مؤقت: يظهر كودكِ الخاص بعد تسجيل الدخول'); });
+  function openRewards(opener) { modal(rewards, opener); }
+  document.addEventListener('click', function (e) { var r = e.target.closest('[data-rewards]'); if (r) { e.preventDefault(); openRewards(r); } });
+
+  var isCheckout = document.body.classList.contains('co-page');
+  if (!isCheckout) {
+    var fab = document.createElement('button');
+    fab.className = 'rw-fab'; fab.type = 'button'; fab.setAttribute('data-rewards', ''); fab.setAttribute('aria-haspopup', 'dialog');
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg><span>المكافآت</span>';
+    document.body.appendChild(fab);
+
+    /* ===== شريط التنقل السفلي على الجوال ===== */
+    var here = location.pathname.split('/').pop() || 'index.html';
+    var bn = document.createElement('nav');
+    bn.className = 'bottom-nav'; bn.setAttribute('aria-label', 'التنقل السريع');
+    bn.innerHTML =
+      '<a href="index.html"' + (here === 'index.html' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span></a>' +
+      '<button type="button" data-bn="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>بحث</span></button>' +
+      '<button type="button" data-rewards aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/></svg><span>المكافآت</span></button>' +
+      '<button type="button" data-bn="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>المفضلة</span></button>' +
+      '<button type="button" data-bn="cart" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>السلة</span><i class="badge" id="bnCount" hidden></i></button>';
+    document.body.appendChild(bn);
+    bn.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bn]'); if (!b) return;
+      if (b.dataset.bn === 'search') openSearch(b);
+      if (b.dataset.bn === 'wish') $('#wishBtn').click();
+      if (b.dataset.bn === 'cart') openCart();
+    });
+    outside.push(bn, fab);
+  }
+
   /* ===== الهيدر والظهور عند التمرير ===== */
   var header = $('.site-header');
   if (header) addEventListener('scroll', function () { header.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
@@ -268,7 +447,7 @@
     COLORS: COLORS, CATS: CATS, SIZES: SIZES, PRODUCTS: PRODUCTS,
     $: $, $$: $$, byId: byId, colorOf: colorOf, ar: ar, esc: esc, load: load, save: save, link: link,
     priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, toast: toast,
-    STORE_WHATSAPP: STORE_WHATSAPP, cart: function () { return cart; }, clearCart: function () { cart = []; save('ruaa-cart', cart); updateBadges(); },
+    STORE_WHATSAPP: STORE_WHATSAPP, COUNTRIES: COUNTRIES, country: country, openRewards: openRewards, cart: function () { return cart; }, clearCart: function () { cart = []; save('ruaa-cart', cart); updateBadges(); },
     favs: favs, isFav: isFav, toggleFav: toggleFav, addToCart: addToCart, openCart: openCart, observeReveal: observeReveal
   };
 })();

@@ -94,7 +94,7 @@
           <div class="field-row">
             <div class="field">
               <label for="fPhone">رقم الجوال</label>
-              <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" required aria-describedby="fPhone-hint fPhone-err">
+              <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" data-ph required aria-describedby="fPhone-hint fPhone-err">
               <p class="f-hint" id="fPhone-hint">نتواصل معكِ عليه لتأكيد الطلب والتوصيل.</p>
               <p class="f-err" id="fPhone-err"></p>
             </div>
@@ -108,6 +108,10 @@
 
         <fieldset class="co-sec">
           <legend><span class="num" aria-hidden="true">٢</span>عنوان التوصيل</legend>
+          <div class="field">
+            <label for="fCountry">الدولة</label>
+            <select id="fCountry" name="country" autocomplete="country"></select>
+          </div>
           <div class="field-row">
             <div class="field">
               <label for="fCity">المدينة</label>
@@ -128,7 +132,7 @@
               <input id="fStreet" name="street" autocomplete="address-line1" required aria-describedby="fStreet-err">
               <p class="f-err" id="fStreet-err"></p>
             </div>
-            <div class="field">
+            <div class="field" id="shortField">
               <label for="fShort">العنوان الوطني المختصر <span class="opt-tag">اختياري</span></label>
               <input id="fShort" name="short" placeholder="ABCD1234" dir="ltr" maxlength="8" autocapitalize="characters" aria-describedby="fShort-hint fShort-err">
               <p class="f-hint" id="fShort-hint">٤ حروف و٤ أرقام، يسرّع وصول المندوب.</p>

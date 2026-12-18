@@ -18,8 +18,13 @@
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
-<div class="announce" role="region" aria-label="إعلان">
-  <p><span class="ph">مؤقت</span> شحن مجاني للطلبات فوق ‹المبلغ› ر.س · التوصيل خلال ‹المدة› أيام عمل</p>
+<div class="announce" role="region" aria-label="إعلانات المتجر">
+  <div class="container announce-row">
+    <div class="ticker" id="ticker"></div>
+    <label class="country" title="بلد التوصيل والعملة"><span class="sr-only">بلد التوصيل والعملة</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <select id="countrySel"></select></label>
+  </div>
 </div>
 
 <header class="site-header">
@@ -42,6 +47,9 @@
     </nav>
 
     <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="البحث" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      </button>
       <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الداكن">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -128,7 +136,7 @@
     </div>
     <nav aria-label="المتجر">
       <h3>المتجر</h3>
-      <a href="index.html#shop">عبايات</a><a href="index.html#shop">طرح وشيلات</a><a href="index.html#shop">إكسسوارات</a><a href="index.html#size">دليل المقاسات</a>
+      <a href="index.html#shop">عبايات</a><a href="index.html#shop">طرح وشيلات</a><a href="index.html#shop">إكسسوارات</a><a href="index.html#size">دليل المقاسات</a><a href="#" data-rewards>برنامج المكافآت</a>
     </nav>
     <nav aria-label="السياسات">
       <h3>السياسات</h3>

@@ -17,7 +17,10 @@
     { id: 'olive', name: 'زيتي', hex: '#8E9C86' },
     { id: 'taupe', name: 'بني فاتح', hex: '#B49C84' },
     { id: 'slate', name: 'رمادي مزرق', hex: '#7E8FA0' },
-    { id: 'blush', name: 'بيج وردي', hex: '#D9C3BA' }
+    { id: 'blush', name: 'بيج وردي', hex: '#D9C3BA' },
+    { id: 'sand', name: 'رملي بيج', hex: '#C9AE8E' },
+    { id: 'ivory', name: 'عاجي فاتح', hex: '#E6DCCB' },
+    { id: 'dune', name: 'رملي ذهبي غامق', hex: '#9A7552' }
   ];
   var CATS = { abaya: 'عبايات', tarha: 'طرح وشيلات', acc: 'إكسسوارات' };
   var SIZES = [50, 52, 54, 56, 58, 60, 62];
@@ -67,8 +70,13 @@
       desc: 'مخمل بشريط كريستال رفيع جاهز مخيط على الياقة وطرف الكم، بلا تطريز يدوي معقد.', fabric: 'مخمل', fit: 'واسعة' }),
     design({ id: 21, cat: 'abaya', name: 'عباءة «برقوق» شيفون باللؤلؤ', colors: ['mauve', 'plum', 'wine'], prefix: 'barq-chiffon', price: null, trim: true, tag: 'مناسبات',
       desc: 'شيفون بطبقتين ونقاط لؤلؤ متباعدة على الكتفين والأكمام فقط.', fabric: 'شيفون بطبقتين', fit: 'واسعة' }),
-    { id: 4, cat: 'abaya', name: 'عباءة «رمل» بأكمام واسعة', colors: ['beige', 'rose'], price: null,
-      desc: 'أكمام واسعة وقماش خفيف بلون رملي دافئ، مثالية للنهار والأجواء المعتدلة.', fabric: 'لينن مخلوط', fit: 'واسعة' },
+    // «رمل» بأكمام واسعة: ثلاثة تصاميم، كل تصميم بألوان الصنف الثلاثة
+    design({ id: 4, cat: 'abaya', name: 'عباءة «رمل» الكثبان', colors: ['sand', 'ivory', 'dune'], prefix: 'raml-sand', price: null, trim: true, tag: 'رمل',
+      desc: 'أكمام واسعة بخطوط متموجة بنية وذهبية مثل كثبان الرمل على طرف الكم.', fabric: '‹نوع القماش›', fit: 'واسعة بأكمام واسعة' }),
+    design({ id: 22, cat: 'abaya', name: 'عباءة «رمل» المثلثات', colors: ['ivory', 'sand', 'dune'], prefix: 'raml-ivory', price: null, trim: true, tag: 'رمل',
+      desc: 'أكمام واسعة بنقشة مثلثات صحراوية بسيطة على الكم والحافة السفلية.', fabric: '‹نوع القماش›', fit: 'واسعة بأكمام واسعة' }),
+    design({ id: 23, cat: 'abaya', name: 'عباءة «رمل» حبات الرمل', colors: ['dune', 'sand', 'ivory'], prefix: 'raml-dune', price: null, trim: true, tag: 'رمل',
+      desc: 'كم شيفون واسع بغرز كريمية متباعدة مثل حبات الرمل.', fabric: 'شيفون للأكمام، والأساس ‹نوع القماش›', fit: 'واسعة بأكمام شيفون' }),
     { id: 5, cat: 'abaya', name: 'عباءة «زيتون» كتان خفيف', colors: ['olive', 'beige'], price: null,
       desc: 'كتان خفيف يسمح بمرور الهواء، بلون زيتي هادئ لإطلالة طبيعية مريحة.', fabric: 'كتان', fit: 'مستقيمة' },
     { id: 6, cat: 'abaya', name: 'عباءة «ورد» بقصة الفراشة', colors: ['rose', 'plum'], price: null, tag: 'جديد',

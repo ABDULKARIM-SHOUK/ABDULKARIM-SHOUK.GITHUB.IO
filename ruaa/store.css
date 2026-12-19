@@ -270,6 +270,15 @@ section.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16p
 .legal{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
 .legal a{color:inherit}
 
+/* عمود «سياسات MITRAF» — بخط قريب من الشعار */
+.pol-title{display:flex;align-items:baseline;gap:8px;margin-bottom:16px;color:var(--gold-d);line-height:1.2}
+.pol-ar{font-family:'Amiri',serif;font-weight:700;font-size:1.55rem}
+.pol-en{font-family:'Cinzel',serif;font-weight:500;font-size:.95rem;letter-spacing:.32em;direction:ltr}
+.pol-sep{display:flex;align-items:center;gap:10px;margin:10px 0;max-width:190px}
+.pol-sep i{flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold))}
+.pol-sep i:last-child{background:linear-gradient(to right,transparent,var(--gold))}
+.pol-sep img{width:20px;height:20px;object-fit:contain}
+
 /* ===== صفحة المنتج ===== */
 .crumbs{font-size:.85rem}
 .pdp-grid{gap:48px}

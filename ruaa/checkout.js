@@ -1,4 +1,4 @@
-/* عبايات رؤى مترفة — صفحة إتمام الطلب (يعتمد على core.js) */
+/* عبايات مطرف — صفحة إتمام الطلب (يعتمد على core.js) */
 (function () {
   'use strict';
   var R = window.R, $ = R.$, $$ = R.$$, ar = R.ar, esc = R.esc;
@@ -27,7 +27,7 @@
   $('#sumItems').innerHTML = cart.map(function (l) {
     var p = R.byId(l.id), c = R.colorOf(l.color);
     return '<li><span class="sum-thumb">' + R.art(c.hex, p.cat, { trim: p.trim }) + '<i>' + ar(l.qty) + '</i></span>' +
-      '<span class="sum-name"><b>' + esc(p.name) + '</b><small>' + c.name + (l.size ? ' · مقاس ' + ar(l.size) : '') + ' · الكمية ' + ar(l.qty) + '</small></span>' +
+      '<span class="sum-name"><b>' + esc(p.name) + '</b><small>' + c.name + (l.size ? ' · مقاس ' + ar(l.size) : '') + R.logoText(l) + ' · الكمية ' + ar(l.qty) + '</small></span>' +
       '<span class="sum-price">' + R.priceHtml(p) + '</span></li>';
   }).join('');
   $('#sumSub').innerHTML = money(sub);
@@ -189,7 +189,7 @@
   $('#sendWa').addEventListener('click', function () {
     var lines = ['طلب جديد ' + order.ref, '', 'القطع:'].concat(order.items.map(function (l) {
       var p = R.byId(l.id);
-      return '• ' + p.name + ' — ' + R.colorOf(l.color).name + (l.size ? ' — مقاس ' + l.size : '') + ' × ' + l.qty;
+      return '• ' + p.name + ' — ' + R.colorOf(l.color).name + (l.size ? ' — مقاس ' + l.size : '') + R.logoText(l).replace(' · ', ' — ') + ' × ' + l.qty;
     }), ['', 'الاسم: ' + order.name, 'الجوال: ' + order.phone, order.email ? 'البريد: ' + order.email : null,
       'العنوان: ' + order.address, order.notes ? 'ملاحظات: ' + order.notes : null,
       'التوصيل: ' + order.ship, 'الدفع: ' + order.pay, order.gift ? 'هدية — نص البطاقة: ' + order.gift : null]).filter(function (x) { return x !== null; });

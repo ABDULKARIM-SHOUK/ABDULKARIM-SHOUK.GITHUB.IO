@@ -1,5 +1,5 @@
 /* =========================================================
-   رؤى مترفة | ROUA LUXE — الطبقة البصرية "لوكس"
+   مِطْرَف | MITRAF — الطبقة البصرية "لوكس"
    تُحمَّل بعد styles.css وتغيّر المظهر فقط (الألوان، الخطوط، الترويسة،
    الواجهة، البطاقات، التذييل). كل السلوك في core.js كما هو.
    المرجع: التصور البصري design-reference (أسود + شامبين + عاجي).
@@ -50,7 +50,7 @@ h1,h2,h3{font-weight:500}
 .logo{grid-area:logo;justify-self:center;gap:10px}
 .header-actions{grid-area:actions;justify-self:end}
 .menu-btn{grid-area:nav;justify-self:start}
-.logo-mark{width:30px;height:34px}
+.logo-mark{width:36px;height:36px}
 .logo-text{align-items:center;text-align:center}
 .logo-text b{font-size:1.55rem;font-weight:600;line-height:1.1}
 .logo-text small,.logo-text .latin{display:block;font-family:var(--latin);font-size:.72rem;letter-spacing:.42em;color:var(--gold);margin-top:2px;padding-inline-start:.42em}

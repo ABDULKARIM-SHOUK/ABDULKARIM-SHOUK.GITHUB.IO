@@ -1,4 +1,4 @@
-/* عبايات رؤى مترفة — صفحة تفاصيل المنتج (يعتمد على core.js) */
+/* عبايات مطرف — صفحة تفاصيل المنتج (يعتمد على core.js) */
 (function () {
   'use strict';
   var R = window.R, $ = R.$, $$ = R.$$, ar = R.ar, esc = R.esc;
@@ -10,7 +10,7 @@
 
   if (!p) {
     $('#pdp').hidden = true; $('#notFound').hidden = false;
-    document.title = 'المنتج غير موجود | عبايات رؤى مترفة';
+    document.title = 'المنتج غير موجود | عبايات مطرف';
     return;
   }
 
@@ -18,7 +18,8 @@
   var state = {
     color: p.colors.indexOf(params.get('color')) > -1 ? params.get('color') : p.colors[0],
     size: isAbaya ? R.load('ruaa-size', null) : null,
-    qty: 1
+    qty: 1,
+    logo: ''
   };
   // هل لبعض ألوان المنتج صور «محاكاة لون» (إعادة تلوين رقمية)؟
   var hasSim = !!(p.photos && p.colors.some(function (c) { return p.photos[c] && (p.photos[c].sim || p.photos[c].orig); }));
@@ -41,7 +42,7 @@
   var VIEWS = viewsFor(state.color);
   var catName = R.CATS[p.cat];
 
-  document.title = p.name + ' | عبايات رؤى مترفة';
+  document.title = p.name + ' | عبايات مطرف';
   var meta = document.querySelector('meta[name="description"]'); if (meta) meta.content = p.desc;
 
   /* ===== مسار التصفح ===== */
@@ -100,6 +101,18 @@
       '</div>' +
     '</fieldset>' : '';
 
+  // خيار تطريز شعار مِطْرَف (للعبايات فقط)
+  var logoHtml = isAbaya ?
+    '<fieldset class="opt logo-opt" id="logoSet"><legend>إضافة شعار مِطْرَف مطرّزاً: <b id="logoName">' + R.LOGO_SPOTS[0].name + '</b></legend>' +
+      '<div class="logo-choice">' +
+        '<span class="logo-chip" aria-hidden="true"><img class="lm-light" src="assets/emblem-deep.webp" alt="" width="40" height="40"><img class="lm-dark" src="assets/emblem-gold.webp" alt="" width="40" height="40"></span>' +
+        '<div class="size-pills">' + R.LOGO_SPOTS.map(function (s) {
+          return '<label class="pill"><input type="radio" name="logo" value="' + s.id + '"' + (s.id === state.logo ? ' checked' : '') + '><span>' + s.name + '</span></label>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<p class="tiny muted"><span class="ph">مؤقت</span> تكلفة التطريز ومقاس الشعار ‹تُحدَّد›، والصورة لا تعرض مكانه على العباءة.</p>' +
+    '</fieldset>' : '';
+
   $('#info').innerHTML =
     (p.tag ? '<span class="pdp-tag">' + p.tag + '</span>' : '') +
     '<p class="eyebrow">' + catName + '</p>' +
@@ -117,6 +130,7 @@
         }).join('') + '</div>' +
       '</fieldset>' +
       sizesHtml +
+      logoHtml +
       '<div class="buy-row">' +
         '<div class="stepper" role="group" aria-label="الكمية">' +
           '<button type="button" data-q="-1" aria-label="إنقاص الكمية">−</button>' +
@@ -159,6 +173,10 @@
       params.set('color', state.color);
       history.replaceState(null, '', '?' + params.toString());
     }
+    if (e.target.name === 'logo') {
+      state.logo = e.target.value;
+      $('#logoName').textContent = R.LOGO_SPOTS.filter(function (s) { return s.id === state.logo; })[0].name;
+    }
     if (e.target.name === 'size') {
       state.size = +e.target.value;
       $('#sizeName').textContent = ar(state.size);
@@ -181,7 +199,7 @@
       fs.querySelector('input').focus({ preventScroll: true });
       return;
     }
-    R.addToCart(p.id, state.color, isAbaya ? String(state.size) : '', state.qty);
+    R.addToCart(p.id, state.color, isAbaya ? String(state.size) : '', state.qty, isAbaya ? state.logo : '');
     R.toast('أُضيفت «' + p.name + '» إلى السلة');
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); add(); });

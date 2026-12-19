@@ -1,4 +1,4 @@
-/* عبايات رؤى مترفة — المشترك بين الصفحات: البيانات، الرسومات المؤقتة، السلة، المفضلة، الوضع الداكن */
+/* عبايات مطرف — المشترك بين الصفحات: البيانات، الرسومات المؤقتة، السلة، المفضلة، الوضع الداكن */
 (function () {
   'use strict';
   document.documentElement.classList.remove('no-js');
@@ -35,6 +35,17 @@
   ];
   var CATS = { abaya: 'عبايات', tarha: 'طرح وشيلات', acc: 'إكسسوارات' };
   var SIZES = [50, 52, 54, 56, 58, 60, 62];
+  // أماكن تطريز شعار مِطْرَف على العباءة (الأماكن والتكلفة مؤقتة حتى يعتمدها المتجر)
+  var LOGO_SPOTS = [
+    { id: '', name: 'بدون شعار' },
+    { id: 'sleeve', name: 'على طرف الكم' },
+    { id: 'chest', name: 'على الصدر' },
+    { id: 'back', name: 'أعلى الظهر' }
+  ];
+  function logoText(l) {
+    var s = l && l.logo ? LOGO_SPOTS.filter(function (x) { return x.id === l.logo; })[0] : null;
+    return s ? ' · شعار مِطْرَف ' + s.name : '';
+  }
 
   // صور كل تصميم: الصور الأصلية للونه، وصور «محاكاة لون» (sim) لبقية ألوان صنفه
   function views(base) {
@@ -256,10 +267,11 @@
   }
 
   /* ===== السلة ===== */
-  function addToCart(id, color, size, qty) {
-    var key = id + '|' + color + '|' + size;
+  function addToCart(id, color, size, qty, logo) {
+    logo = logo || '';
+    var key = id + '|' + color + '|' + size + (logo ? '|logo-' + logo : '');
     var line = cart.filter(function (l) { return l.key === key; })[0];
-    if (line) line.qty += qty; else cart.push({ key: key, id: id, color: color, size: size, qty: qty });
+    if (line) line.qty += qty; else cart.push({ key: key, id: id, color: color, size: size, qty: qty, logo: logo });
     save('ruaa-cart', cart);
     renderCart(); updateBadges('cart');
   }
@@ -273,7 +285,7 @@
       box.innerHTML = cart.map(function (l) {
         var p = byId(l.id), c = colorOf(l.color);
         return '<div class="line"><a class="line-thumb" href="' + link(p, l.color) + '" tabindex="-1" aria-hidden="true">' + art(c.hex, p.cat, { trim: p.trim }) + '</a>' +
-          '<div class="line-info"><a href="' + link(p, l.color) + '"><b>' + esc(p.name) + '</b></a><small>' + c.name + (l.size ? ' · مقاس ' + ar(l.size) : '') + '</small>' +
+          '<div class="line-info"><a href="' + link(p, l.color) + '"><b>' + esc(p.name) + '</b></a><small>' + c.name + (l.size ? ' · مقاس ' + ar(l.size) : '') + logoText(l) + '</small>' +
           '<small>' + priceHtml(p) + '</small>' +
           '<div class="qty"><button data-dec="' + l.key + '" aria-label="إنقاص الكمية">−</button><span aria-label="الكمية">' + ar(l.qty) + '</span>' +
           '<button data-inc="' + l.key + '" aria-label="زيادة الكمية">+</button>' +
@@ -483,7 +495,7 @@
   rewards.className = 'drawer rewards'; rewards.id = 'rewards'; rewards.hidden = true;
   rewards.setAttribute('role', 'dialog'); rewards.setAttribute('aria-modal', 'true'); rewards.setAttribute('aria-labelledby', 'rwTitle');
   rewards.innerHTML =
-    '<div class="drawer-head"><h2 id="rwTitle">مكافآت رؤى</h2>' +
+    '<div class="drawer-head"><h2 id="rwTitle">مكافآت مِطْرَف</h2>' +
       '<button class="icon-btn" id="rwClose" aria-label="إغلاق المكافآت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
     '<div class="drawer-body rw-body">' +
       '<div class="rw-hero"><p class="eyebrow">شكراً لأنكِ معنا</p><p class="rw-lead">كل طلب يرجع لكِ رصيداً في محفظتكِ، تستخدمينه في طلبكِ القادم.</p>' +
@@ -560,7 +572,7 @@
   }
 
   window.R = {
-    COLORS: COLORS, CATS: CATS, VIEW_NAMES: VIEW_NAMES, SIZES: SIZES, PRODUCTS: PRODUCTS,
+    COLORS: COLORS, CATS: CATS, VIEW_NAMES: VIEW_NAMES, SIZES: SIZES, LOGO_SPOTS: LOGO_SPOTS, logoText: logoText, PRODUCTS: PRODUCTS,
     $: $, $$: $$, byId: byId, colorOf: colorOf, ar: ar, esc: esc, load: load, save: save, link: link,
     priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, media: media, toast: toast,
     STORE_WHATSAPP: STORE_WHATSAPP, COUNTRIES: COUNTRIES, country: country, openRewards: openRewards, cart: function () { return cart; }, clearCart: function () { cart = []; save('ruaa-cart', cart); updateBadges(); },

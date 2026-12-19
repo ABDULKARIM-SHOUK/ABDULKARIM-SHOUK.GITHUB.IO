@@ -32,8 +32,8 @@
   if (reduce) return;
 
   /* ===== ٣: البطاقات تظهر متتابعة عند وصولها للشاشة ===== */
-  var grid = $('#productGrid');
-  if (grid && 'IntersectionObserver' in window) {
+  var grids = ['#productGrid', '#rowNew', '#rowTarha'].map(function (q) { return $(q); }).filter(Boolean);
+  if (grids.length && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.filter(function (x) { return x.isIntersecting; })
         .map(function (x) { return x.target; })
@@ -44,9 +44,11 @@
           io.unobserve(el);
         });
     }, { rootMargin: '0px 0px -6% 0px' });
-    var prep = function () { $$('.card:not(.m-pre)', grid).forEach(function (c) { c.classList.add('m-pre'); io.observe(c); }); };
-    prep();
-    new MutationObserver(prep).observe(grid, { childList: true });
+    grids.forEach(function (grid) {
+      var prep = function () { $$('.card:not(.m-pre)', grid).forEach(function (c) { c.classList.add('m-pre'); io.observe(c); }); };
+      prep();
+      new MutationObserver(prep).observe(grid, { childList: true });
+    });
   }
 
   /* ===== ٤: تكبير صورة المنتج يتبع الماوس (أجهزة الماوس فقط) ===== */

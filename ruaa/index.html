@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>عبايات مطرف | عبايات وطرح وإكسسوارات</title>
 <meta name="description" content="عبايات مطرف: عبايات عصرية بألوان هادئة، وطرح وشيلات، وإكسسوارات تكمل إطلالتكِ.">
-<meta name="theme-color" content="#FAF6F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16121A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151312" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="luxe.css">
+<link rel="stylesheet" href="store.css">
 <script>
   (function(){var t=localStorage.getItem('ruaa-theme');if(t)document.documentElement.dataset.theme=t;})();
-  /* الحركة: دخول الشعار مرة واحدة في الزيارة، ثم دخول الواجهة (تُلغى عند «تقليل الحركة») */
+  /* الحركة: دخول الشعار مرة واحدة في الزيارة، ثم دخول البنر (تُلغى عند «تقليل الحركة») */
   (function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');
     try{if(!sessionStorage.getItem('ruaa-intro'))d.classList.add('play-intro');}catch(e){}
     setTimeout(function(){d.classList.add('hero-go');},4000);})();
@@ -32,128 +32,167 @@
 </div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
+<!--HEADER-->
 <div class="announce" role="region" aria-label="إعلانات المتجر">
   <div class="container announce-row">
-    <div class="ticker" id="ticker"></div>
     <label class="country" title="بلد التوصيل والعملة"><span class="sr-only">بلد التوصيل والعملة</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
       <select id="countrySel"></select></label>
+    <div class="ticker" id="ticker"></div>
+    <div class="announce-links"><a href="index.html#faq">الأسئلة الشائعة</a><a href="#" data-rewards>المكافآت</a></div>
   </div>
 </div>
 
 <header class="site-header" id="top">
   <div class="container header-row">
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
 
-    <a class="logo" href="#top" aria-label="عبايات مطرف، الصفحة الرئيسية">
+    <a class="logo" href="index.html" aria-label="عبايات مطرف، الصفحة الرئيسية">
       <span class="logo-mark" aria-hidden="true"><img class="lm-light" src="assets/emblem-deep.webp" alt="" width="40" height="40"><img class="lm-dark" src="assets/emblem-gold.webp" alt="" width="40" height="40"></span>
       <span class="logo-text"><b>مِطْرَف</b><small lang="en">MITRAF</small></span>
     </a>
 
-    <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
-      <a href="#collections">التشكيلات</a>
-      <a href="#shop">المتجر</a>
-      <a href="#look">أكملي إطلالتك</a>
-      <a href="#size">دليل المقاسات</a>
-      <a href="#eid">تشكيلة العيد</a>
-      <a href="#faq">الأسئلة</a>
-    </nav>
+    <button class="search-bar" id="searchBtn" type="button" aria-haspopup="dialog" aria-label="البحث في المتجر">
+      <span class="sb-text">ابحثي عن عباية، طرحة، أو لون…</span>
+      <span class="sb-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>بحث</span></span>
+    </button>
 
     <div class="header-actions">
-      <button class="icon-btn" id="searchBtn" aria-label="البحث" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
-      </button>
-      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الداكن">
+      <button class="icon-btn act" id="themeBtn" aria-label="تبديل الوضع الداكن">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <button class="icon-btn" id="wishBtn" aria-label="المفضلة">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
-        <span class="badge" id="wishCount" hidden>0</span>
+      <button class="icon-btn act" id="wishBtn" aria-label="المفضلة">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <span class="badge" id="wishCount" hidden>0</span></span><span class="act-label">المفضلة</span>
       </button>
-      <button class="icon-btn" id="cartBtn" aria-label="السلة" aria-controls="cart" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="badge" id="cartCount" hidden>0</span>
+      <button class="icon-btn act" id="cartBtn" aria-label="السلة" aria-controls="cart" aria-expanded="false">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cartCount" hidden>0</span></span><span class="act-label">السلة</span>
       </button>
     </div>
   </div>
+  <div class="container nav-row">
+    <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+      <a href="index.html#shop" data-filter="abaya">العبايات</a>
+      <a href="index.html#shop" data-filter="tarha">الطرح والشيلات</a>
+      <a href="index.html#shop" data-filter="acc">الإكسسوارات</a>
+      <a href="index.html#new" class="hot">وصل حديثاً</a>
+      <a href="index.html#look">أكملي إطلالتك</a>
+      <a href="index.html#size">دليل المقاسات</a>
+      <a href="index.html#faq">الأسئلة الشائعة</a>
+    </nav>
+  </div>
 </header>
+<!--/HEADER-->
 
 <main id="main">
 
-  <!-- الواجهة -->
-  <section class="hero hero-full">
-    <figure class="hero-media">
-      <img src="assets/hero-wide.webp" srcset="assets/hero-wide-720.webp 720w, assets/hero-wide.webp 1280w" sizes="100vw"
-           alt="عباءة سوداء بتطريز ذهبي على شكل أوراق، في رواق حجري بأقواس وشجرة زيتون" width="1280" height="720" fetchpriority="high">
-      <figcaption class="ph">صورة توضيحية مولّدة، ليست منتجاً فعلياً</figcaption>
-    </figure>
-    <div class="hero-inner">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">تشكيلة رمضان والعيد ١٤٤٨</p>
-        <h1>مِطْرَف</h1>
-        <p class="hero-sub" lang="en">MITRAF</p>
-        <p class="lead">أناقة تُصاغ بعناية، وتفاصيل تليق بكِ.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#shop">اكتشفي المجموعة ←</a>
-          <a class="btn btn-ghost" href="#size">اعرفي مقاسكِ</a>
+  <!-- البنرات -->
+  <section class="container banners" aria-label="العروض والتشكيلات">
+    <div class="slider" id="heroSlider" aria-roledescription="عرض شرائح">
+      <div class="slide is-on" aria-roledescription="شريحة" aria-label="١ من ٣">
+        <img class="hero-img" src="assets/hero-wide.webp" srcset="assets/hero-wide-720.webp 720w, assets/hero-wide.webp 1280w" sizes="(max-width: 760px) 100vw, 66vw"
+             alt="عباءة سوداء بتطريز ذهبي على شكل أوراق، في رواق حجري بأقواس" width="1280" height="720" fetchpriority="high">
+        <div class="slide-copy hero-copy">
+          <span class="tag">جديد</span>
+          <h1>تشكيلة رمضان والعيد ١٤٤٨</h1>
+          <p>عبايات مطرزة بخيوط ذهبية، وطرح تكمل الإطلالة.</p>
+          <a class="btn btn-gold" href="#new">تسوّقي الآن</a>
+        </div>
+        <span class="ph slide-ph">صورة توضيحية مولّدة</span>
+      </div>
+      <div class="slide split s-slate" aria-roledescription="شريحة" aria-label="٢ من ٣">
+        <img src="assets/sahar-slate-front.webp" alt="" width="584" height="730" loading="lazy">
+        <div class="slide-copy">
+          <span class="tag">تشكيلة</span>
+          <h2>«سَحَر»</h2>
+          <p>كريب مطرز بالهلال والنجوم، وموج الفجر، والورود.</p>
+          <a class="btn btn-light" href="#shop" data-coll="سَحَر">تسوّقي «سَحَر»</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- شريط القيم -->
-  <section class="values" aria-label="ما يميزنا">
-    <div class="container values-row">
-      <div><b>قصّات عصرية</b><span>بين الكلاسيكي والعملي</span></div>
-      <div><b>ألوان هادئة</b><span>تناسب كل المناسبات</span></div>
-      <div><b>تفاصيل يدوية</b><span>تطريز ولمسات ناعمة</span></div>
-      <div><b>إطلالة متكاملة</b><span>عباءة وطرحة وإكسسوار</span></div>
-    </div>
-  </section>
-
-  <!-- التشكيلات -->
-  <section class="section" id="collections" aria-labelledby="col-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2 id="col-title">تسوّقي حسب ذوقكِ</h2>
-      </div>
-      <div class="bento">
-        <a class="tile tile-lg t-rose reveal" href="#shop" data-filter="abaya">
-          <div class="tile-photo"><img src="assets/cat-occasion.webp" alt="" width="640" height="480" loading="lazy"><span class="ph tile-ph">توضيحية</span></div>
-          <div class="tile-copy"><h3>عبايات المناسبات</h3><p>تطريز ناعم وأقمشة منسدلة</p><span class="tile-link">تسوّقي ←</span></div>
-        </a>
-        <a class="tile t-sage reveal" href="#shop" data-filter="abaya">
-          <div class="tile-photo"><img src="assets/daily-navy-front.webp" alt="" width="584" height="662" loading="lazy"><span class="ph tile-ph">توضيحية</span></div>
-          <div class="tile-copy"><h3>عبايات يومية</h3><p>عملية وخفيفة</p></div>
-        </a>
-        <a class="tile t-sand reveal" href="#shop" data-filter="tarha">
-          <div class="tile-photo"><img src="assets/shila-sb-plum-front-sm.webp" alt="" width="600" height="750" loading="lazy"><span class="ph tile-ph">توضيحية</span></div>
-          <div class="tile-copy"><h3>طرح وشيلات</h3><p>كريب سادة وشيفون مطرز</p></div>
-        </a>
-        <a class="tile tile-wide t-sky reveal" href="#shop" data-filter="acc">
-          <div class="tile-art" data-art="#7B8DA0" data-kind="acc"></div>
-          <div class="tile-copy"><h3>إكسسوارات العباية</h3><p>دبابيس وبروشات وأساور أكمام وأحزمة</p><span class="tile-link">تسوّقي ←</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- المتجر -->
-  <section class="section section-tint" id="shop" aria-labelledby="shop-title">
-    <div class="container">
-      <div class="section-head row reveal">
-        <div>
-          <p class="eyebrow">المتجر</p>
-          <h2 id="shop-title">تشكيلة الموسم</h2>
+      <div class="slide split s-wine" aria-roledescription="شريحة" aria-label="٣ من ٣">
+        <img src="assets/barq-satin-front.webp" alt="" width="584" height="730" loading="lazy">
+        <div class="slide-copy">
+          <span class="tag">للمناسبات</span>
+          <h2>«برقوق»</h2>
+          <p>ساتان ومخمل وشيفون باللؤلؤ لليالي العيد.</p>
+          <a class="btn btn-light" href="#shop" data-coll="برقوق">تسوّقي «برقوق»</a>
         </div>
-        <p class="muted small"><span class="ph">مؤقت</span> المنتجات والأسعار تجريبية</p>
       </div>
+      <button class="sl-arrow sl-prev" id="slPrev" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="sl-arrow sl-next" id="slNext" aria-label="الشريحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <div class="dots"><button aria-label="الشريحة ١"></button><button aria-label="الشريحة ٢"></button><button aria-label="الشريحة ٣"></button></div>
+    </div>
+    <div class="side-banners">
+      <a class="mini-banner" href="#shop" data-filter="tarha"><img src="assets/shila-sb-emerald-front-sm.webp" alt="" width="600" height="750" loading="lazy"><span><b>طرح وشيلات</b><u>تسوّقي</u></span></a>
+      <a class="mini-banner" href="#shop" data-coll="يومية"><img src="assets/daily-navy-front-sm.webp" alt="" width="600" height="750" loading="lazy" style="object-position:50% 22%"><span><b>عبايات يومية</b><u>تسوّقي</u></span></a>
+    </div>
+  </section>
 
-      <div class="filters reveal">
-        <div class="tabs" role="group" aria-label="التصنيف">
+  <!-- المزايا -->
+  <section class="container perks" aria-label="الشحن والدفع والاستبدال">
+    <div class="perk"><span class="perk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><div><b>توصيل لكل المدن</b><span>خلال <span class="ph">مؤقت</span> ‹المدة›</span></div></div>
+    <div class="perk"><span class="perk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><b>دفع آمن</b><span><span class="ph">مؤقت</span> ‹مدى، Apple Pay، التقسيط›</span></div></div>
+    <div class="perk"><span class="perk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><div><b>استبدال سهل</b><span>خلال <span class="ph">مؤقت</span> ‹عدد› أيام</span></div></div>
+    <div class="perk"><span class="perk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-5A8 8 0 1 1 21 12Z"/></svg></span><div><b>مساعدة في المقاس</b><span>نساعدكِ في اختيار المقاس واللون</span></div></div>
+  </section>
+
+  <!-- الأقسام -->
+  <section class="container sec" id="collections" aria-labelledby="col-title">
+    <div class="sec-head"><h2 id="col-title">تسوّقي حسب التشكيلة</h2></div>
+    <div class="circles">
+      <a class="circle" href="#shop" data-coll="يومية"><span class="c-img"><img src="assets/daily-black-front-sm.webp" alt="" width="600" height="750" loading="lazy"></span><b>يومية</b></a>
+      <a class="circle" href="#shop" data-coll="ليل"><span class="c-img"><img src="assets/layl-embroidered-front-sm.webp" alt="" width="600" height="750" loading="lazy"></span><b>«ليل»</b></a>
+      <a class="circle" href="#shop" data-coll="سَحَر"><span class="c-img"><img src="assets/sahar-slate-front-sm.webp" alt="" width="600" height="750" loading="lazy"></span><b>«سَحَر»</b></a>
+      <a class="circle" href="#shop" data-coll="برقوق"><span class="c-img"><img src="assets/barq-velvet-front-sm.webp" alt="" width="600" height="750" loading="lazy"></span><b>«برقوق»</b></a>
+      <a class="circle" href="#shop" data-coll="رمل"><span class="c-img"><img src="assets/raml-dune-front-sm.webp" alt="" width="600" height="750" loading="lazy"></span><b>«رمل»</b></a>
+      <a class="circle" href="#shop" data-filter="tarha"><span class="c-img"><img src="assets/shila-rw-dustyrose-front-sm.webp" alt="" width="600" height="750" loading="lazy"></span><b>طرح وشيلات</b></a>
+      <a class="circle" href="#look"><span class="c-img"><img src="assets/tarha-occ-moon-front-sm.webp" alt="" width="600" height="750" loading="lazy"></span><b>تنسيقات جاهزة</b></a>
+    </div>
+  </section>
+
+  <!-- وصل حديثاً -->
+  <section class="container sec" id="new" aria-labelledby="new-title">
+    <div class="sec-head">
+      <h2 id="new-title">وصل حديثاً</h2>
+      <div class="sec-tools">
+        <a class="more" href="#shop" data-filter="abaya">عرض الكل</a>
+        <div class="row-nav"><button data-row-nav="rowNew" data-dir="-1" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button data-row-nav="rowNew" data-dir="1" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
+      </div>
+    </div>
+    <div class="row" id="rowNew"></div>
+  </section>
+
+  <!-- بنران للتشكيلات -->
+  <section class="container sec duo" aria-label="تشكيلات مختارة">
+    <a class="promo p-night" href="#shop" data-coll="ليل"><img src="assets/layl-cape-front.webp" alt="" width="584" height="730" loading="lazy"><span><b>تشكيلة «ليل»</b><em>أسود عميق بحرير مطفي وتطريز ناعم.</em><span class="btn btn-light">تسوّقي التشكيلة</span></span></a>
+    <a class="promo p-sand" href="#shop" data-coll="رمل"><img src="assets/raml-sand-front.webp" alt="" width="584" height="730" loading="lazy"><span><b>تشكيلة «رمل»</b><em>ألوان الكثبان بأكمام واسعة.</em><span class="btn btn-light">تسوّقي التشكيلة</span></span></a>
+  </section>
+
+  <!-- طرح وشيلات -->
+  <section class="container sec" id="tarhas" aria-labelledby="tarha-title">
+    <div class="sec-head">
+      <h2 id="tarha-title">طرح وشيلات</h2>
+      <div class="sec-tools">
+        <a class="more" href="#shop" data-filter="tarha">عرض الكل</a>
+        <div class="row-nav"><button data-row-nav="rowTarha" data-dir="-1" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button data-row-nav="rowTarha" data-dir="1" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
+      </div>
+    </div>
+    <div class="row" id="rowTarha"></div>
+  </section>
+
+  <!-- كل المنتجات -->
+  <section class="sec shop-wrap" id="shop" aria-labelledby="shop-title">
+    <div class="container">
+      <div class="sec-head">
+        <div><h2 id="shop-title">كل المنتجات</h2><p class="muted small"><span id="shopCount"></span> · <span class="ph">مؤقت</span> الأسعار تُضاف لاحقاً</p></div>
+        <button class="linkish" id="clearColl" type="button" hidden>عرض كل المنتجات</button>
+      </div>
+      <div class="filters">
+        <div class="tabs" role="group" aria-label="القسم">
           <button class="chip is-on" data-cat="all" aria-pressed="true">الكل</button>
           <button class="chip" data-cat="abaya" aria-pressed="false">عبايات</button>
           <button class="chip" data-cat="tarha" aria-pressed="false">طرح وشيلات</button>
@@ -161,24 +200,19 @@
         </div>
         <div class="swatches" role="group" aria-label="تسوّقي حسب اللون" id="colorFilters"></div>
       </div>
-
       <p class="sr-only" aria-live="polite" id="resultsLive"></p>
       <div class="grid" id="productGrid"></div>
-      <p class="empty" id="emptyState" hidden>لا توجد منتجات بهذا اللون في هذا التصنيف حالياً.</p>
+      <p class="empty" id="emptyState" hidden>لا توجد منتجات بهذا اللون في هذا القسم حالياً.</p>
     </div>
   </section>
 
   <!-- أكملي إطلالتك -->
-  <section class="section" id="look" aria-labelledby="look-title">
-    <div class="container look">
-      <div class="look-art reveal" aria-hidden="true">
-        <div class="art art-look" data-art="#2C3A55"></div>
-        <span class="dot d1">١</span><span class="dot d2">٢</span><span class="dot d3">٣</span>
-      </div>
-      <div class="look-copy reveal">
-        <p class="eyebrow">أكملي إطلالتك</p>
-        <h2 id="look-title">إطلالة «سماء المساء»</h2>
-        <p class="muted">نسّقنا لكِ القطع معاً حتى لا تحتاري. اختاري ما يناسبكِ وأضيفيه للسلة دفعة واحدة.</p>
+  <section class="container sec look-sec" id="look" aria-labelledby="look-title">
+    <div class="look-box">
+      <div class="look-photo" id="lookPhoto"></div>
+      <div class="look-copy">
+        <h2 id="look-title">أكملي إطلالتكِ</h2>
+        <p class="muted">عباءة «سَحَر» مع طرحتها ولمسة إكسسوار. اختاري ما يناسبكِ وأضيفيه للسلة دفعة واحدة.</p>
         <ul class="look-list" id="lookList"></ul>
         <button class="btn btn-primary btn-block" id="addLook">أضيفي الإطلالة للسلة</button>
       </div>
@@ -186,10 +220,9 @@
   </section>
 
   <!-- دليل المقاسات -->
-  <section class="section section-tint" id="size" aria-labelledby="size-title">
-    <div class="container size">
-      <div class="reveal">
-        <p class="eyebrow">دليل المقاسات</p>
+  <section class="container sec" id="size" aria-labelledby="size-title">
+    <div class="size-box">
+      <div>
         <h2 id="size-title">ما طول عباءتكِ المناسب؟</h2>
         <p class="muted">طول العباءة يُقاس بالإنش من الكتف إلى الأرض. اكتبي طولكِ ونقترح لكِ المقاس.</p>
         <form class="size-form" id="sizeForm" novalidate>
@@ -202,7 +235,7 @@
         </form>
         <p class="tiny muted">الاقتراح تقريبي حسب القاعدة الشائعة. <span class="ph">مؤقت</span> اعتمدي جدول مقاسات المتجر الفعلي عند إضافته.</p>
       </div>
-      <div class="size-table reveal">
+      <div class="size-table">
         <table>
           <caption class="sr-only">جدول المقاسات التقريبي</caption>
           <thead><tr><th scope="col">الطول (سم)</th><th scope="col">مقاس العباءة (إنش)</th></tr></thead>
@@ -212,166 +245,79 @@
     </div>
   </section>
 
-  <!-- تشكيلة العيد -->
-  <section class="section" id="eid" aria-labelledby="eid-title">
-    <div class="container">
-      <div class="eid reveal">
-        <div class="eid-copy">
-          <p class="eyebrow light">قريباً</p>
-          <h2 id="eid-title">تشكيلة رمضان والعيد</h2>
-          <p>عبايات مطرزة بألوان العيد الهادئة. اشتركي ليصلكِ خبر الإطلاق أولاً.</p>
-          <div class="countdown" id="countdown" aria-label="الوقت المتبقي على رمضان">
-            <div><b data-cd="d">--</b><span>يوم</span></div>
-            <div><b data-cd="h">--</b><span>ساعة</span></div>
-            <div><b data-cd="m">--</b><span>دقيقة</span></div>
-          </div>
-          <p class="tiny">باقٍ على رمضان ١٤٤٨هـ (الموعد المتوقع ٨ فبراير ٢٠٢٧، ويُعتمد الإعلان الرسمي)</p>
-        </div>
-        <div class="eid-art" aria-hidden="true">
-          <div class="art" data-art="#E7C6C0"></div>
-          <div class="art" data-art="#EADBC6"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- قصتنا -->
-  <section class="section" id="story" aria-labelledby="story-title">
-    <div class="container story">
-      <div class="story-art reveal" aria-hidden="true">
-        <div class="art" data-art="#8E9C86" data-kind="tarha"></div>
-        <div class="brand-panel"><img src="assets/logo-gold.webp" alt="شعار مطرف" width="474" height="536" loading="lazy"></div>
-      </div>
-      <div class="story-copy reveal">
-        <p class="eyebrow">قصة مِطْرَف</p>
-        <h2 id="story-title">أناقة تبدأ من التفاصيل الصغيرة</h2>
-        <p class="muted"><span class="ph">مؤقت</span> ‹هنا قصة المتجر الحقيقية بكلماتكم: متى بدأتم، ولماذا، وما الذي يميّز طريقتكم في اختيار القماش والخياطة. القصة الصادقة القصيرة أقوى من الوصف العام.›</p>
-        <ul class="story-points">
-          <li><b>القماش</b><span><span class="ph">مؤقت</span> ‹كيف تختارون الأقمشة›</span></li>
-          <li><b>الخياطة</b><span><span class="ph">مؤقت</span> ‹جاهزة أم تفصيل حسب الطلب، ومدة التجهيز›</span></li>
-          <li><b>التغليف</b><span><span class="ph">مؤقت</span> ‹ما الذي يصل مع العباءة›</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- الضمانات -->
-  <section class="trust-band" aria-label="الشحن والدفع والاستبدال">
-    <div class="container trust">
-      <div class="trust-item reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
-        <b>التوصيل</b><span><span class="ph">مؤقت</span> لجميع مناطق المملكة خلال ‹المدة›</span>
-      </div>
-      <div class="trust-item reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
-        <b>الاستبدال والاسترجاع</b><span><span class="ph">مؤقت</span> خلال ‹عدد› أيام حسب السياسة</span>
-      </div>
-      <div class="trust-item reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
-        <b>طرق الدفع</b><span><span class="ph">مؤقت</span> ‹مدى / Apple Pay / التقسيط›</span>
-      </div>
-      <div class="trust-item reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-5A8 8 0 1 1 21 12Z"/></svg>
-        <b>خدمة العملاء</b><span>نساعدكِ في اختيار المقاس واللون</span>
-      </div>
-    </div>
-  </section>
-
   <!-- آراء العميلات -->
-  <section class="section section-tint" aria-labelledby="rev-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">آراء العميلات</p>
-        <h2 id="rev-title">ماذا قالت عميلاتنا</h2>
-      </div>
-      <div class="reviews">
-        <figure class="review placeholder reveal"><blockquote>‹هنا رأي عميلة حقيقي بعد أول الطلبات›</blockquote><figcaption><span class="ph">مؤقت</span> الاسم والمدينة</figcaption></figure>
-        <figure class="review placeholder reveal"><blockquote>‹هنا رأي عميلة حقيقي بعد أول الطلبات›</blockquote><figcaption><span class="ph">مؤقت</span> الاسم والمدينة</figcaption></figure>
-        <figure class="review placeholder reveal"><blockquote>‹هنا رأي عميلة حقيقي بعد أول الطلبات›</blockquote><figcaption><span class="ph">مؤقت</span> الاسم والمدينة</figcaption></figure>
-      </div>
+  <section class="container sec" aria-labelledby="rev-title">
+    <div class="sec-head"><h2 id="rev-title">آراء عميلاتنا</h2></div>
+    <div class="reviews">
+      <figure class="review placeholder"><blockquote>‹تظهر هنا تقييمات المشتريات الحقيقية بعد أول الطلبات›</blockquote><figcaption><span class="ph">مؤقت</span> الاسم والمدينة</figcaption></figure>
+      <figure class="review placeholder"><blockquote>‹تظهر هنا تقييمات المشتريات الحقيقية بعد أول الطلبات›</blockquote><figcaption><span class="ph">مؤقت</span> الاسم والمدينة</figcaption></figure>
+      <figure class="review placeholder"><blockquote>‹تظهر هنا تقييمات المشتريات الحقيقية بعد أول الطلبات›</blockquote><figcaption><span class="ph">مؤقت</span> الاسم والمدينة</figcaption></figure>
     </div>
   </section>
 
   <!-- الأسئلة الشائعة -->
-  <section class="section section-tint" id="faq" aria-labelledby="faq-title">
-    <div class="container faq">
-      <div class="section-head reveal">
-        <p class="eyebrow">أسئلة تتكرر</p>
-        <h2 id="faq-title">عندكِ سؤال؟ جوابه هنا</h2>
-        <p class="muted">جمعنا أكثر ما يُسأل عنه قبل الطلب. ما وجدتِ جوابكِ؟ <a href="#" class="inline-link">تواصلي معنا</a>.</p>
+  <section class="container sec" id="faq" aria-labelledby="faq-title">
+    <div class="faq-box">
+      <div>
+        <h2 id="faq-title">الأسئلة الشائعة</h2>
+        <p class="muted">أكثر ما يُسأل عنه قبل الطلب. ما وجدتِ جوابكِ؟ <a href="#" class="inline-link">تواصلي معنا</a>.</p>
       </div>
-      <div class="acc faq-list reveal">
+      <div class="acc faq-list">
         <details><summary>كيف أختار مقاس العباءة المناسب؟</summary><div class="acc-body"><p>اكتبي طولكِ في <a href="#size">دليل المقاسات</a> ونقترح لكِ طول العباءة بالإنش، ونحدده لكِ تلقائياً في صفحات المنتجات. المقاس يُقاس من الكتف إلى الأرض.</p></div></details>
         <details><summary>هل العبايات جاهزة أم تُفصَّل بعد الطلب؟</summary><div class="acc-body"><p><span class="ph">مؤقت</span> ‹جاهزة للشحن / تُفصَّل بعد تأكيد الطلب، ومدة التجهيز ‹عدد› أيام عمل›.</p></div></details>
-        <details><summary>متى يصل طلبي؟ وهل توصلون لدول الخليج؟</summary><div class="acc-body"><p>نوصل لجميع مدن المملكة ودول الخليج. اختاري بلدكِ من أعلى الصفحة لتظهر لكِ العملة المناسبة.</p><p><span class="ph">مؤقت</span> ‹مدة التوصيل داخل المملكة› · ‹مدة التوصيل لدول الخليج› · ‹المدة في المواسم›</p></div></details>
+        <details><summary>متى يصل طلبي؟ وهل توصلون لدول الخليج؟</summary><div class="acc-body"><p>اختاري بلدكِ من أعلى الصفحة لتظهر لكِ العملة المناسبة.</p><p><span class="ph">مؤقت</span> ‹مدة التوصيل داخل المملكة› · ‹مدة التوصيل لدول الخليج› · ‹المدة في المواسم›</p></div></details>
         <details><summary>ما طرق الدفع المتاحة؟</summary><div class="acc-body"><p><span class="ph">مؤقت</span> ‹مدى، Apple Pay، البطاقات الائتمانية، التقسيط، الدفع عند الاستلام: حسب ما يُفعَّل فعلاً›.</p></div></details>
         <details><summary>هل أقدر أستبدل أو أرجع العباءة؟</summary><div class="acc-body"><p><span class="ph">مؤقت</span> ‹المدة والشروط باختصار›، والتفاصيل في <a href="#">سياسة الاستبدال والاسترجاع</a>.</p></div></details>
+        <details><summary>هل أقدر أضيف شعار مِطْرَف على العباءة؟</summary><div class="acc-body"><p>نعم، اختاري مكان الشعار من صفحة العباءة قبل الإضافة للسلة. <span class="ph">مؤقت</span> ‹تكلفة التطريز›.</p></div></details>
         <details><summary>كيف يعمل برنامج المكافآت؟</summary><div class="acc-body"><p>تكسبين رصيداً في محفظتكِ عند الشراء، وعند مشاركة كودكِ مع صديقاتكِ، وعند مشاركة صور إطلالتكِ. <a href="#" data-rewards>اعرفي التفاصيل</a>.</p></div></details>
       </div>
     </div>
   </section>
 
   <!-- الاشتراك -->
-  <section class="section" aria-labelledby="news-title">
-    <div class="container">
-      <div class="newsletter reveal">
-        <div>
-          <h2 id="news-title">كوني أول من يعرف</h2>
-          <p class="muted">التشكيلات الجديدة والعروض الموسمية، بدون إزعاج.</p>
-        </div>
-        <form class="news-form" id="newsForm" novalidate>
-          <label class="sr-only" for="email">البريد الإلكتروني</label>
-          <input id="email" type="email" autocomplete="email" placeholder="بريدكِ الإلكتروني" required>
-          <button class="btn btn-primary" type="submit">اشتركي</button>
-        </form>
-      </div>
+  <section class="container sec" aria-labelledby="news-title">
+    <div class="join">
+      <img src="assets/emblem-gold.webp" alt="" width="202" height="200" loading="lazy">
+      <div><h2 id="news-title">كوني أول من يعرف بالتشكيلات الجديدة</h2><p>نرسل لكِ عند وصول قطع جديدة فقط.</p></div>
+      <form class="news-form" id="newsForm" novalidate>
+        <label class="sr-only" for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" autocomplete="email" placeholder="بريدكِ الإلكتروني" required>
+        <button class="btn btn-gold" type="submit">اشتركي</button>
+      </form>
     </div>
   </section>
 </main>
 
-
-<!-- شريط الولاء -->
-<section class="loyalty" aria-labelledby="loyal-title">
-  <div class="container loyalty-row">
-    <span class="loyalty-brand">MITRAF</span>
-    <div class="loyalty-copy">
-      <h2 id="loyal-title">لأنكِ جزء من مِطْرَف</h2>
-      <p>مكافآت خاصة لعميلاتنا مع كل طلب، ومع كل صديقة تدعينها.</p>
-      <a class="btn" href="#" data-rewards>انضمي إلى برنامج المكافآت</a>
-    </div>
-    <img src="assets/emblem-gold.webp" alt="" width="174" height="200" loading="lazy">
-  </div>
-</section>
-
+<!--FOOTER-->
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="footer-logo" href="#top" aria-label="عبايات مطرف، الصفحة الرئيسية"><img class="lm-light" src="assets/logo-deep.webp" alt="" width="474" height="536"><img class="lm-dark" src="assets/logo-gold.webp" alt="" width="474" height="536"></a>
-      <p class="muted">عبايات عصرية بألوان هادئة، وطرح وإكسسوارات تكمل إطلالتكِ.</p>
+      <a class="footer-logo" href="index.html" aria-label="عبايات مطرف، الصفحة الرئيسية"><img class="lm-light" src="assets/logo-deep.webp" alt="" width="474" height="536"><img class="lm-dark" src="assets/logo-gold.webp" alt="" width="474" height="536"></a>
+      <p class="muted">عبايات وطرح وإكسسوارات بألوان هادئة، لكل يوم ولكل مناسبة.</p>
     </div>
     <nav aria-label="المتجر">
       <h3>المتجر</h3>
-      <a href="#shop">عبايات</a><a href="#shop">طرح وشيلات</a><a href="#shop">إكسسوارات</a><a href="#size">دليل المقاسات</a><a href="#" data-rewards>برنامج المكافآت</a><a href="#faq">الأسئلة الشائعة</a>
+      <a href="index.html#shop">العبايات</a><a href="index.html#tarhas">الطرح والشيلات</a><a href="index.html#new">وصل حديثاً</a><a href="index.html#size">دليل المقاسات</a><a href="#" data-rewards>برنامج المكافآت</a>
     </nav>
-    <nav aria-label="السياسات">
-      <h3>السياسات</h3>
-      <a href="#">سياسة الاستبدال والاسترجاع</a><a href="#">سياسة الشحن</a><a href="#">سياسة الخصوصية</a><a href="#">الشروط والأحكام</a>
+    <nav aria-label="المساعدة">
+      <h3>المساعدة</h3>
+      <a href="#">الشحن والتوصيل</a><a href="#">الاستبدال والاسترجاع</a><a href="#">سياسة الخصوصية</a><a href="#">الشروط والأحكام</a><a href="index.html#faq">الأسئلة الشائعة</a>
     </nav>
     <div>
-      <h3>بيانات المتجر</h3>
+      <h3>وسائل الدفع <span class="ph">مؤقت</span></h3>
+      <div class="pays"><span>مدى</span><span lang="en">VISA</span><span lang="en">Mastercard</span><span lang="en">Apple Pay</span><span lang="en">STC Pay</span><span>تابي</span><span>تمارا</span></div>
       <ul class="legal">
         <li>السجل التجاري: <span class="ph">‹رقم›</span></li>
         <li>الرقم الضريبي: <span class="ph">‹رقم›</span></li>
-        <li>توثيق معروف: <span class="ph">‹رقم›</span></li>
         <li>التواصل: <span class="ph">‹جوال / بريد›</span></li>
       </ul>
     </div>
   </div>
   <div class="container footer-bottom">
     <p>© <span id="year"></span> عبايات مطرف. جميع الحقوق محفوظة.</p>
-    <p class="pay"><span class="ph">مؤقت</span> شعارات وسائل الدفع</p>
   </div>
 </footer>
+<!--/FOOTER-->
 
 <!-- السلة -->
 <div class="overlay" id="overlay" hidden></div>

@@ -4,7 +4,7 @@
   var R = window.R, $ = R.$, $$ = R.$$, ar = R.ar, esc = R.esc;
 
   var RAMADAN_START = new Date('2027-02-08T00:00:00+03:00'); // الموعد المتوقع، يُعتمد الإعلان الرسمي
-  var LOOK = [2, 34, 10];
+  var LOOK = [2, 34, 48];
 
   var state = { cat: 'all', color: 'all', favOnly: false };
   var suggested = R.load('ruaa-size', null);

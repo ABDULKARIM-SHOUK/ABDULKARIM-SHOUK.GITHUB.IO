@@ -63,6 +63,28 @@
     track.scrollLeft = 0;
     watchSlides();
   }
+  // تبديل ناعم عند تغيير اللون: الصورة القديمة تتلاشى فوق الجديدة
+  function swapGallery() {
+    var tr = track.getBoundingClientRect(), old = null;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      $$('.g-slide', track).forEach(function (s) { var r = s.getBoundingClientRect(); if (!old && Math.abs(r.left - tr.left) < tr.width / 2) old = s.querySelector('img.p-photo'); });
+    }
+    var ghost = null;
+    if (old) {
+      ghost = old.cloneNode(true);
+      ghost.removeAttribute('loading'); ghost.className = 'g-ghost';
+      ghost.style.cssText = 'left:' + track.offsetLeft + 'px;top:' + track.offsetTop + 'px;width:' + track.offsetWidth + 'px;height:' + track.offsetHeight + 'px';
+      track.parentNode.appendChild(ghost);
+    }
+    renderGallery();
+    if (!ghost) return;
+    var fresh = $('.g-slide img.p-photo', track), started = false;
+    function fade() {
+      if (started) return; started = true;
+      ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }).onfinish = function () { ghost.parentNode && ghost.parentNode.removeChild(ghost); };
+    }
+    if (fresh && !fresh.complete) { fresh.addEventListener('load', fade, { once: true }); setTimeout(fade, 350); } else fade();
+  }
   function goTo(i) {
     var s = $('#slide-' + i); if (!s) return;
     s.scrollIntoView({ block: 'nearest', inline: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -169,7 +191,7 @@
       state.color = e.target.value;
       $('#colorName').textContent = R.colorOf(state.color).name;
       if (p.notes || hasSim) $('#colorNote').textContent = colorNote();
-      renderGallery();
+      swapGallery();
       params.set('color', state.color);
       history.replaceState(null, '', '?' + params.toString());
     }

@@ -26,6 +26,13 @@
       '</select>';
   }
 
+  // صورة ثانية (من الخلف أو التفاصيل) تظهر بتلاشٍ ناعم عند مرور الماوس على البطاقة
+  function altPhoto(p, color) {
+    var set = R.photoSet(p, color), v = set && ['back', 'detail', 'wrap', 'side', 'folded'].filter(function (k) { return set[k]; })[0];
+    if (!v) return '';
+    return '<span class="card-alt">' + R.media(p, color, { view: v, strict: true }).replace(/<span class="ph[^<]*<\/span>/g, '') + '</span>';
+  }
+
   function renderGrid() {
     var list = R.PRODUCTS.filter(function (p) {
       return (state.cat === 'all' || p.cat === state.cat) &&
@@ -36,7 +43,7 @@
       var main = state.color !== 'all' && p.colors.indexOf(state.color) > -1 ? state.color : p.colors[0];
       var href = R.link(p, main);
       return '<article class="card" aria-labelledby="p' + p.id + '">' +
-        '<div class="card-media"><a class="card-cover" href="' + href + '" tabindex="-1" aria-hidden="true">' + R.media(p, main) + '</a>' +
+        '<div class="card-media"><a class="card-cover" href="' + href + '" tabindex="-1" aria-hidden="true">' + R.media(p, main) + altPhoto(p, main) + '</a>' +
           (p.tag ? '<span class="card-tag">' + p.tag + '</span>' : '') +
           '<button class="icon-btn fav" data-fav="' + p.id + '" aria-pressed="' + R.isFav(p.id) + '" aria-label="إضافة ' + esc(p.name) + ' إلى المفضلة">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>' +

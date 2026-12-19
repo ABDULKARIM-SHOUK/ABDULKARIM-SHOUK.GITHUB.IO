@@ -560,6 +560,7 @@
   var yr = $('#year'); if (yr) yr.textContent = ar(new Date().getFullYear());
   renderCart(); updateBadges();
 
+  function photoSet(p, color) { return p.photos ? (p.photos[color] || (color === p.colors[0] && p.photos.front ? p.photos : null)) : null; }
   function media(p, color, opts) {
     opts = opts || {};
     var view = opts.view || 'front';
@@ -574,7 +575,7 @@
   window.R = {
     COLORS: COLORS, CATS: CATS, VIEW_NAMES: VIEW_NAMES, SIZES: SIZES, LOGO_SPOTS: LOGO_SPOTS, logoText: logoText, PRODUCTS: PRODUCTS,
     $: $, $$: $$, byId: byId, colorOf: colorOf, ar: ar, esc: esc, load: load, save: save, link: link,
-    priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, media: media, toast: toast,
+    priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, media: media, photoSet: photoSet, toast: toast,
     STORE_WHATSAPP: STORE_WHATSAPP, COUNTRIES: COUNTRIES, country: country, openRewards: openRewards, cart: function () { return cart; }, clearCart: function () { cart = []; save('ruaa-cart', cart); updateBadges(); },
     favs: favs, isFav: isFav, toggleFav: toggleFav, addToCart: addToCart, openCart: openCart, observeReveal: observeReveal
   };

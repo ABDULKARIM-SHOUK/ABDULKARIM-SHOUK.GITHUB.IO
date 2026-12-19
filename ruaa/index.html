@@ -16,9 +16,20 @@
 <link rel="stylesheet" href="luxe.css">
 <script>
   (function(){var t=localStorage.getItem('ruaa-theme');if(t)document.documentElement.dataset.theme=t;})();
+  /* الحركة: دخول الشعار مرة واحدة في الزيارة، ثم دخول الواجهة (تُلغى عند «تقليل الحركة») */
+  (function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');
+    try{if(!sessionStorage.getItem('ruaa-intro'))d.classList.add('play-intro');}catch(e){}
+    setTimeout(function(){d.classList.add('hero-go');},4000);})();
 </script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <span class="intro-emblem"><img src="assets/emblem-gold.webp" alt="" width="202" height="200"></span>
+    <p class="intro-name">مِطْرَف</p>
+    <p class="intro-latin" lang="en">MITRAF</p>
+  </div>
+</div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <div class="announce" role="region" aria-label="إعلانات المتجر">
@@ -381,5 +392,6 @@
 
 <script src="core.js"></script>
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

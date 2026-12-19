@@ -56,11 +56,11 @@
     var hex = R.colorOf(state.color).hex;
     track.innerHTML = VIEWS.map(function (v, i) {
       return '<div class="g-slide" id="slide-' + i + '" role="group" aria-roledescription="صورة" aria-label="' + ar(i + 1) + ' من ' + ar(VIEWS.length) + ': ' + v.name + '">' +
-        R.media(p, state.color, { view: v.id }) + '</div>';
+        R.media(p, state.color, { view: v.id, sizes: '(max-width: 820px) 100vw, 50vw' }) + '</div>';
     }).join('');
     thumbs.innerHTML = VIEWS.map(function (v, i) {
       return '<button class="g-thumb" data-slide="' + i + '" aria-label="عرض الصورة: ' + v.name + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' +
-        R.media(p, state.color, { view: v.id }) + '</button>';
+        R.media(p, state.color, { view: v.id, sizes: '80px' }) + '</button>';
     }).join('');
     track.scrollLeft = 0;
     watchSlides();

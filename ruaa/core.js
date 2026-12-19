@@ -501,7 +501,8 @@
     var view = opts.view || 'front';
     var set = p.photos ? (p.photos[color] || (color === p.colors[0] && p.photos.front ? p.photos : null)) : null;
     var src = set ? set[view] : (color === p.colors[0] && view === 'front' ? p.img : null);
-    if (src) return '<img class="p-photo" src="' + src + '" alt="" loading="lazy">' +
+    // نسختان من كل صورة: صغيرة (600px) للبطاقات، وكبيرة مكبّرة بالذكاء الاصطناعي للمعرض
+    if (src) return '<img class="p-photo" src="' + src.replace('.webp', '-sm.webp') + '" srcset="' + src.replace('.webp', '-sm.webp') + ' 600w, ' + src + ' 1150w" sizes="' + (opts.sizes || '(max-width: 820px) 50vw, 25vw') + '" alt="" loading="lazy" decoding="async">' +
       (set && set.sim ? '<span class="ph sim-ph">محاكاة لون</span>' : set && set.orig ? '<span class="ph sim-ph">الصورة باللون الأصلي</span>' : '');
     return art(colorOf(color).hex, p.cat, { trim: p.trim, view: opts.view });
   }

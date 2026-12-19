@@ -4,7 +4,7 @@
   var R = window.R, $ = R.$, $$ = R.$$, ar = R.ar, esc = R.esc;
 
   var RAMADAN_START = new Date('2027-02-08T00:00:00+03:00'); // الموعد المتوقع، يُعتمد الإعلان الرسمي
-  var LOOK = [2, 7, 10];
+  var LOOK = [2, 34, 10];
 
   var state = { cat: 'all', color: 'all', favOnly: false };
   var suggested = R.load('ruaa-size', null);
@@ -105,7 +105,7 @@
     var p = R.byId(id), c = R.colorOf(p.colors[0]);
     return '<li><label class="look-item"><input type="checkbox" checked data-look="' + id + '">' +
       '<span class="n" aria-hidden="true">' + ar(i + 1) + '</span>' +
-      '<span class="look-thumb">' + R.art(c.hex, p.cat, { trim: p.trim }) + '</span>' +
+      '<span class="look-thumb">' + R.media(p, p.colors[0], { sizes: '56px' }).replace(/<span class="ph[^<]*<\/span>/g, '') + '</span>' +
       '<div><b>' + esc(p.name) + '</b><small>' + c.name + ' · ' + R.priceHtml(p) + '</small></div></label>' +
       (p.cat === 'abaya' ? '<div class="look-size-wrap">' + sizeSelect('look-' + id, 'look-size') + '</div>' : '') + '</li>';
   }).join('');

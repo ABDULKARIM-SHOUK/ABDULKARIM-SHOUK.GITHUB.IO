@@ -20,7 +20,16 @@
     { id: 'blush', name: 'بيج وردي', hex: '#D9C3BA' },
     { id: 'sand', name: 'رملي بيج', hex: '#C9AE8E' },
     { id: 'ivory', name: 'عاجي فاتح', hex: '#E6DCCB' },
-    { id: 'dune', name: 'رملي ذهبي غامق', hex: '#9A7552' }
+    { id: 'dune', name: 'رملي ذهبي غامق', hex: '#9A7552' },
+    { id: 'gold', name: 'رملي ذهبي', hex: '#CDA070' },
+    { id: 'clay', name: 'طيني فاتح', hex: '#C49A82' },
+    { id: 'dustyrose', name: 'وردي مغبر', hex: '#CF9A96' },
+    { id: 'sage', name: 'أخضر مريمي فاتح', hex: '#B7B697' },
+    { id: 'emerald', name: 'أخضر زمردي غامق', hex: '#1F4A3B' },
+    { id: 'maroon', name: 'عنابي', hex: '#5E1420' },
+    { id: 'darkolive', name: 'زيتي غامق', hex: '#33321F' },
+    { id: 'brown', name: 'بني', hex: '#5A3A2A' },
+    { id: 'grey', name: 'رمادي', hex: '#7A7777' }
   ];
   var CATS = { abaya: 'عبايات', tarha: 'طرح وشيلات', acc: 'إكسسوارات' };
   var SIZES = [50, 52, 54, 56, 58, 60, 62];
@@ -41,6 +50,13 @@
     });
     return out;
   }
+  // أسماء زوايا التصوير في معرض صفحة المنتج (الطرح والشيلات لها زوايا مختلفة عن العبايات)
+  var VIEW_NAMES = { front: 'من الأمام', back: 'من الخلف', side: 'من الجانب', wrap: 'لفّة بتغطية الوجه', folded: 'مطويّة', detail: 'التفاصيل عن قرب' };
+  function shots(base, keys) { var o = {}; keys.forEach(function (k) { o[k] = 'assets/' + base + '-' + k + '.webp'; }); return o; }
+  // صور حقيقية لكل لون: prefix-<اللون>-<الزاوية>
+  function own(prefix, colors, keys) { var out = {}; colors.forEach(function (c) { out[c] = shots(prefix + '-' + c, keys); }); return out; }
+  // تصميم صُوِّر بلونه الأول فقط: بقية ألوان صنفه تُعرض بصورته الأصلية مع تنبيه
+  function group(base, keys, colors) { var out = {}; colors.forEach(function (c, i) { var v = shots(base, keys); if (i) v.orig = colors[0]; out[c] = v; }); return out; }
   function design(o) { o.photos = family(o.prefix, o.colors, o.sims); delete o.prefix; delete o.sims; return o; }
 
   // منتجات تجريبية: الأسعار null حتى تُضاف الأسعار الحقيقية، والأوصاف والخامات مؤقتة
@@ -84,12 +100,47 @@
       desc: 'كتان خفيف يسمح بمرور الهواء، بلون زيتي هادئ لإطلالة طبيعية مريحة.', fabric: 'كتان', fit: 'مستقيمة' },
     { id: 6, cat: 'abaya', name: 'عباءة «ورد» بقصة الفراشة', colors: ['rose', 'plum'], price: null, tag: 'جديد',
       desc: 'قصّة الفراشة بحركة ناعمة عند المشي، بلون وردي ترابي يناسب المناسبات النهارية.', fabric: 'شيفون مبطّن', fit: 'فراشة' },
-    { id: 7, cat: 'tarha', name: 'طرحة شيفون ناعمة', colors: ['beige', 'rose', 'navy'], price: null,
-      desc: 'شيفون خفيف سهل اللف، بحواف نظيفة ولا يحتاج كيّاً كثيراً.', fabric: 'شيفون' },
-    { id: 8, cat: 'tarha', name: 'شيلة كريب مطفي', colors: ['black', 'plum'], price: null,
-      desc: 'كريب مطفي ثابت على الرأس، بملمس ناعم ولون عميق.', fabric: 'كريب' },
-    { id: 9, cat: 'tarha', name: 'طرحة جيرسي يومية', colors: ['rose', 'olive', 'beige'], price: null,
-      desc: 'جيرسي مرن ومريح للاستخدام اليومي، لا ينزلق ولا يحتاج دبابيس كثيرة.', fabric: 'جيرسي' },
+    // ===== طرح وشيلات (صور مولّدة من ألواح المجموعة) =====
+    { id: 24, cat: 'tarha', name: 'شيلة «سَحَر وبرقوق» المطرزة على الطرف', colors: ['slate', 'plum', 'blush', 'emerald', 'navy'], price: null, tag: 'مطرزة',
+      photos: own('shila-sb', ['slate', 'plum', 'blush', 'emerald', 'navy'], ['front', 'detail']),
+      desc: 'شيلة بتطريز أغصان وزهور على طرفها، بالتصميم نفسه في خمسة ألوان: تطريز فضي على الرمادي المزرق والكحلي، وذهبي على البرقوقي والأخضر الزمردي، ووردي ذهبي على البيج الوردي.', fabric: '‹نوع القماش›' },
+    { id: 25, cat: 'tarha', name: 'شيلة كريب سادة طويلة ملفوفة', colors: ['black', 'navy', 'taupe', 'maroon', 'darkolive', 'brown', 'grey'], price: null, tag: 'يومية',
+      photos: { black: shots('shila-crepe-black', ['front', 'wrap']), navy: shots('shila-crepe-navy', ['front', 'wrap']), taupe: shots('shila-crepe-taupe', ['front']),
+        maroon: shots('shila-crepe-maroon', ['wrap']), darkolive: shots('shila-crepe-darkolive', ['wrap']), brown: shots('shila-crepe-brown', ['wrap']), grey: shots('shila-crepe-grey', ['wrap']) },
+      desc: 'شيلة كريب خفيفة سادة وطويلة، تُلف بأكثر من طريقة، منها لفّة تغطي الوجه كما في الصور. بسبعة ألوان أساسية تناسب العبايات اليومية وعباءة «ليل» الكلاسيكية.', fabric: 'كريب خفيف' },
+    { id: 26, cat: 'tarha', name: 'طرحة كريب سادة', colors: ['black', 'navy', 'taupe'], price: null, tag: 'يومية',
+      photos: own('tarha-crepe', ['black', 'navy', 'taupe'], ['front', 'folded']),
+      desc: 'طرحة كريب خفيفة سادة بلا لمعة: الأسود للعبايات اليومية وعباءة «ليل»، والكحلي للعبايات السوداء والملونة، والبني الفاتح للإطلالات النهارية.', fabric: 'كريب خفيف' },
+    { id: 27, cat: 'tarha', name: 'شيلة «رمل» بالتطريز المتموج', colors: ['sand', 'ivory', 'gold', 'clay', 'dustyrose', 'sage'], price: null, tag: 'رمل',
+      photos: own('shila-rw', ['sand', 'ivory', 'gold', 'clay', 'dustyrose', 'sage'], ['front']),
+      desc: 'شيلة بتطريز متموج على الطرف يشبه خطوط الكثبان، بالتصميم نفسه في ستة ألوان هادئة.', fabric: '‹نوع القماش›' },
+    { id: 28, cat: 'tarha', name: 'شيلة «رمل» الخطوط المتموجة', colors: ['sand', 'ivory', 'gold'], price: null, tag: 'رمل',
+      photos: group('shila-raml-wave', ['front', 'detail'], ['sand', 'ivory', 'gold']),
+      desc: 'شيلة رملية بيج بتطريز خطوط متموجة بنية وذهبية على الطرف، تنسّق مع عباءة «رمل» الكثبان.', fabric: '‹نوع القماش›' },
+    { id: 29, cat: 'tarha', name: 'شيلة «رمل» المثلثات', colors: ['ivory', 'sand', 'gold'], price: null, tag: 'رمل',
+      photos: group('shila-raml-tri', ['front', 'detail'], ['ivory', 'sand', 'gold']),
+      desc: 'شيلة عاجية بنقشة مثلثات صحراوية بسيطة على الطرف، تنسّق مع عباءة «رمل» المثلثات.', fabric: '‹نوع القماش›' },
+    { id: 30, cat: 'tarha', name: 'شيلة «رمل» الغرز المتباعدة', colors: ['gold', 'sand', 'ivory'], price: null, tag: 'رمل',
+      photos: group('shila-raml-stitch', ['front', 'detail'], ['gold', 'sand', 'ivory']),
+      desc: 'شيلة بلون رملي ذهبي بغرز كريمية متباعدة على الطرف، تنسّق مع عباءة «رمل» حبات الرمل.', fabric: '‹نوع القماش›' },
+    { id: 31, cat: 'tarha', name: 'طرحة «رمل» الخطوط المتموجة', colors: ['sand', 'ivory', 'gold'], price: null, tag: 'رمل',
+      photos: group('tarha-raml-wave', ['front', 'detail'], ['sand', 'ivory', 'gold']),
+      desc: 'طرحة رملية بيج بتطريز خطوط متموجة بنية وذهبية على الطرف، تنسّق مع عبايات «رمل» بالأكمام الواسعة.', fabric: '‹نوع القماش›' },
+    { id: 32, cat: 'tarha', name: 'طرحة «رمل» المثلثات', colors: ['ivory', 'sand', 'gold'], price: null, tag: 'رمل',
+      photos: group('tarha-raml-tri', ['front', 'detail'], ['ivory', 'sand', 'gold']),
+      desc: 'طرحة عاجية بنقشة مثلثات صحراوية بسيطة على الطرف، تنسّق مع عبايات «رمل» بالأكمام الواسعة.', fabric: '‹نوع القماش›' },
+    { id: 33, cat: 'tarha', name: 'طرحة «رمل» الغرز المتباعدة', colors: ['gold', 'sand', 'ivory'], price: null, tag: 'رمل',
+      photos: group('tarha-raml-stitch', ['front', 'detail'], ['gold', 'sand', 'ivory']),
+      desc: 'طرحة بلون رملي ذهبي بغرز كريمية متباعدة على الطرف، تنسّق مع عبايات «رمل» بالأكمام الواسعة.', fabric: '‹نوع القماش›' },
+    { id: 34, cat: 'tarha', name: 'طرحة «سَحَر» الهلال والنجوم', colors: ['slate', 'plum', 'blush'], price: null, tag: 'مناسبات',
+      photos: group('tarha-occ-moon', ['front', 'detail'], ['slate', 'plum', 'blush']),
+      desc: 'طرحة رمادية مزرقة بتطريز هلال ونجوم صغيرة فضية على الطرف، تنسّق مع عباءة «سَحَر» الهلال والنجوم.', fabric: 'شيفون' },
+    { id: 35, cat: 'tarha', name: 'طرحة «برقوق» بالأغصان الذهبية', colors: ['plum', 'slate', 'blush'], price: null, tag: 'مناسبات',
+      photos: group('tarha-occ-gold', ['front', 'detail'], ['plum', 'slate', 'blush']),
+      desc: 'طرحة برقوقية غامقة بتطريز ذهبي رقيق على الطرف، تنسّق مع عبايات «برقوق» للمناسبات.', fabric: 'شيفون' },
+    { id: 36, cat: 'tarha', name: 'طرحة الورود الناعمة', colors: ['blush', 'slate', 'plum'], price: null, tag: 'مناسبات',
+      photos: group('tarha-occ-rose', ['front', 'detail'], ['blush', 'slate', 'plum']),
+      desc: 'طرحة بيج وردية بتطريز ورود صغيرة، تناسب العبايات بالألوان الفاتحة والهادئة.', fabric: 'شيفون' },
     { id: 10, cat: 'acc', name: 'دبوس طرحة لؤلؤي', colors: ['beige'], price: null,
       desc: 'دبوس بلمسة لؤلؤية يثبّت الطرحة بأناقة دون أن يترك أثراً على القماش.', fabric: 'معدن مطلي ولؤلؤ صناعي' },
     { id: 11, cat: 'acc', name: 'بروش عباءة مطلي', colors: ['navy', 'plum'], price: null,
@@ -186,8 +237,9 @@
   function on(sel, ev, fn) { var el = typeof sel === 'string' ? $(sel) : sel; if (el) el.addEventListener(ev, fn); }
 
   /* ===== الحالة المحفوظة ===== */
-  var cart = load('ruaa-cart', []);
-  var favs = load('ruaa-favs', []);
+  // تجاهل ما حُفظ سابقاً لمنتجات لم تعد في المتجر
+  var cart = load('ruaa-cart', []).filter(function (l) { return byId(l.id); });
+  var favs = load('ruaa-favs', []).filter(function (id) { return byId(id); });
 
   /* ===== التنبيه ===== */
   var tEl = $('#toast'), tTimer;
@@ -500,7 +552,7 @@
     opts = opts || {};
     var view = opts.view || 'front';
     var set = p.photos ? (p.photos[color] || (color === p.colors[0] && p.photos.front ? p.photos : null)) : null;
-    var src = set ? set[view] : (color === p.colors[0] && view === 'front' ? p.img : null);
+    var src = set ? (set[view] || (opts.strict ? null : set.front || set.wrap || set.folded || set.detail)) : (color === p.colors[0] && view === 'front' ? p.img : null);
     // نسختان من كل صورة: صغيرة (600px) للبطاقات، وكبيرة مكبّرة بالذكاء الاصطناعي للمعرض
     if (src) return '<img class="p-photo" src="' + src.replace('.webp', '-sm.webp') + '" srcset="' + src.replace('.webp', '-sm.webp') + ' 600w, ' + src + ' 1150w" sizes="' + (opts.sizes || '(max-width: 820px) 50vw, 25vw') + '" alt="" loading="lazy" decoding="async">' +
       (set && set.sim ? '<span class="ph sim-ph">محاكاة لون</span>' : set && set.orig ? '<span class="ph sim-ph">الصورة باللون الأصلي</span>' : '');
@@ -508,7 +560,7 @@
   }
 
   window.R = {
-    COLORS: COLORS, CATS: CATS, SIZES: SIZES, PRODUCTS: PRODUCTS,
+    COLORS: COLORS, CATS: CATS, VIEW_NAMES: VIEW_NAMES, SIZES: SIZES, PRODUCTS: PRODUCTS,
     $: $, $$: $$, byId: byId, colorOf: colorOf, ar: ar, esc: esc, load: load, save: save, link: link,
     priceHtml: priceHtml, suggest: suggest, toEn: toEn, art: art, media: media, toast: toast,
     STORE_WHATSAPP: STORE_WHATSAPP, COUNTRIES: COUNTRIES, country: country, openRewards: openRewards, cart: function () { return cart; }, clearCart: function () { cart = []; save('ruaa-cart', cart); updateBadges(); },

@@ -31,17 +31,14 @@
     return 'صور هذا اللون هي الصور الأصلية للتصميم.';
   }
 
-  var VIEWS = p.photos ? [
-    { id: 'front', name: 'من الأمام' },
-    { id: 'back', name: 'من الخلف' },
-    { id: 'side', name: 'من الجانب' },
-    { id: 'detail', name: 'التفاصيل عن قرب' }
-  ] : [
-    { id: 'front', name: 'من الأمام' },
-    { id: 'back', name: 'من الخلف' },
-    { id: 'detail', name: 'التفاصيل عن قرب' },
-    { id: 'fabric', name: 'القماش' }
-  ];
+  // زوايا المعرض حسب الصور المتوفرة للون المختار (تختلف بين العبايات والطرح وبين لون وآخر)
+  var VIEW_ORDER = ['front', 'back', 'side', 'wrap', 'folded', 'detail'];
+  function viewsFor(c) {
+    var set = p.photos && (p.photos[c] || (p.photos.front ? p.photos : null));
+    if (!set) return [{ id: 'front', name: 'من الأمام' }, { id: 'back', name: 'من الخلف' }, { id: 'detail', name: 'التفاصيل عن قرب' }, { id: 'fabric', name: 'القماش' }];
+    return VIEW_ORDER.filter(function (k) { return set[k]; }).map(function (k) { return { id: k, name: R.VIEW_NAMES[k] }; });
+  }
+  var VIEWS = viewsFor(state.color);
   var catName = R.CATS[p.cat];
 
   document.title = p.name + ' | عبايات رؤى مترفة';
@@ -53,14 +50,14 @@
   /* ===== المعرض ===== */
   var track = $('#gTrack'), thumbs = $('#gThumbs');
   function renderGallery() {
-    var hex = R.colorOf(state.color).hex;
+    VIEWS = viewsFor(state.color);
     track.innerHTML = VIEWS.map(function (v, i) {
       return '<div class="g-slide" id="slide-' + i + '" role="group" aria-roledescription="صورة" aria-label="' + ar(i + 1) + ' من ' + ar(VIEWS.length) + ': ' + v.name + '">' +
-        R.media(p, state.color, { view: v.id, sizes: '(max-width: 820px) 100vw, 50vw' }) + '</div>';
+        R.media(p, state.color, { view: v.id, strict: true, sizes: '(max-width: 820px) 100vw, 50vw' }) + '</div>';
     }).join('');
     thumbs.innerHTML = VIEWS.map(function (v, i) {
       return '<button class="g-thumb" data-slide="' + i + '" aria-label="عرض الصورة: ' + v.name + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' +
-        R.media(p, state.color, { view: v.id, sizes: '80px' }) + '</button>';
+        R.media(p, state.color, { view: v.id, strict: true, sizes: '80px' }) + '</button>';
     }).join('');
     track.scrollLeft = 0;
     watchSlides();
